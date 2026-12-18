@@ -1,0 +1,14 @@
+keyword,language,country,cluster,intent,estimated_volume,volume_month,volume_source,independently_validated,proposed_url,publication_state,cannibalization_note
+download video instagram,en,IN,instagram-video,authorized-media-action,20400000,2026-11,Owner-provided third-party historical estimate,false,/instagram/video/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+instagram video download,en,IN,instagram-video,authorized-media-action,11100000,2026-11,Owner-provided third-party historical estimate,false,/instagram/video/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+instagram story download,en,IN,instagram-story,authorized-story-action,11100000,2026-11,Owner-provided third-party historical estimate,false,/instagram/stories/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+story saver,en,IN,instagram-story,ambiguous-story-action,7480000,2026-11,Owner-provided third-party historical estimate,false,/instagram/stories/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+instagram reels download,en,IN,instagram-reels,authorized-reels-action,4090000,2026-11,Owner-provided third-party historical estimate,false,/instagram/reels/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+instagram video downloader,en,IN,instagram-video,authorized-media-action,2240000,2026-11,Owner-provided third-party historical estimate,false,/instagram/video/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+facebook video download,en,IN,facebook-video,authorized-media-action,2240000,2026-11,Owner-provided third-party historical estimate,false,/facebook/video/,BLOCKED,Merge variants into the same intent URL; do not sum as unique demand
+download my YouTube videos,en,,youtube-creator-export,official-export-guide,,,Unvalidated taxonomy seed,false,/youtube/creator-download-guide/,PLANNED,Validate distinct usefulness before publication
+video compressor,en,,video-compression,owned-file-processing,,,Unvalidated taxonomy seed,false,/tools/video-compressor/,PLANNED,Validate distinct usefulness before publication
+convert video to mp4,en,,video-conversion,owned-file-processing,,,Unvalidated taxonomy seed,false,/tools/video-converter/,PLANNED,Validate distinct usefulness before publication
+instagram carousel backup,en,,instagram-carousel,authorized-collection,,,Unvalidated taxonomy seed,false,/instagram/carousel/,PLANNED,Validate distinct usefulness before publication
+instagram photo download,en,,instagram-photos,authorized-image,,,Unvalidated taxonomy seed,false,/instagram/photos/,PLANNED,Validate distinct usefulness before publication
+facebook reels download,en,,facebook-reels,authorized-reels-action,,,Unvalidated taxonomy seed,false,/facebook/reels/,PLANNED,Validate distinct usefulness before publication

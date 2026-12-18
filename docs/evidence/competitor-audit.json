@@ -1,0 +1,2372 @@
+{
+  "observed_at_utc": "2026-12-18T21:29:08.100729+00:00",
+  "method": "Bounded public HTTP/HTML audit; no private endpoints, logins, submissions, or bot-control bypass. fetch_ms is not a Core Web Vital.",
+  "results": [
+    {
+      "url": "https://indown.io/en6",
+      "final_url": "https://indown.io/en6",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 61331,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram Video Downloader | Fast & Secure",
+        "canonical": [
+          "https://indown.io/en6"
+        ],
+        "hreflang": [
+          {
+            "lang": "x-default",
+            "url": "https://indown.io/en6"
+          },
+          {
+            "lang": "en",
+            "url": "https://indown.io/en6"
+          },
+          {
+            "lang": "ar",
+            "url": "https://indown.io/ar4"
+          },
+          {
+            "lang": "bn",
+            "url": "https://indown.io/bn4"
+          },
+          {
+            "lang": "zh",
+            "url": "https://indown.io/zh4"
+          },
+          {
+            "lang": "fr",
+            "url": "https://indown.io/fr4"
+          },
+          {
+            "lang": "de",
+            "url": "https://indown.io/de4"
+          },
+          {
+            "lang": "hi",
+            "url": "https://indown.io/hi4"
+          },
+          {
+            "lang": "hu",
+            "url": "https://indown.io/hu4"
+          },
+          {
+            "lang": "id",
+            "url": "https://indown.io/id4"
+          },
+          {
+            "lang": "it",
+            "url": "https://indown.io/it4"
+          },
+          {
+            "lang": "ja",
+            "url": "https://indown.io/ja4"
+          },
+          {
+            "lang": "ko",
+            "url": "https://indown.io/ko4"
+          },
+          {
+            "lang": "pl",
+            "url": "https://indown.io/pl4"
+          },
+          {
+            "lang": "pt",
+            "url": "https://indown.io/pt4"
+          },
+          {
+            "lang": "ru",
+            "url": "https://indown.io/ru4"
+          },
+          {
+            "lang": "es",
+            "url": "https://indown.io/es4"
+          },
+          {
+            "lang": "sw",
+            "url": "https://indown.io/sw4"
+          },
+          {
+            "lang": "te",
+            "url": "https://indown.io/te4"
+          },
+          {
+            "lang": "th",
+            "url": "https://indown.io/th4"
+          },
+          {
+            "lang": "tr",
+            "url": "https://indown.io/tr4"
+          },
+          {
+            "lang": "uk",
+            "url": "https://indown.io/uk4"
+          }
+        ],
+        "robots": [],
+        "lang": "en",
+        "description_characters": 130,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 16,
+          "h3": 0
+        },
+        "h1": [
+          "Instagram Video Download"
+        ]
+      },
+      "links": [
+        "https://api.whatsapp.com/send?text=https://indown.io",
+        "https://indown.io/about-us",
+        "https://indown.io/advertise-with-us",
+        "https://indown.io/ar4",
+        "https://indown.io/bn4",
+        "https://indown.io/contact-us",
+        "https://indown.io/de4",
+        "https://indown.io/en6",
+        "https://indown.io/es4",
+        "https://indown.io/fr4",
+        "https://indown.io/hi4",
+        "https://indown.io/hu4",
+        "https://indown.io/id4",
+        "https://indown.io/insta-dp-viewer/en4",
+        "https://indown.io/insta-stories-download/en4",
+        "https://indown.io/instagram-highlights-download/en4",
+        "https://indown.io/it4",
+        "https://indown.io/ja4",
+        "https://indown.io/ko4",
+        "https://indown.io/photo/en5",
+        "https://indown.io/pl4",
+        "https://indown.io/privacy-policy",
+        "https://indown.io/pt4",
+        "https://indown.io/reels/en6",
+        "https://indown.io/ru4",
+        "https://indown.io/sw4",
+        "https://indown.io/te4",
+        "https://indown.io/th4",
+        "https://indown.io/tiktok-downloader/en4",
+        "https://indown.io/tr4",
+        "https://indown.io/uk4",
+        "https://indown.io/zh4",
+        "https://t.me/share/url?url=https://indown.io",
+        "https://www.facebook.com/sharer/sharer.php?u=https://indown.io",
+        "https://x.com/intent/tweet?text=https://indown.io"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 419.25
+    },
+    {
+      "url": "https://fastdl.app/en5IW",
+      "final_url": "https://fastdl.app/en5IW",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 52583,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram Downloader - Download Instagram Video, Photos, IGTV & Reels",
+        "canonical": [
+          "https://fastdl.app/en5IW"
+        ],
+        "hreflang": [
+          {
+            "lang": "ar",
+            "url": "https://fastdl.app/ar3Pk"
+          },
+          {
+            "lang": "bn",
+            "url": "https://fastdl.app/bn3Am"
+          },
+          {
+            "lang": "cs",
+            "url": "https://fastdl.app/cs3lT"
+          },
+          {
+            "lang": "de",
+            "url": "https://fastdl.app/de3Nu"
+          },
+          {
+            "lang": "en",
+            "url": "https://fastdl.app/en5IW"
+          },
+          {
+            "lang": "es",
+            "url": "https://fastdl.app/es3ni"
+          },
+          {
+            "lang": "fa",
+            "url": "https://fastdl.app/fa3iR"
+          },
+          {
+            "lang": "fr",
+            "url": "https://fastdl.app/fr3MR"
+          },
+          {
+            "lang": "hi",
+            "url": "https://fastdl.app/hi3vQ"
+          },
+          {
+            "lang": "id",
+            "url": "https://fastdl.app/id3Uw"
+          },
+          {
+            "lang": "it",
+            "url": "https://fastdl.app/it3cE"
+          },
+          {
+            "lang": "ja",
+            "url": "https://fastdl.app/ja3Ew"
+          },
+          {
+            "lang": "ko",
+            "url": "https://fastdl.app/ko3SF"
+          },
+          {
+            "lang": "ms",
+            "url": "https://fastdl.app/ms3Jn"
+          },
+          {
+            "lang": "nl",
+            "url": "https://fastdl.app/nl3fy"
+          },
+          {
+            "lang": "pl",
+            "url": "https://fastdl.app/pl3bF"
+          },
+          {
+            "lang": "pt",
+            "url": "https://fastdl.app/pt3gu"
+          },
+          {
+            "lang": "pt-br",
+            "url": "https://fastdl.app/pt3gu"
+          },
+          {
+            "lang": "ro",
+            "url": "https://fastdl.app/ro3Sh"
+          },
+          {
+            "lang": "ru",
+            "url": "https://fastdl.app/ru3iP"
+          },
+          {
+            "lang": "sk",
+            "url": "https://fastdl.app/sk3pE"
+          },
+          {
+            "lang": "sv",
+            "url": "https://fastdl.app/sv3OX"
+          },
+          {
+            "lang": "th",
+            "url": "https://fastdl.app/th3Jk"
+          },
+          {
+            "lang": "tr",
+            "url": "https://fastdl.app/tr3jB"
+          },
+          {
+            "lang": "vi",
+            "url": "https://fastdl.app/vi3nF"
+          },
+          {
+            "lang": "zh",
+            "url": "https://fastdl.app/zh3Iq"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://fastdl.app/en5IW"
+          }
+        ],
+        "robots": [],
+        "lang": "en",
+        "description_characters": 153,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 7,
+          "h3": 24
+        },
+        "h1": [
+          "Instagram Downloader"
+        ]
+      },
+      "links": [
+        "https://fastdl.app/api",
+        "https://fastdl.app/apk",
+        "https://fastdl.app/ar3Pk",
+        "https://fastdl.app/blog",
+        "https://fastdl.app/bn3Am",
+        "https://fastdl.app/contact-us",
+        "https://fastdl.app/cs3lT",
+        "https://fastdl.app/de3Nu",
+        "https://fastdl.app/en3HQ/igtv",
+        "https://fastdl.app/en3HV/story-saver",
+        "https://fastdl.app/en3OJ/carousel",
+        "https://fastdl.app/en3Zu/video",
+        "https://fastdl.app/en3sr/instagram-reels-download",
+        "https://fastdl.app/en3yO/instagram-anonymously-viewer",
+        "https://fastdl.app/es3ni",
+        "https://fastdl.app/fa3iR",
+        "https://fastdl.app/faq",
+        "https://fastdl.app/fastdl",
+        "https://fastdl.app/fr3MR",
+        "https://fastdl.app/hi3vQ",
+        "https://fastdl.app/id3Uw",
+        "https://fastdl.app/instagram-to-mp4",
+        "https://fastdl.app/it3cE",
+        "https://fastdl.app/ja3Ew",
+        "https://fastdl.app/ko3SF",
+        "https://fastdl.app/mcp",
+        "https://fastdl.app/ms3Jn",
+        "https://fastdl.app/nl3fy",
+        "https://fastdl.app/photo",
+        "https://fastdl.app/pl3bF",
+        "https://fastdl.app/privacy-policy",
+        "https://fastdl.app/pt3gu",
+        "https://fastdl.app/ro3Sh",
+        "https://fastdl.app/ru3iP",
+        "https://fastdl.app/sk3pE",
+        "https://fastdl.app/sv3OX",
+        "https://fastdl.app/terms-and-conditions",
+        "https://fastdl.app/th3Jk",
+        "https://fastdl.app/tr3jB",
+        "https://fastdl.app/vi3nF",
+        "https://fastdl.app/zh3Iq",
+        "https://www.facebook.com/groups/1413846933013992/",
+        "https://www.instagram.com/fastdl.app/",
+        "https://www.tiktok.com/@fastdl.app",
+        "https://www.youtube.com/@FastDLapp",
+        "https://x.com/FastDLapp"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 154.44
+    },
+    {
+      "url": "https://en1.savefrom.net/15xA/download-from-instagram",
+      "final_url": "https://en1.savefrom.net/15xA/download-from-instagram",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 81310,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram Video & Photo Downloader Without Watermark",
+        "canonical": [
+          "https://en1.savefrom.net/15xA/download-from-instagram"
+        ],
+        "hreflang": [
+          {
+            "lang": "ar",
+            "url": "https://ar.savefrom.net/139bi/download-from-instagram"
+          },
+          {
+            "lang": "ar-ae",
+            "url": "https://ar.savefrom.net/139bi/download-from-instagram"
+          },
+          {
+            "lang": "ar-sa",
+            "url": "https://ar.savefrom.net/139bi/download-from-instagram"
+          },
+          {
+            "lang": "de",
+            "url": "https://de.savefrom.net/113DB/download-from-instagram"
+          },
+          {
+            "lang": "de-at",
+            "url": "https://de.savefrom.net/113DB/download-from-instagram"
+          },
+          {
+            "lang": "de-ch",
+            "url": "https://de.savefrom.net/113DB/download-from-instagram"
+          },
+          {
+            "lang": "en",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-au",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-bd",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-br",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-ca",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-co",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-gb",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-id",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-ie",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-in",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-mx",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-my",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-nz",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-pe",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-ph",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-pk",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-us",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "en-za",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          },
+          {
+            "lang": "es",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-ar",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-cl",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-co",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-es",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-mx",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "es-pe",
+            "url": "https://es.savefrom.net/184Fx/download-from-instagram"
+          },
+          {
+            "lang": "fr",
+            "url": "https://fr.savefrom.net/153ZQ/download-from-instagram"
+          },
+          {
+            "lang": "fr-be",
+            "url": "https://fr.savefrom.net/153ZQ/download-from-instagram"
+          },
+          {
+            "lang": "fr-ca",
+            "url": "https://fr.savefrom.net/153ZQ/download-from-instagram"
+          },
+          {
+            "lang": "fr-ch",
+            "url": "https://fr.savefrom.net/153ZQ/download-from-instagram"
+          },
+          {
+            "lang": "hi",
+            "url": "https://hi.savefrom.net/134Hv/download-from-instagram"
+          },
+          {
+            "lang": "hi-in",
+            "url": "https://hi.savefrom.net/134Hv/download-from-instagram"
+          },
+          {
+            "lang": "id",
+            "url": "https://savefrom.co.id/download-from-instagram"
+          },
+          {
+            "lang": "id-id",
+            "url": "https://savefrom.co.id/download-from-instagram"
+          },
+          {
+            "lang": "id-my",
+            "url": "https://savefrom.co.id/download-from-instagram"
+          },
+          {
+            "lang": "it",
+            "url": "https://it3.savefrom.net/8Eg/download-from-instagram"
+          },
+          {
+            "lang": "it-ch",
+            "url": "https://it3.savefrom.net/8Eg/download-from-instagram"
+          },
+          {
+            "lang": "ja",
+            "url": "https://ja.savefrom.net/125Br/download-from-instagram"
+          },
+          {
+            "lang": "ko",
+            "url": "https://ko.savefrom.net/137kq/download-from-instagram"
+          },
+          {
+            "lang": "pl",
+            "url": "https://pl.savefrom.net/117on/download-from-instagram"
+          },
+          {
+            "lang": "pt",
+            "url": "https://pt1.savefrom.net/5KP/download-from-instagram"
+          },
+          {
+            "lang": "pt-br",
+            "url": "https://pt1.savefrom.net/5KP/download-from-instagram"
+          },
+          {
+            "lang": "pt-pt",
+            "url": "https://pt1.savefrom.net/5KP/download-from-instagram"
+          },
+          {
+            "lang": "ru",
+            "url": "https://ru.savefrom.net/135Mt/download-from-instagram"
+          },
+          {
+            "lang": "ru-az",
+            "url": "https://ru.savefrom.net/135Mt/download-from-instagram"
+          },
+          {
+            "lang": "ru-ro",
+            "url": "https://ru.savefrom.net/135Mt/download-from-instagram"
+          },
+          {
+            "lang": "ru-ru",
+            "url": "https://ru.savefrom.net/135Mt/download-from-instagram"
+          },
+          {
+            "lang": "th",
+            "url": "https://th.savefrom.net/118Eg/download-from-instagram"
+          },
+          {
+            "lang": "tr",
+            "url": "https://tr.savefrom.net/207Qz/download-from-instagram"
+          },
+          {
+            "lang": "uk",
+            "url": "https://uk.savefrom.net/96hf/download-from-instagram"
+          },
+          {
+            "lang": "vi",
+            "url": "https://vi.savefrom.net/115gL/download-from-instagram"
+          },
+          {
+            "lang": "zh",
+            "url": "https://zh.savefrom.net/132Vh/download-from-instagram"
+          },
+          {
+            "lang": "zh-cn",
+            "url": "https://zh.savefrom.net/132Vh/download-from-instagram"
+          },
+          {
+            "lang": "zh-tw",
+            "url": "https://zh.savefrom.net/132Vh/download-from-instagram"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://en1.savefrom.net/15xA/download-from-instagram"
+          }
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "lang": "en",
+        "description_characters": 154,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 6,
+          "h3": 14
+        },
+        "h1": [
+          "Download Instagram Videos & Photos Without Watermark"
+        ]
+      },
+      "links": [
+        "https://ar.savefrom.net/139bi/download-from-instagram",
+        "https://de.savefrom.net/113DB/download-from-instagram",
+        "https://downloadhelper.app/download/apk/sf-3.2.20-3120.apk",
+        "https://en1.savefrom.net/1-youtube-video-downloader-24zT/",
+        "https://en1.savefrom.net/1/EULA.html",
+        "https://en1.savefrom.net/1/advertising.php",
+        "https://en1.savefrom.net/1/api.php",
+        "https://en1.savefrom.net/1/faq.php",
+        "https://en1.savefrom.net/1/terms.html",
+        "https://en1.savefrom.net/1/webmaster.php",
+        "https://en1.savefrom.net/10-how-to-download-dailymotion-video-2YB.html",
+        "https://en1.savefrom.net/100-how-to-2Pj.html",
+        "https://en1.savefrom.net/102-youtube-music-downloader-19QZ.html",
+        "https://en1.savefrom.net/107-convert-to-mp4.html",
+        "https://en1.savefrom.net/108-mp4-to-mp3.html",
+        "https://en1.savefrom.net/109-mov-to-mp4.html",
+        "https://en1.savefrom.net/11-how-to-download-vimeo-video-2xj.html",
+        "https://en1.savefrom.net/110-mp4-to-gif.html",
+        "https://en1.savefrom.net/111-mkv-to-mp4.html",
+        "https://en1.savefrom.net/112-webm-to-mp4.html",
+        "https://en1.savefrom.net/113-youtube-transcript-1Qw.html",
+        "https://en1.savefrom.net/114-youtube-subtitles-download-1sl.html",
+        "https://en1.savefrom.net/14YQ/reddit-video-downloader",
+        "https://en1.savefrom.net/14YQ/reddit-video-downloader",
+        "https://en1.savefrom.net/15-how-to-download-youtube-video-on-iphone-6Sj.html",
+        "https://en1.savefrom.net/16-youtube-downloader-app-7Ca.html",
+        "https://en1.savefrom.net/16Em/download-from-tiktok",
+        "https://en1.savefrom.net/16Em/download-from-tiktok",
+        "https://en1.savefrom.net/19-ssyoutube-10sx.html",
+        "https://en1.savefrom.net/1OD/user.php",
+        "https://en1.savefrom.net/1OD/user.php?vid=388",
+        "https://en1.savefrom.net/20-download-instagram-stories-3cK.html",
+        "https://en1.savefrom.net/21-youtube-to-mp4-41IR.html",
+        "https://en1.savefrom.net/21jn/",
+        "https://en1.savefrom.net/21jn/",
+        "https://en1.savefrom.net/22-threads-downloader-7rb.html",
+        "https://en1.savefrom.net/23-youtube-shorts-downloader-9rZ.html",
+        "https://en1.savefrom.net/25-instagram-reels-download-5Ie.html",
+        "https://en1.savefrom.net/26-instagram-viewer-7ZD.html",
+        "https://en1.savefrom.net/27-tiktok-mp3-4sA.html",
+        "https://en1.savefrom.net/28-tiktok-mp4-4bP.html",
+        "https://en1.savefrom.net/2cC/apk",
+        "https://en1.savefrom.net/2nk/contact.php",
+        "https://en1.savefrom.net/4xt/privacy-policy.html",
+        "https://en1.savefrom.net/7-how-to-download-vk-music-videos-photos-5Sw.html",
+        "https://en1.savefrom.net/9-how-to-download-facebook-video-9wx.html",
+        "https://en1.savefrom.net/download-from-pinterest",
+        "https://en1.savefrom.net/download-from-pinterest",
+        "https://es.savefrom.net/184Fx/download-from-instagram",
+        "https://fr.savefrom.net/153ZQ/download-from-instagram",
+        "https://hi.savefrom.net/134Hv/download-from-instagram",
+        "https://it3.savefrom.net/8Eg/download-from-instagram",
+        "https://ja.savefrom.net/125Br/download-from-instagram",
+        "https://ko.savefrom.net/137kq/download-from-instagram",
+        "https://pl.savefrom.net/117on/download-from-instagram",
+        "https://pt1.savefrom.net/5KP/download-from-instagram",
+        "https://ru.savefrom.net/135Mt/download-from-instagram",
+        "https://safeweb.norton.com/report/show?url=savefrom.net",
+        "https://savefrom.co.id/download-from-instagram",
+        "https://sfrom.net/https://www.instagram.com/p/Bsyq4yVH8Mh/",
+        "https://th.savefrom.net/118Eg/download-from-instagram",
+        "https://tr.savefrom.net/207Qz/download-from-instagram",
+        "https://uk.savefrom.net/96hf/download-from-instagram",
+        "https://vi.savefrom.net/115gL/download-from-instagram",
+        "https://zh.savefrom.net/132Vh/download-from-instagram"
+      ],
+      "ad_script_markers_not_served_ad_proof": [],
+      "fetch_ms": 426.63
+    },
+    {
+      "url": "https://fdown.net/",
+      "final_url": "https://fdown.net/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 45712,
+      "truncated": false,
+      "metadata": {
+        "title": "Facebook Video Downloader Online - Download Facebook Videos",
+        "canonical": [
+          "https://fdown.net/"
+        ],
+        "hreflang": [
+          {
+            "lang": "en",
+            "url": "https://fdown.net/"
+          },
+          {
+            "lang": "es",
+            "url": "https://fdown.net/es/"
+          },
+          {
+            "lang": "fr",
+            "url": "https://fdown.net/fr/"
+          },
+          {
+            "lang": "de",
+            "url": "https://fdown.net/de/"
+          },
+          {
+            "lang": "it",
+            "url": "https://fdown.net/it/"
+          },
+          {
+            "lang": "pt",
+            "url": "https://fdown.net/pt/"
+          }
+        ],
+        "robots": [],
+        "lang": "en",
+        "description_characters": 247,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 1,
+          "h3": 3
+        },
+        "h1": [
+          "Facebook Video Downloader"
+        ]
+      },
+      "links": [
+        "http://downvideo.net/",
+        "https://chrome.google.com/webstore/detail/video-downloader-plus/njgehaondchbmjmajphnhlojfnbfokng",
+        "https://fbdown.com",
+        "https://fdown.net",
+        "https://fdown.net/",
+        "https://fdown.net/about.php",
+        "https://fdown.net/contact.php",
+        "https://fdown.net/de",
+        "https://fdown.net/de/",
+        "https://fdown.net/disclaimer.php",
+        "https://fdown.net/es",
+        "https://fdown.net/es/",
+        "https://fdown.net/fr",
+        "https://fdown.net/fr/",
+        "https://fdown.net/how-to-download-facebook-videos.php",
+        "https://fdown.net/how-to-download-private-facebook-videos-online.php",
+        "https://fdown.net/how-to-facebook-downloader-chrome-extension.php",
+        "https://fdown.net/index.php",
+        "https://fdown.net/it",
+        "https://fdown.net/it/",
+        "https://fdown.net/privacy.php",
+        "https://fdown.net/private-downloader.php",
+        "https://fdown.net/pt",
+        "https://fdown.net/pt/",
+        "https://fdown.net/terms.php",
+        "https://tikdown.net/"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 199.63
+    },
+    {
+      "url": "https://saveclip.app/",
+      "final_url": "https://saveclip.app/en8",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 90834,
+      "truncated": false,
+      "metadata": {
+        "title": "SaveInsta | Download Instagram Video, Photo, Story and Reels",
+        "canonical": [
+          "https://saveclip.app/en8"
+        ],
+        "hreflang": [
+          {
+            "lang": "x-default",
+            "url": "https://saveclip.app/en8"
+          },
+          {
+            "lang": "en",
+            "url": "https://saveclip.app/en8"
+          },
+          {
+            "lang": "vi",
+            "url": "https://saveclip.app/vi9"
+          },
+          {
+            "lang": "ar",
+            "url": "https://saveclip.app/ar9"
+          },
+          {
+            "lang": "cs",
+            "url": "https://saveclip.app/cz9"
+          },
+          {
+            "lang": "de",
+            "url": "https://saveclip.app/de9"
+          },
+          {
+            "lang": "es",
+            "url": "https://saveclip.app/es8"
+          },
+          {
+            "lang": "fr",
+            "url": "https://saveclip.app/fr9"
+          },
+          {
+            "lang": "hi",
+            "url": "https://saveclip.app/hi9"
+          },
+          {
+            "lang": "id",
+            "url": "https://saveclip.app/id8"
+          },
+          {
+            "lang": "it",
+            "url": "https://saveclip.app/it9"
+          },
+          {
+            "lang": "ja",
+            "url": "https://saveclip.app/ja9"
+          },
+          {
+            "lang": "ko",
+            "url": "https://saveclip.app/ko9"
+          },
+          {
+            "lang": "pl",
+            "url": "https://saveclip.app/pl9"
+          },
+          {
+            "lang": "pt",
+            "url": "https://saveclip.app/pt8"
+          },
+          {
+            "lang": "ro",
+            "url": "https://saveclip.app/ro9"
+          },
+          {
+            "lang": "ru",
+            "url": "https://saveclip.app/ru9"
+          },
+          {
+            "lang": "th",
+            "url": "https://saveclip.app/th9"
+          },
+          {
+            "lang": "tr",
+            "url": "https://saveclip.app/tr9"
+          },
+          {
+            "lang": "uk",
+            "url": "https://saveclip.app/uk9"
+          },
+          {
+            "lang": "zh-CN",
+            "url": "https://saveclip.app/zh-cn9"
+          },
+          {
+            "lang": "zh-TW",
+            "url": "https://saveclip.app/zh-tw9"
+          },
+          {
+            "lang": "ms",
+            "url": "https://saveclip.app/ms9"
+          },
+          {
+            "lang": "hu",
+            "url": "https://saveclip.app/hu9"
+          },
+          {
+            "lang": "nl",
+            "url": "https://saveclip.app/nl9"
+          },
+          {
+            "lang": "el",
+            "url": "https://saveclip.app/el9"
+          },
+          {
+            "lang": "he",
+            "url": "https://saveclip.app/he9"
+          },
+          {
+            "lang": "fa",
+            "url": "https://saveclip.app/fa9"
+          },
+          {
+            "lang": "no",
+            "url": "https://saveclip.app/no9"
+          },
+          {
+            "lang": "sv",
+            "url": "https://saveclip.app/sv9"
+          },
+          {
+            "lang": "fi",
+            "url": "https://saveclip.app/fi9"
+          }
+        ],
+        "robots": [
+          "index, follow"
+        ],
+        "lang": "en",
+        "description_characters": 146,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 4,
+          "h3": 6
+        },
+        "h1": [
+          "SaveInsta : Instagram Downloader"
+        ]
+      },
+      "links": [
+        "https://play.google.com/store/apps/details?id=com.saveinsta.app.savevideo.saveclip&referrer=web_install",
+        "https://saveclip.app/ar9",
+        "https://saveclip.app/contact",
+        "https://saveclip.app/cz9",
+        "https://saveclip.app/de9",
+        "https://saveclip.app/el9",
+        "https://saveclip.app/en/about-us",
+        "https://saveclip.app/en/how-to-download-instagram-video",
+        "https://saveclip.app/en/how-to-download-instagram-videos-on-iphone",
+        "https://saveclip.app/en8",
+        "https://saveclip.app/en8",
+        "https://saveclip.app/en8/download-video-instagram",
+        "https://saveclip.app/en8/instagram-photo-download",
+        "https://saveclip.app/en8/instagram-reels-video-download",
+        "https://saveclip.app/en8/instagram-story-download",
+        "https://saveclip.app/en9/igtv-video-download",
+        "https://saveclip.app/en9/instagram-audio-download",
+        "https://saveclip.app/en9/instagram-highlights-download",
+        "https://saveclip.app/en9/instagram-profile-picture-download",
+        "https://saveclip.app/es8",
+        "https://saveclip.app/fa9",
+        "https://saveclip.app/fi9",
+        "https://saveclip.app/fr9",
+        "https://saveclip.app/he9",
+        "https://saveclip.app/hi9",
+        "https://saveclip.app/hu9",
+        "https://saveclip.app/id8",
+        "https://saveclip.app/it9",
+        "https://saveclip.app/ja9",
+        "https://saveclip.app/ko9",
+        "https://saveclip.app/ms9",
+        "https://saveclip.app/nl9",
+        "https://saveclip.app/no9",
+        "https://saveclip.app/pl9",
+        "https://saveclip.app/privacy-policy",
+        "https://saveclip.app/pt8",
+        "https://saveclip.app/ro9",
+        "https://saveclip.app/ru9",
+        "https://saveclip.app/sv9",
+        "https://saveclip.app/terms-of-service",
+        "https://saveclip.app/terms-of-service",
+        "https://saveclip.app/th9",
+        "https://saveclip.app/tr9",
+        "https://saveclip.app/uk9",
+        "https://saveclip.app/vi9",
+        "https://saveclip.app/zh-cn9",
+        "https://saveclip.app/zh-tw9",
+        "https://www.instagram.com"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 217.0
+    },
+    {
+      "url": "https://sssinstagram.com/",
+      "final_url": "https://sssinstagram.com/en1",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 42945,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram Downloader — Post, Video & Photo Download | sssInstagram",
+        "canonical": [
+          "https://sssinstagram.com/en1"
+        ],
+        "hreflang": [
+          {
+            "lang": "ar",
+            "url": "https://sssinstagram.com/ar"
+          },
+          {
+            "lang": "bn",
+            "url": "https://sssinstagram.com/bn"
+          },
+          {
+            "lang": "cs",
+            "url": "https://sssinstagram.com/cs"
+          },
+          {
+            "lang": "de",
+            "url": "https://sssinstagram.com/de"
+          },
+          {
+            "lang": "el",
+            "url": "https://sssinstagram.com/el"
+          },
+          {
+            "lang": "en",
+            "url": "https://sssinstagram.com/en1"
+          },
+          {
+            "lang": "es",
+            "url": "https://sssinstagram.com/es"
+          },
+          {
+            "lang": "fa",
+            "url": "https://sssinstagram.com/fa"
+          },
+          {
+            "lang": "fr",
+            "url": "https://sssinstagram.com/fr"
+          },
+          {
+            "lang": "hi",
+            "url": "https://sssinstagram.com/hi"
+          },
+          {
+            "lang": "hu",
+            "url": "https://sssinstagram.com/hu"
+          },
+          {
+            "lang": "id",
+            "url": "https://sssinstagram.com/id"
+          },
+          {
+            "lang": "it",
+            "url": "https://sssinstagram.com/it"
+          },
+          {
+            "lang": "ja",
+            "url": "https://sssinstagram.com/ja"
+          },
+          {
+            "lang": "ko",
+            "url": "https://sssinstagram.com/ko"
+          },
+          {
+            "lang": "ms",
+            "url": "https://sssinstagram.com/ms"
+          },
+          {
+            "lang": "nl",
+            "url": "https://sssinstagram.com/nl"
+          },
+          {
+            "lang": "pl",
+            "url": "https://sssinstagram.com/pl"
+          },
+          {
+            "lang": "pt",
+            "url": "https://pt.sssinstagram.com/"
+          },
+          {
+            "lang": "ro",
+            "url": "https://sssinstagram.com/ro"
+          },
+          {
+            "lang": "ru",
+            "url": "https://sssinstagram.com/ru"
+          },
+          {
+            "lang": "sk",
+            "url": "https://sssinstagram.com/sk"
+          },
+          {
+            "lang": "sr",
+            "url": "https://sssinstagram.com/sr"
+          },
+          {
+            "lang": "sv",
+            "url": "https://sssinstagram.com/sv"
+          },
+          {
+            "lang": "th",
+            "url": "https://sssinstagram.com/th"
+          },
+          {
+            "lang": "tr",
+            "url": "https://sssinstagram.com/tr"
+          },
+          {
+            "lang": "uk",
+            "url": "https://sssinstagram.com/uk"
+          },
+          {
+            "lang": "vi",
+            "url": "https://sssinstagram.com/vi"
+          },
+          {
+            "lang": "zh",
+            "url": "https://sssinstagram.com/zh"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://sssinstagram.com/en1"
+          }
+        ],
+        "robots": [
+          "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        ],
+        "lang": "en",
+        "description_characters": 153,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 5,
+          "h3": 20
+        },
+        "h1": [
+          "Instagram downloader"
+        ]
+      },
+      "links": [
+        "https://background-remover.com/en/",
+        "https://downloadhelper.app/download/apk/sf-2.3.28-2744.apk",
+        "https://pt.sssinstagram.com/",
+        "https://savefrompin.to/",
+        "https://sssinstagram.com/about",
+        "https://sssinstagram.com/api",
+        "https://sssinstagram.com/ar",
+        "https://sssinstagram.com/bn",
+        "https://sssinstagram.com/cs",
+        "https://sssinstagram.com/de",
+        "https://sssinstagram.com/el",
+        "https://sssinstagram.com/en1/video-downloader",
+        "https://sssinstagram.com/es",
+        "https://sssinstagram.com/fa",
+        "https://sssinstagram.com/fr",
+        "https://sssinstagram.com/hi",
+        "https://sssinstagram.com/highlights-downloader",
+        "https://sssinstagram.com/how-to-download-instagram-pictures",
+        "https://sssinstagram.com/hu",
+        "https://sssinstagram.com/id",
+        "https://sssinstagram.com/instagram-audio-download",
+        "https://sssinstagram.com/it",
+        "https://sssinstagram.com/ja",
+        "https://sssinstagram.com/ko",
+        "https://sssinstagram.com/mcp",
+        "https://sssinstagram.com/ms",
+        "https://sssinstagram.com/nl",
+        "https://sssinstagram.com/photo-downloader",
+        "https://sssinstagram.com/pl",
+        "https://sssinstagram.com/privacy",
+        "https://sssinstagram.com/reels-downloader",
+        "https://sssinstagram.com/ro",
+        "https://sssinstagram.com/ru",
+        "https://sssinstagram.com/sk",
+        "https://sssinstagram.com/sr",
+        "https://sssinstagram.com/story-saver",
+        "https://sssinstagram.com/sv",
+        "https://sssinstagram.com/th",
+        "https://sssinstagram.com/tr",
+        "https://sssinstagram.com/uk",
+        "https://sssinstagram.com/vi",
+        "https://sssinstagram.com/zh"
+      ],
+      "ad_script_markers_not_served_ad_proof": [],
+      "fetch_ms": 247.82
+    },
+    {
+      "url": "https://snapinsta.app/",
+      "status": null,
+      "availability": "URLError: <urlopen error [Errno 11002] getaddrinfo failed>",
+      "fetch_ms": 327.98
+    },
+    {
+      "url": "https://ssyoutube.com/",
+      "final_url": "https://ssyoutube.com/blocked",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": "noindex",
+      "bytes_read": 3257,
+      "truncated": false,
+      "metadata": {
+        "title": "YouTube Video Download - SSYouTube.com | Fast & Free",
+        "canonical": [],
+        "hreflang": [],
+        "robots": [
+          "noindex"
+        ],
+        "lang": "en",
+        "description_characters": 210,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0
+        },
+        "h1": [
+          "Subject: Discontinuation of Service in India"
+        ]
+      },
+      "links": [
+        "https://en.ssyoutube.com/1ab/",
+        "https://pdfedit.pro/",
+        "https://savefromhub.to/"
+      ],
+      "ad_script_markers_not_served_ad_proof": [],
+      "fetch_ms": 227.68
+    },
+    {
+      "url": "https://fastdl.app/api",
+      "final_url": "https://fastdl.app/api",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 25532,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram API - FastDL.app",
+        "canonical": [
+          "https://fastdl.app/api"
+        ],
+        "hreflang": [
+          {
+            "lang": "en",
+            "url": "https://fastdl.app/api"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://fastdl.app/api"
+          }
+        ],
+        "robots": [],
+        "lang": "en",
+        "description_characters": 150,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 5,
+          "h3": 0
+        },
+        "h1": [
+          "Instagram API"
+        ]
+      },
+      "links": [
+        "https://fastdl.app/apk",
+        "https://fastdl.app/blog",
+        "https://fastdl.app/cdn-cgi/l/email-protection#e0819089a086819394848cce819090df9395828a858394dda98e9394818792818dc5d2d0a1b0a9c5d2d0a18383859393",
+        "https://fastdl.app/contact-us",
+        "https://fastdl.app/en3HQ/igtv",
+        "https://fastdl.app/en3HV/story-saver",
+        "https://fastdl.app/en3OJ/carousel",
+        "https://fastdl.app/en3Zu/video",
+        "https://fastdl.app/en3sr/instagram-reels-download",
+        "https://fastdl.app/en3yO/instagram-anonymously-viewer",
+        "https://fastdl.app/en5IW",
+        "https://fastdl.app/faq",
+        "https://fastdl.app/fastdl",
+        "https://fastdl.app/instagram-to-mp4",
+        "https://fastdl.app/mcp",
+        "https://fastdl.app/photo",
+        "https://fastdl.app/privacy-policy",
+        "https://fastdl.app/terms-and-conditions",
+        "https://www.facebook.com/groups/1413846933013992/",
+        "https://www.instagram.com/fastdl.app/",
+        "https://www.tiktok.com/@fastdl.app",
+        "https://www.youtube.com/@FastDLapp",
+        "https://x.com/FastDLapp"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 99.84
+    },
+    {
+      "url": "https://fastdl.app/mcp",
+      "final_url": "https://fastdl.app/mcp",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 81957,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram MCP - FastDL.app",
+        "canonical": [
+          "https://fastdl.app/mcp"
+        ],
+        "hreflang": [
+          {
+            "lang": "en",
+            "url": "https://fastdl.app/mcp"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://fastdl.app/mcp"
+          }
+        ],
+        "robots": [],
+        "lang": "en",
+        "description_characters": 126,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 6,
+          "h3": 20
+        },
+        "h1": [
+          "Instagram MCP for your AI agent"
+        ]
+      },
+      "links": [
+        "https://chatgpt.com",
+        "https://chatgpt.com/plugins",
+        "https://claude.ai",
+        "https://fastdl.app/api",
+        "https://fastdl.app/apk",
+        "https://fastdl.app/blog",
+        "https://fastdl.app/cdn-cgi/l/email-protection#b4d5c4ddf4d2d5c7c0d0d89ad5c4c48bc7c1d6ded1d7c089f7c1c7c0dbd9918684c4d8d5da918684d2dbc6918684f2d5c7c0f0f8918684f9f7e4",
+        "https://fastdl.app/contact-us",
+        "https://fastdl.app/en3HQ/igtv",
+        "https://fastdl.app/en3HV/story-saver",
+        "https://fastdl.app/en3OJ/carousel",
+        "https://fastdl.app/en3Zu/video",
+        "https://fastdl.app/en3sr/instagram-reels-download",
+        "https://fastdl.app/en3yO/instagram-anonymously-viewer",
+        "https://fastdl.app/en5IW",
+        "https://fastdl.app/faq",
+        "https://fastdl.app/fastdl",
+        "https://fastdl.app/instagram-to-mp4",
+        "https://fastdl.app/photo",
+        "https://fastdl.app/privacy-policy",
+        "https://fastdl.app/terms-and-conditions",
+        "https://www.facebook.com/groups/1413846933013992/",
+        "https://www.instagram.com/fastdl.app/",
+        "https://www.tiktok.com/@fastdl.app",
+        "https://www.youtube.com/@FastDLapp",
+        "https://x.com/FastDLapp"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 146.44
+    },
+    {
+      "url": "https://en1.savefrom.net/robots.txt",
+      "final_url": "https://en1.savefrom.net/robots.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 270,
+      "truncated": false,
+      "directives": [
+        "User-Agent: googlebot",
+        "Allow: /",
+        "Allow: /js/",
+        "Allow: /css/",
+        "Disallow: /assets/",
+        "Disallow: /converter/",
+        "Disallow: /files/",
+        "User-Agent: *",
+        "Allow: /",
+        "Allow: /js/",
+        "Allow: /css/",
+        "Disallow: /assets/",
+        "Disallow: /converter/",
+        "Disallow: /files/",
+        "Sitemap: https://en1.savefrom.net/sitemap.xml"
+      ],
+      "fetch_ms": 318.95
+    },
+    {
+      "url": "https://en1.savefrom.net/sitemap.xml",
+      "final_url": "https://en1.savefrom.net/sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "x_robots_tag": null,
+      "bytes_read": 298,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}sitemapindex",
+      "locations_count": 1,
+      "location_sample": [
+        "https://en1.savefrom.net/sitemap2.xml"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [],
+        "mcp": [],
+        "reel": [],
+        "stor": [],
+        "video": [],
+        "photo": []
+      },
+      "fetch_ms": 264.26
+    },
+    {
+      "url": "https://fastdl.app/robots.txt",
+      "final_url": "https://fastdl.app/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": null,
+      "bytes_read": 84,
+      "truncated": false,
+      "directives": [
+        "User-Agent: *",
+        "Allow: /",
+        "Disallow: /cdn-cgi/",
+        "Sitemap: https://fastdl.app/sitemap.xml"
+      ],
+      "fetch_ms": 141.12
+    },
+    {
+      "url": "https://fastdl.app/sitemap.xml",
+      "final_url": "https://fastdl.app/sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 545288,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 235,
+      "location_sample": [
+        "https://fastdl.app/ar3Pk",
+        "https://fastdl.app/bn3Am",
+        "https://fastdl.app/cs3lT",
+        "https://fastdl.app/de3Nu",
+        "https://fastdl.app/en5IW",
+        "https://fastdl.app/es3ni",
+        "https://fastdl.app/fa3iR",
+        "https://fastdl.app/fr3MR",
+        "https://fastdl.app/hi3vQ",
+        "https://fastdl.app/id3Uw",
+        "https://fastdl.app/it3cE",
+        "https://fastdl.app/ja3Ew",
+        "https://fastdl.app/ko3SF",
+        "https://fastdl.app/ms3Jn",
+        "https://fastdl.app/nl3fy",
+        "https://fastdl.app/pl3bF",
+        "https://fastdl.app/pt3gu",
+        "https://fastdl.app/ro3Sh",
+        "https://fastdl.app/ru3iP",
+        "https://fastdl.app/sk3pE",
+        "https://fastdl.app/sv3OX",
+        "https://fastdl.app/th3Jk",
+        "https://fastdl.app/tr3jB",
+        "https://fastdl.app/vi3nF",
+        "https://fastdl.app/zh3Iq",
+        "https://fastdl.app/ar3sb/video",
+        "https://fastdl.app/bn3LM/video",
+        "https://fastdl.app/cs3Qe/video",
+        "https://fastdl.app/de3Og/video",
+        "https://fastdl.app/en3Zu/video",
+        "https://fastdl.app/es3kl/video",
+        "https://fastdl.app/fa3eS/video",
+        "https://fastdl.app/fr3qZ/video",
+        "https://fastdl.app/hi3cc/video",
+        "https://fastdl.app/id3hK/video",
+        "https://fastdl.app/it3da/video",
+        "https://fastdl.app/ja3mI/video",
+        "https://fastdl.app/ko3pg/video",
+        "https://fastdl.app/ms3gc/video",
+        "https://fastdl.app/nl3Ih/video"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [
+          "https://fastdl.app/fastdl-vs-snapinsta",
+          "https://fastdl.app/api"
+        ],
+        "mcp": [
+          "https://fastdl.app/mcp"
+        ],
+        "reel": [
+          "https://fastdl.app/ar3qw/instagram-reels-download",
+          "https://fastdl.app/bn3zA/instagram-reels-download",
+          "https://fastdl.app/cs3DU/instagram-reels-download"
+        ],
+        "stor": [
+          "https://fastdl.app/ar3Gg/story-saver",
+          "https://fastdl.app/bn3tn/story-saver",
+          "https://fastdl.app/cs3Hp/story-saver"
+        ],
+        "video": [
+          "https://fastdl.app/ar3sb/video",
+          "https://fastdl.app/bn3LM/video",
+          "https://fastdl.app/cs3Qe/video"
+        ],
+        "photo": [
+          "https://fastdl.app/ar/photo",
+          "https://fastdl.app/bn/photo",
+          "https://fastdl.app/cs/photo"
+        ]
+      },
+      "fetch_ms": 405.83
+    },
+    {
+      "url": "https://fdown.net/robots.txt",
+      "final_url": "https://fdown.net/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": null,
+      "bytes_read": 131,
+      "truncated": false,
+      "directives": [
+        "User-agent: Mediapartners-Google",
+        "Disallow:",
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /phpmyadmin",
+        "Sitemap: http://www.fdown.net/sitemap.xml"
+      ],
+      "fetch_ms": 63.75
+    },
+    {
+      "url": "https://fdown.net/sitemap.xml",
+      "final_url": "https://fdown.net/sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "x_robots_tag": null,
+      "bytes_read": 4137,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 55,
+      "location_sample": [
+        "https://fdown.net/",
+        "https://fdown.net/index.php",
+        "https://fdown.net/how-to-download-facebook-videos.php",
+        "https://fdown.net/how-to-facebook-downloader-chrome-extension.php",
+        "https://fdown.net/how-to-download-private-facebook-videos-online.php",
+        "https://fdown.net/private-downloader.php",
+        "https://fdown.net/es/",
+        "https://fdown.net/pt/",
+        "https://fdown.net/de/",
+        "https://fdown.net/fr/",
+        "https://fdown.net/it/",
+        "https://fdown.net/contact.php",
+        "https://fdown.net/privacy.php",
+        "https://fdown.net/about.php",
+        "https://fdown.net/how-to-download-facebook-videos-2nd-method.php",
+        "https://fdown.net/es/index.php",
+        "https://fdown.net/es/how-to-download-facebook-videos.php",
+        "https://fdown.net/es/how-to-facebook-downloader-chrome-extension.php",
+        "https://fdown.net/es/how-to-download-private-facebook-videos-online.php",
+        "https://fdown.net/es/private-downloader.php",
+        "https://fdown.net/es/contact.php",
+        "https://fdown.net/es/privacy.php",
+        "https://fdown.net/es/about.php",
+        "https://fdown.net/pt/index.php",
+        "https://fdown.net/pt/how-to-download-facebook-videos.php",
+        "https://fdown.net/pt/how-to-facebook-downloader-chrome-extension.php",
+        "https://fdown.net/pt/how-to-download-private-facebook-videos-online.php",
+        "https://fdown.net/pt/private-downloader.php",
+        "https://fdown.net/pt/contact.php",
+        "https://fdown.net/pt/privacy.php",
+        "https://fdown.net/pt/about.php",
+        "https://fdown.net/de/index.php",
+        "https://fdown.net/de/how-to-download-facebook-videos.php",
+        "https://fdown.net/de/how-to-facebook-downloader-chrome-extension.php",
+        "https://fdown.net/de/how-to-download-private-facebook-videos-online.php",
+        "https://fdown.net/de/private-downloader.php",
+        "https://fdown.net/de/contact.php",
+        "https://fdown.net/de/privacy.php",
+        "https://fdown.net/de/about.php",
+        "https://fdown.net/fr/index.php"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [],
+        "mcp": [],
+        "reel": [],
+        "stor": [],
+        "video": [
+          "https://fdown.net/how-to-download-facebook-videos.php",
+          "https://fdown.net/how-to-download-private-facebook-videos-online.php",
+          "https://fdown.net/how-to-download-facebook-videos-2nd-method.php"
+        ],
+        "photo": []
+      },
+      "fetch_ms": 318.1
+    },
+    {
+      "url": "https://indown.io/robots.txt",
+      "final_url": "https://indown.io/robots.txt",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 64,
+      "truncated": false,
+      "directives": [
+        "User-agent: *",
+        "Disallow:",
+        "Sitemap: https://indown.io/sitemap.xml"
+      ],
+      "fetch_ms": 393.54
+    },
+    {
+      "url": "https://indown.io/sitemap.xml",
+      "final_url": "https://indown.io/sitemap.xml",
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 34788,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 211,
+      "location_sample": [
+        "https://indown.io/en6",
+        "https://indown.io/ar4",
+        "https://indown.io/bn4",
+        "https://indown.io/zh4",
+        "https://indown.io/fr4",
+        "https://indown.io/de4",
+        "https://indown.io/hi4",
+        "https://indown.io/hu4",
+        "https://indown.io/id4",
+        "https://indown.io/it4",
+        "https://indown.io/ja4",
+        "https://indown.io/ko4",
+        "https://indown.io/pl4",
+        "https://indown.io/pt4",
+        "https://indown.io/ru4",
+        "https://indown.io/es4",
+        "https://indown.io/sw4",
+        "https://indown.io/te4",
+        "https://indown.io/th4",
+        "https://indown.io/tr4",
+        "https://indown.io/uk4",
+        "https://indown.io/tiktok-downloader/en4",
+        "https://indown.io/reels/en6",
+        "https://indown.io/photo/en5",
+        "https://indown.io/insta-dp-viewer/en4",
+        "https://indown.io/insta-stories-download/en4",
+        "https://indown.io/instagram-highlights-download/en4",
+        "https://indown.io/advertise-with-us",
+        "https://indown.io/about-us",
+        "https://indown.io/contact-us",
+        "https://indown.io/privacy-policy",
+        "https://indown.io/tiktok-downloader/ar5",
+        "https://indown.io/reels/ar5",
+        "https://indown.io/photo/ar5",
+        "https://indown.io/insta-dp-viewer/ar5",
+        "https://indown.io/insta-stories-download/ar5",
+        "https://indown.io/instagram-highlights-download/ar5",
+        "https://indown.io/advertise-with-us/ar",
+        "https://indown.io/about-us/ar",
+        "https://indown.io/contact-us/ar"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [],
+        "mcp": [],
+        "reel": [
+          "https://indown.io/reels/en6",
+          "https://indown.io/reels/ar5",
+          "https://indown.io/reels/bn5"
+        ],
+        "stor": [
+          "https://indown.io/insta-stories-download/en4",
+          "https://indown.io/insta-stories-download/ar5",
+          "https://indown.io/insta-stories-download/bn5"
+        ],
+        "video": [],
+        "photo": [
+          "https://indown.io/photo/en5",
+          "https://indown.io/photo/ar5",
+          "https://indown.io/photo/bn5"
+        ]
+      },
+      "fetch_ms": 714.15
+    },
+    {
+      "url": "https://saveclip.app/robots.txt",
+      "final_url": "https://saveclip.app/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": null,
+      "bytes_read": 176,
+      "truncated": false,
+      "directives": [
+        "User-Agent: *",
+        "Disallow: /collections/vendors",
+        "Disallow: /collections/vendors/",
+        "Disallow: */1000*",
+        "Disallow: /api/",
+        "Disallow: *?q=*",
+        "Sitemap: https://saveclip.app/sitemap.xml"
+      ],
+      "fetch_ms": 156.46
+    },
+    {
+      "url": "https://saveclip.app/sitemap.xml",
+      "final_url": "https://saveclip.app/sitemap.xml",
+      "status": 200,
+      "content_type": "text/xml",
+      "x_robots_tag": null,
+      "bytes_read": 21258,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 300,
+      "location_sample": [
+        "https://saveclip.app/en8",
+        "https://saveclip.app/vi9",
+        "https://saveclip.app/ar9",
+        "https://saveclip.app/cz9",
+        "https://saveclip.app/de9",
+        "https://saveclip.app/es8",
+        "https://saveclip.app/fr9",
+        "https://saveclip.app/hi9",
+        "https://saveclip.app/id8",
+        "https://saveclip.app/it9",
+        "https://saveclip.app/ja9",
+        "https://saveclip.app/ko9",
+        "https://saveclip.app/pl9",
+        "https://saveclip.app/pt8",
+        "https://saveclip.app/ro9",
+        "https://saveclip.app/ru9",
+        "https://saveclip.app/th9",
+        "https://saveclip.app/tr9",
+        "https://saveclip.app/uk9",
+        "https://saveclip.app/zh-cn9",
+        "https://saveclip.app/zh-tw9",
+        "https://saveclip.app/ms9",
+        "https://saveclip.app/hu9",
+        "https://saveclip.app/nl9",
+        "https://saveclip.app/el9",
+        "https://saveclip.app/he9",
+        "https://saveclip.app/fa9",
+        "https://saveclip.app/no9",
+        "https://saveclip.app/sv9",
+        "https://saveclip.app/fi9",
+        "https://saveclip.app/en8/download-video-instagram",
+        "https://saveclip.app/vi9/download-video-instagram",
+        "https://saveclip.app/ar9/download-video-instagram",
+        "https://saveclip.app/cz9/download-video-instagram",
+        "https://saveclip.app/de9/download-video-instagram",
+        "https://saveclip.app/es8/download-video-instagram",
+        "https://saveclip.app/fr9/download-video-instagram",
+        "https://saveclip.app/hi9/download-video-instagram",
+        "https://saveclip.app/id8/download-video-instagram",
+        "https://saveclip.app/it9/download-video-instagram"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [],
+        "mcp": [],
+        "reel": [
+          "https://saveclip.app/en8/instagram-reels-video-download",
+          "https://saveclip.app/vi9/instagram-reels-video-download",
+          "https://saveclip.app/ar9/instagram-reels-video-download"
+        ],
+        "stor": [
+          "https://saveclip.app/en8/instagram-story-download",
+          "https://saveclip.app/vi9/instagram-story-download",
+          "https://saveclip.app/ar9/instagram-story-download"
+        ],
+        "video": [
+          "https://saveclip.app/en8/download-video-instagram",
+          "https://saveclip.app/vi9/download-video-instagram",
+          "https://saveclip.app/ar9/download-video-instagram"
+        ],
+        "photo": [
+          "https://saveclip.app/en8/instagram-photo-download",
+          "https://saveclip.app/vi9/instagram-photo-download",
+          "https://saveclip.app/ar9/instagram-photo-download"
+        ]
+      },
+      "fetch_ms": 153.98
+    },
+    {
+      "url": "https://snapinsta.app/robots.txt",
+      "status": null,
+      "availability": "URLError: <urlopen error [Errno 11002] getaddrinfo failed>",
+      "fetch_ms": 0.45
+    },
+    {
+      "url": "https://snapinsta.app/sitemap.xml",
+      "status": null,
+      "availability": "URLError: <urlopen error [Errno 11002] getaddrinfo failed>",
+      "fetch_ms": 0.25
+    },
+    {
+      "url": "https://sssinstagram.com/robots.txt",
+      "final_url": "https://sssinstagram.com/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": null,
+      "bytes_read": 164,
+      "truncated": false,
+      "directives": [
+        "User-Agent: *",
+        "Allow: /",
+        "Disallow: /p/*",
+        "Disallow: /cdn-cgi/",
+        "Sitemap: https://sssinstagram.com/sitemap.xml",
+        "Sitemap: https://sssinstagram.com/sitemap-pt-redirects.xml"
+      ],
+      "fetch_ms": 405.2
+    },
+    {
+      "url": "https://sssinstagram.com/sitemap.xml",
+      "final_url": "https://sssinstagram.com/sitemap.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "x_robots_tag": null,
+      "bytes_read": 891783,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 292,
+      "location_sample": [
+        "https://sssinstagram.com/ar",
+        "https://sssinstagram.com/bn",
+        "https://sssinstagram.com/cs",
+        "https://sssinstagram.com/de",
+        "https://sssinstagram.com/el",
+        "https://sssinstagram.com/en1",
+        "https://sssinstagram.com/es",
+        "https://sssinstagram.com/fa",
+        "https://sssinstagram.com/fr",
+        "https://sssinstagram.com/hi",
+        "https://sssinstagram.com/hu",
+        "https://sssinstagram.com/id",
+        "https://sssinstagram.com/it",
+        "https://sssinstagram.com/ja",
+        "https://sssinstagram.com/ko",
+        "https://sssinstagram.com/ms",
+        "https://sssinstagram.com/nl",
+        "https://sssinstagram.com/pl",
+        "https://pt.sssinstagram.com/",
+        "https://sssinstagram.com/ro",
+        "https://sssinstagram.com/ru",
+        "https://sssinstagram.com/sk",
+        "https://sssinstagram.com/sr",
+        "https://sssinstagram.com/sv",
+        "https://sssinstagram.com/th",
+        "https://sssinstagram.com/tr",
+        "https://sssinstagram.com/uk",
+        "https://sssinstagram.com/vi",
+        "https://sssinstagram.com/zh",
+        "https://sssinstagram.com/ar/video-downloader",
+        "https://sssinstagram.com/bn/video-downloader",
+        "https://sssinstagram.com/cs/video-downloader",
+        "https://sssinstagram.com/de/video-downloader",
+        "https://sssinstagram.com/el/video-downloader",
+        "https://sssinstagram.com/en1/video-downloader",
+        "https://sssinstagram.com/es/video-downloader",
+        "https://sssinstagram.com/fa/video-downloader",
+        "https://sssinstagram.com/fr/video-downloader",
+        "https://sssinstagram.com/hi/video-downloader",
+        "https://sssinstagram.com/hu/video-downloader"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [
+          "https://sssinstagram.com/api"
+        ],
+        "mcp": [
+          "https://sssinstagram.com/mcp"
+        ],
+        "reel": [
+          "https://sssinstagram.com/ar/reels-downloader",
+          "https://sssinstagram.com/bn/reels-downloader",
+          "https://sssinstagram.com/cs/reels-downloader"
+        ],
+        "stor": [
+          "https://sssinstagram.com/ar/story-saver",
+          "https://sssinstagram.com/bn/story-saver",
+          "https://sssinstagram.com/cs/story-saver"
+        ],
+        "video": [
+          "https://sssinstagram.com/ar/video-downloader",
+          "https://sssinstagram.com/bn/video-downloader",
+          "https://sssinstagram.com/cs/video-downloader"
+        ],
+        "photo": [
+          "https://sssinstagram.com/ar/photo-downloader",
+          "https://sssinstagram.com/bn/photo-downloader",
+          "https://sssinstagram.com/cs/photo-downloader"
+        ]
+      },
+      "fetch_ms": 804.09
+    },
+    {
+      "url": "https://ssyoutube.com/robots.txt",
+      "final_url": "https://ssyoutube.com/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "x_robots_tag": null,
+      "bytes_read": 91,
+      "truncated": false,
+      "directives": [
+        "User-agent: Googlebot",
+        "Allow: /",
+        "Disallow: /embed/",
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /embed/"
+      ],
+      "fetch_ms": 123.6
+    },
+    {
+      "url": "https://ssyoutube.com/sitemap.xml",
+      "final_url": "https://ssyoutube.com/blocked",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": "noindex",
+      "bytes_read": 3257,
+      "truncated": false,
+      "metadata": {
+        "title": "YouTube Video Download - SSYouTube.com | Fast & Free",
+        "canonical": [],
+        "hreflang": [],
+        "robots": [
+          "noindex"
+        ],
+        "lang": "en",
+        "description_characters": 210,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 0,
+          "h3": 0
+        },
+        "h1": [
+          "Subject: Discontinuation of Service in India"
+        ]
+      },
+      "links": [
+        "https://en.ssyoutube.com/1ab/",
+        "https://pdfedit.pro/",
+        "https://savefromhub.to/"
+      ],
+      "ad_script_markers_not_served_ad_proof": [],
+      "fetch_ms": 199.9
+    },
+    {
+      "url": "https://fastdl.app/hi3vQ",
+      "final_url": "https://fastdl.app/hi3vQ",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "x_robots_tag": null,
+      "bytes_read": 62712,
+      "truncated": false,
+      "metadata": {
+        "title": "Instagram वीडियो फोटो डाउनलोड - मुफ्त",
+        "canonical": [
+          "https://fastdl.app/hi3vQ"
+        ],
+        "hreflang": [
+          {
+            "lang": "ar",
+            "url": "https://fastdl.app/ar3Pk"
+          },
+          {
+            "lang": "bn",
+            "url": "https://fastdl.app/bn3Am"
+          },
+          {
+            "lang": "cs",
+            "url": "https://fastdl.app/cs3lT"
+          },
+          {
+            "lang": "de",
+            "url": "https://fastdl.app/de3Nu"
+          },
+          {
+            "lang": "en",
+            "url": "https://fastdl.app/en5IW"
+          },
+          {
+            "lang": "es",
+            "url": "https://fastdl.app/es3ni"
+          },
+          {
+            "lang": "fa",
+            "url": "https://fastdl.app/fa3iR"
+          },
+          {
+            "lang": "fr",
+            "url": "https://fastdl.app/fr3MR"
+          },
+          {
+            "lang": "hi",
+            "url": "https://fastdl.app/hi3vQ"
+          },
+          {
+            "lang": "id",
+            "url": "https://fastdl.app/id3Uw"
+          },
+          {
+            "lang": "it",
+            "url": "https://fastdl.app/it3cE"
+          },
+          {
+            "lang": "ja",
+            "url": "https://fastdl.app/ja3Ew"
+          },
+          {
+            "lang": "ko",
+            "url": "https://fastdl.app/ko3SF"
+          },
+          {
+            "lang": "ms",
+            "url": "https://fastdl.app/ms3Jn"
+          },
+          {
+            "lang": "nl",
+            "url": "https://fastdl.app/nl3fy"
+          },
+          {
+            "lang": "pl",
+            "url": "https://fastdl.app/pl3bF"
+          },
+          {
+            "lang": "pt",
+            "url": "https://fastdl.app/pt3gu"
+          },
+          {
+            "lang": "pt-br",
+            "url": "https://fastdl.app/pt3gu"
+          },
+          {
+            "lang": "ro",
+            "url": "https://fastdl.app/ro3Sh"
+          },
+          {
+            "lang": "ru",
+            "url": "https://fastdl.app/ru3iP"
+          },
+          {
+            "lang": "sk",
+            "url": "https://fastdl.app/sk3pE"
+          },
+          {
+            "lang": "sv",
+            "url": "https://fastdl.app/sv3OX"
+          },
+          {
+            "lang": "th",
+            "url": "https://fastdl.app/th3Jk"
+          },
+          {
+            "lang": "tr",
+            "url": "https://fastdl.app/tr3jB"
+          },
+          {
+            "lang": "vi",
+            "url": "https://fastdl.app/vi3nF"
+          },
+          {
+            "lang": "zh",
+            "url": "https://fastdl.app/zh3Iq"
+          },
+          {
+            "lang": "x-default",
+            "url": "https://fastdl.app/en5IW"
+          }
+        ],
+        "robots": [],
+        "lang": "hi",
+        "description_characters": 336,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 6,
+          "h3": 21
+        },
+        "h1": [
+          "इंस्टाग्राम डाउनलोडर"
+        ]
+      },
+      "links": [
+        "https://fastdl.app/api",
+        "https://fastdl.app/ar3Pk",
+        "https://fastdl.app/bn3Am",
+        "https://fastdl.app/contact-us",
+        "https://fastdl.app/cs3lT",
+        "https://fastdl.app/de3Nu",
+        "https://fastdl.app/en5IW",
+        "https://fastdl.app/es3ni",
+        "https://fastdl.app/fa3iR",
+        "https://fastdl.app/fastdl",
+        "https://fastdl.app/fr3MR",
+        "https://fastdl.app/hi/apk",
+        "https://fastdl.app/hi/faq",
+        "https://fastdl.app/hi/photo",
+        "https://fastdl.app/hi3AV/instagram-reels-download",
+        "https://fastdl.app/hi3DF/instagram-anonymously-viewer",
+        "https://fastdl.app/hi3Eo/story-saver",
+        "https://fastdl.app/hi3cc/video",
+        "https://fastdl.app/hi3gT/carousel",
+        "https://fastdl.app/hi3pL/igtv",
+        "https://fastdl.app/id3Uw",
+        "https://fastdl.app/it3cE",
+        "https://fastdl.app/ja3Ew",
+        "https://fastdl.app/ko3SF",
+        "https://fastdl.app/mcp",
+        "https://fastdl.app/ms3Jn",
+        "https://fastdl.app/nl3fy",
+        "https://fastdl.app/pl3bF",
+        "https://fastdl.app/privacy-policy",
+        "https://fastdl.app/pt3gu",
+        "https://fastdl.app/ro3Sh",
+        "https://fastdl.app/ru3iP",
+        "https://fastdl.app/sk3pE",
+        "https://fastdl.app/sv3OX",
+        "https://fastdl.app/terms-and-conditions",
+        "https://fastdl.app/th3Jk",
+        "https://fastdl.app/tr3jB",
+        "https://fastdl.app/vi3nF",
+        "https://fastdl.app/zh3Iq",
+        "https://www.facebook.com/groups/1413846933013992/",
+        "https://www.instagram.com/fastdl.app/",
+        "https://www.tiktok.com/@fastdl.app",
+        "https://www.youtube.com/@FastDLapp",
+        "https://x.com/FastDLapp"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 88.18
+    },
+    {
+      "url": "https://indown.io/hi4",
+      "final_url": "https://indown.io/hi4",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "x_robots_tag": null,
+      "bytes_read": 77784,
+      "truncated": false,
+      "metadata": {
+        "title": "इंस्टाग्राम वीडियो डाउनलोडर | तेज़ और सुरक्षित",
+        "canonical": [
+          "https://indown.io/hi4"
+        ],
+        "hreflang": [
+          {
+            "lang": "x-default",
+            "url": "https://indown.io/en6"
+          },
+          {
+            "lang": "en",
+            "url": "https://indown.io/en6"
+          },
+          {
+            "lang": "ar",
+            "url": "https://indown.io/ar4"
+          },
+          {
+            "lang": "bn",
+            "url": "https://indown.io/bn4"
+          },
+          {
+            "lang": "zh",
+            "url": "https://indown.io/zh4"
+          },
+          {
+            "lang": "fr",
+            "url": "https://indown.io/fr4"
+          },
+          {
+            "lang": "de",
+            "url": "https://indown.io/de4"
+          },
+          {
+            "lang": "hi",
+            "url": "https://indown.io/hi4"
+          },
+          {
+            "lang": "hu",
+            "url": "https://indown.io/hu4"
+          },
+          {
+            "lang": "id",
+            "url": "https://indown.io/id4"
+          },
+          {
+            "lang": "it",
+            "url": "https://indown.io/it4"
+          },
+          {
+            "lang": "ja",
+            "url": "https://indown.io/ja4"
+          },
+          {
+            "lang": "ko",
+            "url": "https://indown.io/ko4"
+          },
+          {
+            "lang": "pl",
+            "url": "https://indown.io/pl4"
+          },
+          {
+            "lang": "pt",
+            "url": "https://indown.io/pt4"
+          },
+          {
+            "lang": "ru",
+            "url": "https://indown.io/ru4"
+          },
+          {
+            "lang": "es",
+            "url": "https://indown.io/es4"
+          },
+          {
+            "lang": "sw",
+            "url": "https://indown.io/sw4"
+          },
+          {
+            "lang": "te",
+            "url": "https://indown.io/te4"
+          },
+          {
+            "lang": "th",
+            "url": "https://indown.io/th4"
+          },
+          {
+            "lang": "tr",
+            "url": "https://indown.io/tr4"
+          },
+          {
+            "lang": "uk",
+            "url": "https://indown.io/uk4"
+          }
+        ],
+        "robots": [],
+        "lang": "hi",
+        "description_characters": 161,
+        "heading_counts": {
+          "h1": 1,
+          "h2": 16,
+          "h3": 0
+        },
+        "h1": [
+          "इंस्टाग्राम वीडियो डाउनलोड"
+        ]
+      },
+      "links": [
+        "https://api.whatsapp.com/send?text=https://indown.io",
+        "https://indown.io/about-us/hi",
+        "https://indown.io/advertise-with-us/hi",
+        "https://indown.io/ar4",
+        "https://indown.io/bn4",
+        "https://indown.io/contact-us/hi",
+        "https://indown.io/de4",
+        "https://indown.io/en6",
+        "https://indown.io/es4",
+        "https://indown.io/fr4",
+        "https://indown.io/hi4",
+        "https://indown.io/hu4",
+        "https://indown.io/id4",
+        "https://indown.io/insta-dp-viewer/hi5",
+        "https://indown.io/insta-stories-download/hi5",
+        "https://indown.io/instagram-highlights-download/hi5",
+        "https://indown.io/it4",
+        "https://indown.io/ja4",
+        "https://indown.io/ko4",
+        "https://indown.io/photo/hi5",
+        "https://indown.io/pl4",
+        "https://indown.io/privacy-policy",
+        "https://indown.io/pt4",
+        "https://indown.io/reels/hi5",
+        "https://indown.io/ru4",
+        "https://indown.io/sw4",
+        "https://indown.io/te4",
+        "https://indown.io/th4",
+        "https://indown.io/tiktok-downloader/hi5",
+        "https://indown.io/tr4",
+        "https://indown.io/uk4",
+        "https://indown.io/zh4",
+        "https://t.me/share/url?url=https://indown.io",
+        "https://www.facebook.com/sharer/sharer.php?u=https://indown.io",
+        "https://x.com/intent/tweet?text=https://indown.io"
+      ],
+      "ad_script_markers_not_served_ad_proof": [
+        "adsbygoogle",
+        "googlesyndication"
+      ],
+      "fetch_ms": 414.42
+    },
+    {
+      "url": "https://en1.savefrom.net/sitemap2.xml",
+      "final_url": "https://en1.savefrom.net/sitemap2.xml",
+      "status": 200,
+      "content_type": "application/xml",
+      "x_robots_tag": null,
+      "bytes_read": 259059,
+      "truncated": false,
+      "sitemap_type": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+      "locations_count": 53,
+      "location_sample": [
+        "https://en1.savefrom.net/21jn/",
+        "https://en1.savefrom.net/1/advertising.php",
+        "https://en1.savefrom.net/2cC/apk",
+        "https://en1.savefrom.net/2nk/contact.php",
+        "https://en1.savefrom.net/1/api.php",
+        "https://en1.savefrom.net/1/EULA.html",
+        "https://en1.savefrom.net/1/faq.php",
+        "https://en1.savefrom.net/1/helper-safari.php",
+        "https://en1.savefrom.net/4xt/privacy-policy.html",
+        "https://en1.savefrom.net/1/savefrom-helper-for-google-chrome.php",
+        "https://en1.savefrom.net/1/savefrom-helper-for-microsoft-edge.php",
+        "https://en1.savefrom.net/1/savefrom-helper-for-yandex-browser.php",
+        "https://en1.savefrom.net/12kW/sf",
+        "https://en1.savefrom.net/1/terms.html",
+        "https://en1.savefrom.net/1OD/user.php",
+        "https://en1.savefrom.net/login.php",
+        "https://en1.savefrom.net/2ID/userjs-for-google-chrome.php",
+        "https://en1.savefrom.net/1/userjs-setup.php",
+        "https://en1.savefrom.net/1/userjs-tm-setup.php",
+        "https://en1.savefrom.net/1/webmaster.php",
+        "https://en1.savefrom.net/14YQ/reddit-video-downloader",
+        "https://en1.savefrom.net/1-youtube-video-downloader-24zT/",
+        "https://en1.savefrom.net/7-how-to-download-vk-music-videos-photos-5Sw.html",
+        "https://en1.savefrom.net/9-how-to-download-facebook-video-9wx.html",
+        "https://en1.savefrom.net/10-how-to-download-dailymotion-video-2YB.html",
+        "https://en1.savefrom.net/11-how-to-download-vimeo-video-2xj.html",
+        "https://en1.savefrom.net/15-how-to-download-youtube-video-on-iphone-6Sj.html",
+        "https://en1.savefrom.net/16-youtube-downloader-app-7Ca.html",
+        "https://en1.savefrom.net/19-ssyoutube-10sx.html",
+        "https://en1.savefrom.net/20-download-instagram-stories-3cK.html",
+        "https://en1.savefrom.net/21-youtube-to-mp4-41IR.html",
+        "https://en1.savefrom.net/22-threads-downloader-7rb.html",
+        "https://en1.savefrom.net/23-youtube-shorts-downloader-9rZ.html",
+        "https://en1.savefrom.net/25-instagram-reels-download-5Ie.html",
+        "https://en1.savefrom.net/26-instagram-viewer-7ZD.html",
+        "https://en1.savefrom.net/27-tiktok-mp3-4sA.html",
+        "https://en1.savefrom.net/28-tiktok-mp4-4bP.html",
+        "https://en1.savefrom.net/100-how-to-2Pj.html",
+        "https://en1.savefrom.net/102-youtube-music-downloader-19QZ.html",
+        "https://en1.savefrom.net/103-how-to-remove-ads-1.html"
+      ],
+      "feature_samples": {
+        "compare": [],
+        "api": [
+          "https://en1.savefrom.net/1/api.php"
+        ],
+        "mcp": [],
+        "reel": [
+          "https://en1.savefrom.net/25-instagram-reels-download-5Ie.html"
+        ],
+        "stor": [
+          "https://en1.savefrom.net/20-download-instagram-stories-3cK.html"
+        ],
+        "video": [
+          "https://en1.savefrom.net/14YQ/reddit-video-downloader",
+          "https://en1.savefrom.net/1-youtube-video-downloader-24zT/",
+          "https://en1.savefrom.net/7-how-to-download-vk-music-videos-photos-5Sw.html"
+        ],
+        "photo": [
+          "https://en1.savefrom.net/7-how-to-download-vk-music-videos-photos-5Sw.html"
+        ]
+      },
+      "fetch_ms": 340.63
+    }
+  ],
+  "pagespeed_probe": {
+    "url": "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&url=https%3A%2F%2Ffastdl.app%2Fen5IW",
+    "status": 429,
+    "availability": "HTTP error; no bypass attempted",
+    "fetch_ms": 357.82
+  }
+}

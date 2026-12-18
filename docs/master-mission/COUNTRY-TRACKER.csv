@@ -1,0 +1,14 @@
+country_code,country,candidate_languages,demand_validated,gsc_impressions,gsc_clicks,rank_source,observed_month,status
+IN,India,en;hi,false,,,,,NOT_MEASURED
+US,United States,en,false,,,,,NOT_MEASURED
+GB,United Kingdom,en,false,,,,,NOT_MEASURED
+CA,Canada,en;fr,false,,,,,NOT_MEASURED
+AU,Australia,en,false,,,,,NOT_MEASURED
+ID,Indonesia,id,false,,,,,NOT_MEASURED
+BR,Brazil,pt-BR,false,,,,,NOT_MEASURED
+MX,Mexico,es,false,,,,,NOT_MEASURED
+DE,Germany,de,false,,,,,NOT_MEASURED
+FR,France,fr,false,,,,,NOT_MEASURED
+ES,Spain,es,false,,,,,NOT_MEASURED
+SA,Saudi Arabia,ar,false,,,,,NOT_MEASURED
+AE,United Arab Emirates,ar;en,false,,,,,NOT_MEASURED

@@ -1,0 +1,44 @@
+{
+  "name": "vidload",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VIDLOAD Part 1: authorized media feasibility and local foundation",
+  "engines": {
+    "node": ">=24.19.0 <27",
+    "npm": ">=11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "tsx apps/api/src/server.ts",
+    "dev:web": "npm run dev --workspace @vidload/web",
+    "fixtures:generate": "node scripts/generate-media.mjs",
+    "poc": "tsx scripts/run-poc.ts",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace @vidload/web",
+    "test": "vitest run --reporter=default --reporter=json --outputFile=docs/evidence/unit-results.json",
+    "test:e2e": "playwright test",
+    "browser:install": "node scripts/install-browser.mjs",
+    "build": "npm run build --workspace @vidload/web",
+    "costs": "node scripts/cost-model.mjs",
+    "research": "python scripts/research-competitors.py",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "fastify": "5.12.10",
+    "ipaddr.js": "2.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "ffmpeg-static": "5.3.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

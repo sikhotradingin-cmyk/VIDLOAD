@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-12-18T21:37:36.665Z",
+  "cwd": "C:\\Users\\9823a\\Desktop\\Vidload",
+  "initialWorkspace": {
+    "empty": true,
+    "gitInitialized": false,
+    "existingAgentWork": false,
+    "ancestorInstructionsFound": false
+  },
+  "tools": {
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "python": "Python 3.14.7",
+    "git": "git version 2.55.0.windows.5"
+  },
+  "packages": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "tailwindcss": "4.3.5",
+    "fastify": "5.12.10",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "ffmpeg-static": "5.3.0",
+    "tsx": "4.23.16"
+  }
+}

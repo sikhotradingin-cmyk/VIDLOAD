@@ -1,0 +1,14 @@
+import MediaTool from './tool';
+function Mark() { return <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M10 9l6 14 6-14M16 7v10" fill="none" stroke="#f3f8ec" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>; }
+export default function Home() {
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <div className="lab-banner">PART 1 · LOCAL FEASIBILITY BUILD <span>Original test media only</span></div>
+    <header className="header wrap"><a className="brand" href="/" aria-label="VIDLOAD home"><Mark/>VIDLOAD<span className="brand-dot">.in</span></a><nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#capabilities">Capabilities</a></nav><span className="privacy-chip">No social passwords</span></header>
+    <main id="main">
+      <section className="hero wrap" aria-labelledby="hero-title"><p className="eyebrow"><span/> YOUR MEDIA, MADE SIMPLE</p><h1 id="hero-title">Paste. Download.<br/><em>Enjoy.</em></h1><p className="hero-copy">A simpler home for the media you’re allowed to save.<br className="desktop-break"/> Start with an original VIDLOAD sample.</p><MediaTool/><p className="under-tool">Clear permissions. Real previews. No confusing download buttons.</p></section>
+      <section className="steps-section" id="how-it-works"><div className="wrap"><p className="eyebrow">A LITTLE LESS FRICTION</p><h2>From link to file, in three steps.</h2><div className="steps"><article><span className="step-number">01</span><h3>Bring your link</h3><p>Paste a media URL. We identify the source and check whether it is supported.</p></article><article><span className="step-number">02</span><h3>Check what’s available</h3><p>Permissions come first. Available formats and a preview appear for permitted media.</p></article><article><span className="step-number">03</span><h3>Save your media</h3><p>Choose a verified format. The local sample downloads directly from its source.</p></article></div></div></section>
+      <section className="capabilities wrap" id="capabilities"><div><p className="eyebrow">BUILT ON CLEAR BOUNDARIES</p><h2>Useful tools.<br/>Honest capabilities.</h2><p>We’re testing the foundation before adding more sources. A supported link never replaces permission.</p></div><dl><div><dt>Original VIDLOAD media</dt><dd className="available">Available locally</dd></div><div><dt>Instagram & Facebook</dt><dd>Integration blocked</dd></div><div><dt>YouTube</dt><dd>Creator guidance planned</dd></div><div><dt>Conversion & compression</dt><dd>Planned for Part 2</dd></div></dl></section>
+    </main><footer className="wrap"><a className="brand" href="/"><Mark/>VIDLOAD</a><p>Thoughtful tools for your media.</p><span>Local build · No ads or analytics enabled</span></footer>
+  </>;
+}

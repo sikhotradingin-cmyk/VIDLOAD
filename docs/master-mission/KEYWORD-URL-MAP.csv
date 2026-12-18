@@ -1,0 +1,8 @@
+cluster,primary_url,page_type,primary_intent,related_variants,capability_gate,index_status,next_validation
+instagram-video,/instagram/video/,tool,Authorized video action,download video instagram;instagram video download;instagram video downloader,Official account integration proof,UNPUBLISHED,Validate rights and search intent
+instagram-story,/instagram/stories/,tool,Authorized active story,instagram story download;story saver,Eligible story API and expiry tests,UNPUBLISHED,Check ambiguous story saver intent
+instagram-reels,/instagram/reels/,tool,Authorized reel,instagram reels download,Official account integration proof,UNPUBLISHED,Validate distinctive page usefulness
+facebook-video,/facebook/video/,tool,Authorized Facebook video,facebook video download,Current Graph read/delivery proof,UNPUBLISHED,Verify current endpoint/scopes
+youtube-creator-export,/youtube/creator-download-guide/,guide,Export own uploads,download my YouTube videos,Reviewed Studio/Takeout guidance,UNPUBLISHED,Write original guide in Part 2
+video-compression,/tools/video-compressor/,utility,Compress owned file,video compressor,Isolated tested processor,UNPUBLISHED,Benchmark quality/size/compute
+video-conversion,/tools/video-converter/,utility,Convert owned file,convert video to mp4,Isolated tested processor,UNPUBLISHED,Define supported codecs/limits

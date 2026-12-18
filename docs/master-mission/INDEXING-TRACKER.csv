@@ -1,0 +1,4 @@
+url,locale,publication_state,expected_http_status,index_directive,sitemap_included,gsc_status,bing_status,last_checked_utc,notes
+https://vidload.in/,en,LOCAL_SCAFFOLD,200,noindex,false,,,,Local only; live domain not deployed or checked
+https://vidload.in/instagram/video/,en,BLOCKED,404,unpublished,false,,,,Expected local status; not a live domain claim
+https://vidload.in/youtube/creator-download-guide/,en,PLANNED,404,unpublished,false,,,,Write only after Part 2 instruction

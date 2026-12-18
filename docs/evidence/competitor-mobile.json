@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-18T21:29:05.647Z",
+  "observations": [
+    {
+      "name": "indown",
+      "url": "https://indown.io/en6",
+      "status": 200,
+      "finalUrl": "https://indown.io/en6",
+      "viewportWidth": 412,
+      "documentWidth": 412,
+      "visibleInputs": [
+        {
+          "type": "text",
+          "hasLabel": true,
+          "placeholder": "Paste valid link here..."
+        }
+      ],
+      "adSlots": 3,
+      "note": "Read-only first viewport. No media submitted, ads clicked, logins, or challenges bypassed. Not a full usability or performance audit."
+    },
+    {
+      "name": "fastdl",
+      "url": "https://fastdl.app/en5IW",
+      "status": 200,
+      "finalUrl": "https://fastdl.app/en5IW",
+      "viewportWidth": 412,
+      "documentWidth": 412,
+      "visibleInputs": [
+        {
+          "type": "text",
+          "hasLabel": true,
+          "placeholder": "Insert instagram link here"
+        }
+      ],
+      "adSlots": 4,
+      "note": "Read-only first viewport. No media submitted, ads clicked, logins, or challenges bypassed. Not a full usability or performance audit."
+    },
+    {
+      "name": "savefrom",
+      "url": "https://en1.savefrom.net/15xA/download-from-instagram",
+      "status": 200,
+      "finalUrl": "https://en1.savefrom.net/15xA/download-from-instagram",
+      "viewportWidth": 412,
+      "documentWidth": 412,
+      "visibleInputs": [
+        {
+          "type": "text",
+          "hasLabel": false,
+          "placeholder": "Enter the URL"
+        }
+      ],
+      "adSlots": 0,
+      "note": "Read-only first viewport. No media submitted, ads clicked, logins, or challenges bypassed. Not a full usability or performance audit."
+    }
+  ]
+}
