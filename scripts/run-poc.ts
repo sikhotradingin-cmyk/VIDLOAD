@@ -20,6 +20,7 @@ const scenarios = [
   ['missing permission', 'https://media.vidload.test/media/original.mp4', 'PERMISSION_REQUIRED'],
   ['unconfigured Instagram', 'https://instagram.com/reel/test/', 'INTEGRATION_BLOCKED'],
   ['unconfigured Facebook', 'https://facebook.com/reel/123/', 'INTEGRATION_BLOCKED'],
+  ['unconfigured Snapchat', 'https://www.snapchat.com/spotlight/test_spotlight_1', 'INTEGRATION_BLOCKED'],
   ['YouTube download unavailable', 'https://youtu.be/abcdefghijk', 'INTEGRATION_BLOCKED']
 ];
 const results: object[] = []; let failures = 0;

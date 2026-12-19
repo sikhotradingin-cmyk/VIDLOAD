@@ -1,0 +1,78 @@
+{
+  "recordedAt": "2026-12-18T22:12:19.807Z",
+  "branch": "part-02/platform-feasibility",
+  "checkpoint": "7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6",
+  "results": [
+    {
+      "name": "ci",
+      "command": "npm ci",
+      "exitCode": 0,
+      "durationMs": 73612
+    },
+    {
+      "name": "check",
+      "command": "npm run check",
+      "exitCode": 0,
+      "durationMs": 16637
+    },
+    {
+      "name": "poc",
+      "command": "npm run poc",
+      "exitCode": 0,
+      "durationMs": 1565
+    },
+    {
+      "name": "browser",
+      "command": "npm run test:e2e",
+      "exitCode": 0,
+      "durationMs": 17590
+    },
+    {
+      "name": "audit",
+      "command": "npm audit --json",
+      "exitCode": 0,
+      "durationMs": 1392
+    },
+    {
+      "name": "costs",
+      "command": "npm run costs",
+      "exitCode": 0,
+      "durationMs": 564
+    }
+  ],
+  "passed": true,
+  "unit": {
+    "total": 107,
+    "passed": 107,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-18T22:12:01.267Z",
+    "duration": 16535.609999999997,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "poc": {
+    "scenarios": 15,
+    "failures": 0
+  },
+  "knownPackageAdvisories": 0,
+  "liveGate": {
+    "observedAt": "2026-12-18T21:57:57.526Z",
+    "platform": "instagram",
+    "mode": "LIVE_OWNER_LAB",
+    "status": "BLOCKED",
+    "productionReady": false,
+    "requestsAttempted": 0,
+    "providerChargesUSD": 0,
+    "quotaUnits": null,
+    "sensitiveDataStored": false,
+    "reason": "OWNER_CONFIGURATION_MISSING",
+    "elapsedMs": 0.22
+  },
+  "part2A": "BLOCKED",
+  "part2B": "NOT_STARTED",
+  "productionReady": false
+}

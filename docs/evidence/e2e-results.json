@@ -183,12 +183,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1238,
+                  "duration": 1108,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:30.074Z",
+                  "startTime": "2026-12-18T22:28:03.200Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -206,12 +206,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1321,
+                  "duration": 1244,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:35.589Z",
+                  "startTime": "2026-12-18T22:28:08.477Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -240,12 +240,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 637,
+                  "duration": 778,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:31.444Z",
+                  "startTime": "2026-12-18T22:28:04.440Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -263,12 +263,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 736,
+                  "duration": 749,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:37.054Z",
+                  "startTime": "2026-12-18T22:28:09.834Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -297,12 +297,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2002,
+                  "duration": 1932,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:32.084Z",
+                  "startTime": "2026-12-18T22:28:05.221Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -320,12 +320,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 541,
+                  "duration": 572,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:37.794Z",
+                  "startTime": "2026-12-18T22:28:10.586Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -335,7 +335,7 @@
           ],
           "id": "c601ceb5ecfc8efa4a14-e2350e122f3e7072bbb8",
           "file": "workflow.spec.ts",
-          "line": 25,
+          "line": 29,
           "column": 1
         },
         {
@@ -354,12 +354,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 749,
+                  "duration": 724,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:34.089Z",
+                  "startTime": "2026-12-18T22:28:07.157Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -377,12 +377,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 576,
+                  "duration": 570,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-18T21:37:38.338Z",
+                  "startTime": "2026-12-18T22:28:11.163Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -392,7 +392,7 @@
           ],
           "id": "c601ceb5ecfc8efa4a14-a17ab675a376293f936c",
           "file": "workflow.spec.ts",
-          "line": 34,
+          "line": 38,
           "column": 1
         }
       ]
@@ -400,8 +400,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-18T21:37:23.766Z",
-    "duration": 15457.085000000001,
+    "startTime": "2026-12-18T22:27:56.897Z",
+    "duration": 15075.408000000001,
     "expected": 8,
     "skipped": 0,
     "unexpected": 0,

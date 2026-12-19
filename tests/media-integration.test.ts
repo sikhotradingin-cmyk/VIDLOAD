@@ -54,7 +54,7 @@ describe('actual HTTP original-media workflow (no live social integration)', () 
     const signed = fixture.signedUrl('original.mp4').url;
     expect((await fetch(signed.replace(/sig=[a-f0-9]+/, 'sig=deadbeef'))).status).toBe(403);
   });
-  it.each(['https://instagram.com/reel/test/', 'https://facebook.com/reel/123/', 'https://youtu.be/abcdefghijk'])('fails closed for unconfigured social integration %s', async social => {
+  it.each(['https://instagram.com/reel/test/', 'https://facebook.com/reel/123/', 'https://www.snapchat.com/spotlight/test_spotlight_1', 'https://youtu.be/abcdefghijk'])('fails closed for unconfigured social integration %s', async social => {
     const reads = fixture.stats.reads;
     await expect(resolver(social, true)).rejects.toMatchObject({ code: 'INTEGRATION_BLOCKED' });
     expect(fixture.stats.reads).toBe(reads);

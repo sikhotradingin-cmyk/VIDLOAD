@@ -20,6 +20,10 @@ test('blocked integrations, clear control, and permission state are truthful', a
   await page.getByRole('checkbox').check(); await page.getByRole('button', { name: 'Check media' }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'requires a verified official integration' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Download MP4' })).toHaveCount(0);
+  await page.getByLabel('Media URL', { exact: true }).fill('https://www.snapchat.com/spotlight/test_spotlight_1');
+  await page.getByRole('button', { name: 'Check media' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'Snap Public Profile API allowlist approval' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download MP4' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear URL' }).click(); await expect(page.getByLabel('Media URL', { exact: true })).toHaveValue('');
 });
 test('staging SEO controls and unpublished routes', async ({ page, request }) => {

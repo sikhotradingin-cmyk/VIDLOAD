@@ -1,4 +1,6 @@
-# VIDLOAD.IN master plan — mission v1.0
+# VIDLOAD.IN master plan — missions v1.0 / v2.0
+
+Current owner authorization: Part 2, with sequential Part 2A platform feasibility and Part 2B verified-feature implementation. Owner confirmed no Meta app/professional test account is ready. Part 2A research/preparation is implemented; the mandatory live gate is BLOCKED. Part 2B and Parts 3–5 have not started. Do not substitute unrelated utilities or a cosmetic website build for the core social feasibility gate. Read PART-02A-REPORT.md and PART-02-REPORT.md for current handoff; Part 1 remains historical evidence.
 
 Brand: VIDLOAD. Fixed domain: https://vidload.in. Workspace: `C:\Users\9823a\Desktop\Vidload`. Owner coordinates ChatGPT strategy/review, Codex implementation/audit, and possible Antigravity continuation. No production deployment is authorized in Part 1.
 
@@ -7,7 +9,7 @@ The business objective is useful free media utilities, international organic dis
 | Part | Scope | Current state |
 | --- | --- | --- |
 | 1 | Inspect, research, requirements, architecture, actual permitted-media POC, costs, security, SEO/locale plan, branding, handoff | Completed locally with documented integration limitations |
-| 2 | Functional website, approved adapters, upload processing, queue/cache, monitoring, error handling, full testing | Not started; requires a new owner instruction |
+| 2 | 2A official/provider feasibility, then 2B verified functional features | 2A BLOCKED pending owner app/account and supported rights/delivery proof; 2B not started |
 | 3 | AWS/Cloudflare production, security, analytics/search consoles, backups, smoke tests | Not started |
 | 4 | Validated keyword acquisition, intent clusters, localization, technical SEO, backlinks, indexing/rank tracking | Not started |
 | 5 | AEO/GEO, original research, AI search visibility and authority measurement | Not started |

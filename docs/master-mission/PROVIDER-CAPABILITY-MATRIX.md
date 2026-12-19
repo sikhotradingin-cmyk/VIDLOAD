@@ -1,4 +1,48 @@
-# Platform/provider capability matrix — 2026-12-18
+# Platform/provider capability matrix — 2026-12-19 (Mission V2.1)
+
+## Mission V2.1 current matrix (supersedes Part 2A & Part 1 rows below where updated)
+
+| Platform | Feature | Official availability | Required permission/account | Actually tested | Limitations | Cost/quota | Readiness |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Instagram Login | Owner IMAGE/VIDEO metadata and candidate file | Current v27.0 get-started + IG Media | Business/Creator; Business app; `instagram_business_basic`; own/assigned account | Config-block path; simulated contracts; live console paused at Meta login | No credentials; `media_url` omitted for copyright audio/disabled Reel downloads; owner/CDN/file/provenance checks needed | BUC headers unmeasured; no mandatory paid resolver assumed | BLOCKED |
+| Instagram | Reel/video/photo product workflow | Eligible owner objects documented | Same account/grant + audio/content/delivery rights | No live metadata/file/browser test | Instagram Login cannot request `media_product_type`; no arbitrary-public support | Unmeasured | BLOCKED |
+| Instagram | Carousel collections | IG Media `/children` (`GET /{ig-media-id}/children?fields=id,media_type,media_url,thumbnail_url`) | Account-scoped grant, each child eligible | No live call; collection lab not implemented | `permalink` unavailable on individual child photos; item validity/partial failure unknown | Per-item calls/bytes TBD | BLOCKED |
+| Instagram | Stories | `GET /{ig-user-id}/stories` documented; selected IG-Login flow unverified live | Scope family/account/endpoint-specific | No live call | 24-hour active stories only; excludes Live/reshares; `media_url` omitted for copyrighted audio | Unmeasured | BLOCKED |
+| Instagram | Highlights | No suitable commercial Platform route verified; Content Library is separate research product | No VIDLOAD entitlement established | Research only | Research access does not grant public downloader delivery | Unknown | UNSUPPORTED |
+| Facebook | Page video retrieval | `GET /{page-id}/videos` vs `/{video-id}?fields=source` require official/live confirmation; Video node carries removed-after-v3.2 notice | Owner Page + Meta Business app + `pages_show_list` / `pages_read_engagement` candidates + Page token | No live calls; fail-closed adapter only; console paused at Meta login | Ambiguous `source` field; publishing scopes are not read proof | Headers/TTL/billing unmeasured | BLOCKED |
+| Facebook | Reel retrieval | `/{page-id}/video_reels` is **POST-only** publishing (start/upload/finish); `GET` returns *"You cannot perform this operation on this endpoint"* | Separate Page grant + current supported read endpoint via `/{page-id}/videos` or verified node | Research only; fail-closed adapter only | Do not infer retrieval from publishing; no Instagram-scope inheritance | Unmeasured | BLOCKED |
+| Snapchat | Public Profile Spotlight / Stories / Saved Stories | Public Profile API is **allowlist-only**; documented media endpoints focus on AES-256-CBC encrypted uploads/management | Snapchat Business Manager OAuth app + Client ID allowlist approval + `snapchat-profile-api` scope | URL parser + fail-closed adapter + contract tests only | Direct public download URLs unverified; commercial redistribution requires Snap approval | Official quota/pricing unmeasured; wrappers unapproved | BLOCKED |
+| Snapchat | Login Kit media download | Login Kit only grants `user.external_id`, `user.display_name`, `user.bitmoji.avatar` | N/A | Documentation verified | Explicitly provides **no** video, photo, Story, Snap, chat, or contact file access | N/A | UNSUPPORTED |
+| Snapchat | Private Snaps / Private Stories / Chats / My Eyes Only | No authorized public/third-party API | N/A | Explicitly blocked | Never access disappearing content, private Snaps, chats, or My Eyes Only | N/A | UNSUPPORTED |
+| Snapchat | Official Memories export | Official **My Data** portal (`accounts.snapchat.com`) | User's own Snapchat login + 2FA directly on Snapchat | Guidance documented (`SNAPCHAT-OWNER-SETUP.md`) | Excludes My Eyes Only; ZIP archive split for large libraries; user completes directly | No VIDLOAD API cost | GUIDANCE DOCUMENTED |
+| YouTube | Metadata / official player | Data API / IFrame player | Restricted API key or required OAuth; policy-compliant player | Documentation only | No unrestricted MP4 URL | `videos.list` 1 unit; actual project quota unknown | BLOCKED / NOT IMPLEMENTED |
+| YouTube | Creator export | Studio / Takeout | Own official account; eligible upload | Guidance drafted, no export accessed | Menu/download restrictions and separate Premium playback | No VIDLOAD download API used | GUIDANCE DRAFT ONLY |
+| YouTube | Arbitrary audiovisual download | No generic permission established | Prior platform approval where required + rights | Remains blocked | Metadata/partner access not universal export grant | Not available | UNSUPPORTED |
+| Providers | FastDL / Apify / Bright Data / Snapchat wrappers | Commercial offerings independently found | Exact source/commercial delivery/privacy contracts needed | No signup, API run or media test | None qualified | Documented prices + unknown actual billing | NOT APPROVED |
+| Original local source | MP4/WAV/PNG sample | Owner catalog | Project grant | Verified V2.1 `createOriginalMediaProvider` POC/E2E regression | Local only, not social proof | Local timings only | LOCAL POC ONLY |
+| Independent uploads | Compression/conversion/audio/image | Potential local FFmpeg workflow | Patched verified FFmpeg 9.1+ binary + isolated worker + owner direction behind gate | No uploads/worker enabled | Old bundled FFmpeg 6.1.1 synthetic-only; 2B not started | Sensitivity inputs only | DEFERRED |
+
+## Historical Part 2A matrix (preserved)
+
+| Platform | Feature | Official availability | Required permission/account | Actually tested | Limitations | Cost/quota | Readiness |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Instagram Login | Owner IMAGE/VIDEO metadata and candidate file | Current v27.0 get-started +IG Media | Business/Creator; Business app; instagram_business_basic; own/assigned account | Config-block path; simulated contracts only | No credentials; URL may be omitted; exact owner/CDN/file/provenance checks needed | BUC headers unmeasured; no mandatory paid resolver assumed | BLOCKED |
+| Instagram | Reel/video/photo product workflow | Eligible owner objects documented | Same account/grant +audio/content/delivery rights | No live metadata/file/browser test | Instagram Login cannot request media_product_type; no arbitrary-public support | Unmeasured | BLOCKED |
+| Instagram | Carousel collections | IG Media/children documented | Account-scoped grant, each child eligible | No live call; collection lab not implemented | Item validity/partial failure/units unknown | Per-item calls/bytes TBD | BLOCKED |
+| Instagram | Stories | FB-Login Stories read documented; selected IG-Login flow unverified | Scope family/account/endpoint-specific | No live call | 24-hour active stories; exclude Live/reshare per cited reference; do not infer read from publish eligibility | Unmeasured | BLOCKED |
+| Instagram | Highlights | No suitable commercial Platform route verified; Content Library is separate research product | No VIDLOAD entitlement established | Research only | Research access does not grant public downloader delivery | Unknown | UNSUPPORTED |
+| Facebook | Page video retrieval | Current Page Videos read unavailable; Video source reference ambiguous | Current supported read route +Page task/asset/token/scopes/app access first | No live calls or new adapter | Publish endpoints/scopes are not read proof | Headers/TTL/billing unmeasured | BLOCKED |
+| Facebook | Reel retrieval | Publishing guide exists, not retrieval proof | Separate Page grant +current supported read permission | Research only | No Instagram-scope inheritance or publishing-to-read inference | Unmeasured | BLOCKED |
+| YouTube | Metadata / official player | Data API / IFrame player | Restricted API key or required OAuth; policy-compliant player | Documentation only | No unrestricted MP4 URL | videos.list 1 unit; actual project quota unknown | BLOCKED / NOT IMPLEMENTED |
+| YouTube | Creator export | Studio / Takeout | Own official account; eligible upload | Guidance drafted, no export accessed | Menu/download restrictions and separate Premium playback | No VIDLOAD download API used | GUIDANCE DRAFT ONLY |
+| YouTube | Arbitrary audiovisual download | No generic permission established | Prior platform approval where required +rights | Remains blocked | Metadata/partner access not universal export grant | Not available | UNSUPPORTED |
+| Providers | FastDL / Apify / Bright Data | Commercial offerings independently found | Exact source/commercial delivery/privacy contracts needed | No signup, API run or media test | None qualified | Documented prices +unknown actual billing | NOT APPROVED |
+| Original local source | MP4/WAV/PNG sample | Owner catalog | Project grant | Fresh 15 POC /8 browser regression checks | Local only, not social proof | Local timings only | LOCAL POC ONLY |
+| Independent uploads | Compression/conversion/audio/image | Potential local FFmpeg workflow | Patched verified binary +isolated worker +owner direction behind gate | No uploads/worker enabled | Old binary synthetic-only; 2B not started | Sensitivity inputs only | DEFERRED |
+
+Primary sources, account/app/review/TTL/quota detail: PLATFORM-INTEGRATION-RESEARCH.md. Owner steps: META-OWNER-SETUP.md and FACEBOOK-OWNER-SETUP.md. Vendor rights/pricing/retention: PROVIDER-COMPARISON.md. Live evidence: LIVE-INTEGRATION-EVIDENCE.md.
+
+## Historical Part 1 matrix
 
 BLOCKED means prerequisites or live proof are missing. UNSUPPORTED means this product has no verified permitted path. Local success never implies live platform support.
 

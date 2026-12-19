@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "VIDLOAD Part 1: authorized media feasibility and local foundation",
+  "description": "VIDLOAD: gated platform feasibility and authorized media foundation",
   "engines": {
     "node": ">=24.19.0 <27",
     "npm": ">=11"
@@ -23,15 +23,21 @@
     "test:e2e": "playwright test",
     "browser:install": "node scripts/install-browser.mjs",
     "build": "npm run build --workspace @vidload/web",
-    "costs": "node scripts/cost-model.mjs",
+    "costs": "tsx scripts/cost-sensitivity.ts",
     "research": "python scripts/research-competitors.py",
-    "check": "npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "lint": "biome lint .",
+    "live:instagram": "node --env-file-if-exists=.env.local --import tsx scripts/live-instagram.ts",
+    "costs:part1": "node scripts/cost-model.mjs",
+    "verify:part2": "node scripts/verify-part2.mjs",
+    "research:platforms": "python scripts/research-platforms.py"
   },
   "dependencies": {
     "fastify": "5.12.10",
     "ipaddr.js": "2.3.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",

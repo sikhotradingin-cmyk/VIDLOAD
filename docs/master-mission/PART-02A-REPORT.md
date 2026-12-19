@@ -1,0 +1,19 @@
+# VIDLOAD.IN — PART 2A EXECUTION REPORT
+
+Date: 2026-12-18 UTC. **PART 2A BLOCKED — OWNER CREDENTIALS OR PROVIDER APPROVAL REQUIRED.**
+
+The existing repository was recovered and preserved in checkpoint 7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6, then work continued on part-02/platform-feasibility. No recreation, external push, paid service, deployment or unrelated utility expansion occurred.
+
+Original-lockfile baseline passed: 69 automated tests, 15 original-media POC scenarios, 8 desktop/mobile browser/download checks, typechecks/build and zero known package advisories. Final updated-lockfile verification uses npm run verify:part2, including Biome lint and the expanded 107-test suite. Exact final output/exit codes: docs/evidence/part-02/final-commands.json and final-*.txt. Local and simulated success is explicitly separated from live evidence.
+
+Current primary-source research established an Instagram Login professional-account candidate with minimum instagram_business_basic and a Business app. It also established important restrictions: protected/download-disabled media may omit media_url, media_product_type is Facebook-Login-only, and scope families cannot be mixed. Current Page Videos documentation disallows reading; Facebook publishing examples do not establish retrieval. YouTube supports metadata/player and official creator exports, not unrestricted file downloading. Research-only Highlights access is not a commercial public-downloader route. See PLATFORM-INTEGRATION-RESEARCH.md for sources, account/review requirements, fields, quotas/expiry and limitations.
+
+FastDL, Apify and Bright Data were screened from official sources. None established the source/commercial delivery/privacy requirements for VIDLOAD's proposed anonymous backend. No vendor API/trial/signup was used. Public plan prices and reliability claims are not authorization. See PROVIDER-COMPARISON.md.
+
+The owner explicitly confirmed no Meta app or professional test account is ready. The new internal Instagram lab actually returned BLOCKED/OWNER_CONFIGURATION_MISSING, exit 2, zero requests, zero provider charges. It prepares safe future account/asset checks, bounded actual-byte/probe validation and redacted evidence; it cannot enable a public adapter or automatically pass readiness. Facebook remains unimplemented. No live social media bytes, latency, expiry, failure behavior or quota headers exist. LIVE-INTEGRATION-EVIDENCE.md is authoritative.
+
+Costs now span 384 hypothetical combinations of traffic/paid/direct/retry/routing. AWS ingress quantity, AWS-to-R2/browser egress, worker failure allowance, storage/operations, cache, monitoring and success denominator are explicit. No social workload inputs were replaced by fixture measurements. Low hypothetical prices do not establish business viability. COST-MODEL.md contains assumptions and limitations.
+
+Prepared owner setup guides, unpublished official YouTube creator guidance, updated architecture/security/ADRs/capability matrix/mission/status/handoff and regression evidence. The current interface remains a local original-media demonstration; no decorative rebuild, upload feature, isolated worker or advertising/indexing launch occurred. Maintained FFmpeg/probe provisioning remains required before real file acceptance; old binary stays synthetic-only.
+
+Next action: owner creates the eligible app/account following META-OWNER-SETUP.md; securely configures the authorized original-asset lab; next agent verifies maintained probe provenance and completes real metadata/file/browser/failure/quota/permission evidence. Part 2B must remain unstarted until the corresponding gate passes. If the core anonymous downloader use cannot obtain source permission, request business direction before materially expanding independent tools. Part 3 is not ready.

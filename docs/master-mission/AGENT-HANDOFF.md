@@ -1,37 +1,60 @@
-# Agent handoff — Codex to owner / ChatGPT / Antigravity
+# Agent handoff — Mission V2.1 / Part 2A blocked
 
-Read AGENTS.md, MASTER-PLAN.md, PROJECT-STATUS.md and PART-01-REPORT.md before editing. Current authorization ended at Part 1; no later implementation, public deployment, purchase, DNS change, remote push or advertising is authorized by this handoff.
+Updated 2026-12-19 UTC. Read `AGENTS.md`, `MASTER-PLAN.md`, `PROJECT-STATUS.md`, `PART-02A-UNBLOCK-REPORT.md`, `SOCIAL-INTEGRATION-STATUS.md`, `SNAPCHAT-PLATFORM-RESEARCH.md`, `SNAPCHAT-OWNER-SETUP.md`, `META-OWNER-SETUP.md`, and `FACEBOOK-OWNER-SETUP.md` before editing. Owner authorized V2.1 social integration setup/preparation without bypassing blocked gates. No Part 3/deployment/purchase/DNS/push/advertising approval exists.
 
-## Repository state
+## Mission V2.1 delta (2026-12-19)
 
-- Exact workspace: `C:\Users\9823a\Desktop\Vidload`; it was empty at inspection. Dedicated branch `part-01/foundation`; no commits and no remotes. Current work is uncommitted. Do not invent a commit SHA. A commit can be created after owner review; do not push automatically.
-- Source boundaries: apps/web (static Next home +client tool), apps/api (loopback Fastify), packages/shared (contracts/routes/locales), packages/media-core (URL and network guard), packages/providers (local resolver/source only), workers (processing contract reserved), scripts, tests, docs.
-- Source and preview are actual original media, not mocks. Fault endpoints are deliberately simulated. `media.vidload.test` is a logical local identifier, not DNS or public media. Both source and API refuse production mode.
-- Local services are stopped after checks. Start with `npm run dev`; ports 3000, 4000 and 4001 must be free. The Next API rewrite assumes API port 4000. Use default ports for the reviewed setup.
+- **Browser console state:** Browser subagent (`27f1ce8a-68c7-4873-a7ab-f3b516fa14ed`, left open/idle) visited `https://developers.facebook.com/` and paused on `https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2F`. Owner must sign in directly in the browser pane; resume that tab via `send_message` rather than opening a new tab.
+- **New/updated code:**
+  - `packages/shared/src/index.ts`: added `'snapchat'` to `Platform`, exported `MediaProvider`, `ProviderHealth`, `ProviderHealthStatus`, `PermissionEvaluation`, `MediaFormat`, `ProviderMetadata`, added blocked/planned Snapchat entries to `routePlan`.
+  - `packages/media-core/src/url.ts`: added strict Snapchat Spotlight & Public Story URL parsing/normalization.
+  - `packages/providers/src/{original,instagram,facebook,snapchat}-provider.ts` & `index.ts`: independent `MediaProvider` adapters + `createProviderRegistry()` (`createResolver()` stays backwards-compatible).
+  - `apps/api/src/{app,server}.ts`: optional `getHealth` exposes `providers` array on `GET /health` with `productionReady: false`.
+  - `apps/web/app/{tool,page}.tsx`: Snapchat detector label and truthful `Snapchat: Integration blocked` capability entry.
+  - `tests/providers-contract.test.ts`, `tests/url-security.test.ts`, `tests/media-integration.test.ts`, `tests/e2e/workflow.spec.ts`, `scripts/run-poc.ts`: expanded to 121 Vitest tests, 16 POC scenarios, 8 E2E tests.
+- **Fresh V2.1 checks (`npm.cmd` required on this host because PowerShell blocks `npm.ps1`):**
+  - `npm.cmd run check` → exit `0` (Biome 51 files, typechecks, 7 files / 121 tests, Next.js 16.5.3 build)
+  - `npm.cmd run poc` → exit `0` (16/16 scenarios, 0 failures)
+  - `npm.cmd run test:e2e` → exit `0` (8/8 desktop & mobile Chromium)
+  - `npm.cmd audit --json` → exit `0` (0 vulnerabilities; `docs/evidence/part-02/v21-audit.json`)
+  - `npm.cmd run live:instagram` → exit `2` (`BLOCKED / OWNER_CONFIGURATION_MISSING`, 0 requests, $0)
+- **New docs:** `SNAPCHAT-PLATFORM-RESEARCH.md`, `SNAPCHAT-OWNER-SETUP.md`, `SOCIAL-INTEGRATION-STATUS.md`, `PART-02A-UNBLOCK-REPORT.md`.
 
-## Verification and evidence
+## Prior Part 2A handoff (preserved)
 
-`npm run check`: typecheck +69 Vitest checks +static build passed. `npm run poc`: 15 scenarios passed. `npm run test:e2e`: 8 desktop/mobile Chromium checks passed, including real source/download byte equality and expiry recovery. `npm audit`: 0 known package advisories. JSON evidence and screenshots are under docs/evidence. These do not validate live social sources, binary security, production capacity or field Core Web Vitals.
+Read AGENTS.md, MASTER-PLAN.md, PROJECT-STATUS.md, PART-01-REPORT.md, PART-02A-REPORT.md and PART-02-REPORT.md before editing. Owner authorized sequential Part 2A→2B, not bypassing a blocked gate. No Part 3/deployment/purchase/DNS/push/advertising approval exists. No other agent currently owns edits.
 
-To reproduce from the repository: `npm ci`, `npm run check`, `npm run poc`, `npm run browser:install`, `npm run test:e2e`, `npm audit`. Browser install is project-local and may download a large test binary. Committed fixture media avoids requiring FFmpeg at test time. Synthetic regeneration uses a development-only old bundled binary; replace it before accepting uploads.
+## Repository and preservation
 
-## Credential and decision requirements (never paste values into docs)
+Workspace: C:\Users\9823a\Desktop\Vidload. Part 1 checkpoint: **7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6**, 96 files, author Codex Local Checkpoint/codex@localhost via command-local settings. Current branch **part-02/platform-feasibility**; Part 2 working changes/new files remain for review. No remote configured. Never discard the working tree or rewrite the checkpoint automatically. Historical Part 1 evidence is recoverable from the checkpoint; current root evidence files are refreshed local runs.
 
-| Need | Exact requirement | Current state |
-| --- | --- | --- |
-| Instagram official prototype | Owner Meta app ID/secret held server-side, Instagram Login configuration and registered callback URL, professional account assigned an app/test role, approved `instagram_business_basic` access and generated test token; confirm account/media eligibility and app access level | None supplied; BLOCKED |
-| Facebook prototype | Owner Meta app +current supported Graph version, eligible Page/creator test asset, approved read scopes for chosen endpoint, Page/user asset token, review/business verification where applicable | None supplied; stale reference cannot establish current permission |
-| YouTube metadata | Restricted Google project API key, YouTube Data API enabled/quota; OAuth client only for protected owner data | None supplied; metadata/player not implemented |
-| YouTube generic download | Platform prior written approval where required +source content rights and exact allowed use | Not established; UNSUPPORTED |
-| Third-party fallback | Written commercial use/delivery/source-rights terms, retention/DPA, failed-request billing/limits/SLA, budget cap and owner purchase approval | No vendor approved; no trial run |
-| Future AWS/R2/analytics/search | Separate least-privilege credentials/roles, owner accounts, secure secret delivery and explicit later-phase instructions | Not needed for Part 1; do not request production secrets now |
-| Public identity/reporting | Approved operator/contact details and actual copyright/abuse intake process | Not supplied; policy routes stay unpublished |
+## Current result and actual checks
 
-## Recommended next implementation, only after instruction
+Owner confirmed **no Meta app or professional test account ready**. `npm run live:instagram` actually returned exit 2, BLOCKED/OWNER_CONFIGURATION_MISSING, zero live requests. No platform metadata/file/preview/latency/quota or vendor media integration was tested. New mocked contracts are explicitly simulated. Current product API still blocks all social sources. No Facebook provider or public OAuth callback exists. No upload/worker feature was enabled.
 
-1. Establish a patched runtime and current reviewed FFmpeg build. Add isolated upload-only processing with deterministic limits and cleanup; no outbound FFmpeg network. Benchmark representative original media.
-2. Add one useful complete compressor/converter workflow, real format/size options and error recovery. Introduce a bounded queue/cache only when required; no broad page generation.
-3. Independently validate one official Meta owned-account read/delivery path with secure credentials, current docs and permission evidence. Record exact scopes/version/limitations and keep unsupported sources blocked.
-4. Keep all staging pages noindex and require useful reviewed content before publishing. Add nonce CSP, tenant-aware permission/cache design, production packaging, distributed abuse controls and observability before release work.
+Baseline: clean npm ci, 69 tests, 15 original POC scenarios, 8 browser tests, build/typecheck/audit passed. Final repeat workflow is `npm run verify:part2`; machine-readable exact exit codes, 107-check suite and final browser/POC/audit evidence are in docs/evidence/part-02/final-commands.json and final-*.txt. Do not infer social readiness from those successes. `npm run costs` produces 384 hypothetical rows, not measured commercial feasibility. Local screenshots show original fixture functionality only.
 
-Known blockers are in MEDIA-FEASIBILITY.md, PROVIDER-CAPABILITY-MATRIX.md and SECURITY-REQUIREMENTS.md. Price inputs and exclusions are in COST-MODEL.md; regenerate arithmetic rather than copying an outdated table. Trackers contain historical owner estimates/unvalidated seeds and blank measurements; do not treat them as current demand or observed rankings. Coordinate edits through a branch/task boundary; no second agent currently owns files.
+## Files and boundaries
+
+- packages/providers/src/instagram-feasibility.ts: **candidate owner-lab contract**, not imported by public resolver. Minimum scope/config, /me identity, media ownership, URL omission/type/CDN refusal, fixed Graph requests and sanitized errors.
+- scripts/live-instagram.ts: explicit owner-only evidence collector. Reads ignored .env.local, requires separately reviewed current ffprobe/hash, bounded source download/probe and cleanup. Always exits 2 while evidence review is incomplete; it never flips capability flags. Valid bytes would only yield LIVE_EVIDENCE_CAPTURED_REVIEW_REQUIRED.
+- packages/media-core/src/safe-http.ts: optional JSON/status reads/auth header, same-origin credential boundary; existing media defaults/SSRF constraints preserved. Do not send Graph credentials to media URLs.
+- scripts/lib/costs.ts and cost-sensitivity.ts: sensitivity arithmetic; paid/direct/retry/processing are separate. At 90/100% direct, processing is reduced explicitly. Prices do not establish source rights.
+- biome.json: actual lint, no formatting sweep. Native signed img exception avoids a server optimization/cache; control-character regex exception preserves security validation. Small old script callback/unused-variable findings corrected.
+- docs/master-mission: current research/setup/provider/live/cost/reports; docs/content: unpublished official YouTube export guide; docs/evidence/part-02: baseline/final/source/cost/block evidence.
+
+## Owner prerequisites and exact next action
+
+1. Follow **META-OWNER-SETUP.md**: owner creates/assigns Business Meta app +Instagram professional test account, posts a wholly original test asset, obtains a supported dashboard token granting only instagram_business_basic, and reviews actual permission/terms/asset eligibility. No passwords to VIDLOAD/chat.
+2. Configure .env.local privately using .env.instagram.example. Do not read/print/commit its values. Required variable names: INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_EXPECTED_USER_ID, INSTAGRAM_TEST_MEDIA_ID, INSTAGRAM_API_VERSION, INSTAGRAM_GRANTED_SCOPES, INSTAGRAM_ALLOWED_MEDIA_HOSTS, VIDLOAD_TEST_ASSET_RIGHTS_CONFIRMED, VIDLOAD_PLATFORM_TERMS_REVIEWED, VIDLOAD_FFPROBE_PATH, VIDLOAD_FFPROBE_SHA256. Reserved APP_ID/SECRET/REDIRECT_URI are not a completed OAuth login.
+3. Next agent must independently verify a maintained probe distribution/publisher checksum/security/licensing before setting its path/digest. Old ffmpeg-static 6.1.1 is prohibited for downloaded/user files. No new binary was installed during the blocked gate. The lab is not a public upload sandbox.
+4. Run **npm run live:instagram** only for the authorized original asset. Review actual source availability, file/ownership/scope evidence, browser direct attachment/CORS/expiry, live failure cases and quota headers. An absent media_url means restriction; never use scraper/proxy fallback. Keep IDs/tokens/URLs and raw provider bodies out of saved evidence.
+5. Only after the capability-specific live gate/review passes should the owner-approved 2B features be implemented. If the intended anonymous public-link business remains mandatory, ask for direction on that business/authorization mismatch; do not silently pivot into compression tools.
+
+Facebook remains blocked on a current supported read route and separate owner Page/app/token/scopes; see FACEBOOK-OWNER-SETUP.md. Reels publication is not retrieval. Highlights research access is not a public commercial download grant. YouTube stays official guidance/metadata/player only; generic file downloading needs separately established platform approval/content rights. No provider qualified; obtaining a vendor contract or paid testing requires explicit approval and source-use review.
+
+## Local use / safeguards
+
+`npm ci`, `npm run dev`, then http://127.0.0.1:3000 for the existing original-media sample. Ports 3000/4000/4001 are loopback only; default rewrite expects API 4000. `npm run browser:install` on a fresh checkout. No real social form or advertising is enabled. Keep staging noindex/empty sitemap, unsupported routes 404, and production fixture startup prohibited.
+
+Review final command JSON and Git diff before continuing. Do not run Part 1 record-evidence.mjs to relabel all new work as Part 1; use the current Part 2 evidence/handoff. Record failed/missing checks rather than editing expected counts to manufacture readiness.

@@ -1,0 +1,31 @@
+
+> vidload@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:4852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:8976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop-chromium] › tests\e2e\workflow.spec.ts:3:1 › original media resolves, previews, and actually downloads (1.6s)
+  ok 2 [desktop-chromium] › tests\e2e\workflow.spec.ts:17:1 › blocked integrations, clear control, and permission state are truthful (702ms)
+  ok 3 [desktop-chromium] › tests\e2e\workflow.spec.ts:25:1 › staging SEO controls and unpublished routes (2.0s)
+  ok 4 [desktop-chromium] › tests\e2e\workflow.spec.ts:34:1 › expired direct delivery action is removed with recovery instructions (687ms)
+(node:3960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [mobile-chromium] › tests\e2e\workflow.spec.ts:3:1 › original media resolves, previews, and actually downloads (1.2s)
+  ok 6 [mobile-chromium] › tests\e2e\workflow.spec.ts:17:1 › blocked integrations, clear control, and permission state are truthful (662ms)
+  ok 7 [mobile-chromium] › tests\e2e\workflow.spec.ts:25:1 › staging SEO controls and unpublished routes (721ms)
+  ok 8 [mobile-chromium] › tests\e2e\workflow.spec.ts:34:1 › expired direct delivery action is removed with recovery instructions (915ms)
+
+  8 passed (16.7s)

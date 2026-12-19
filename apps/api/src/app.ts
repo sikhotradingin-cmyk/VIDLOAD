@@ -1,8 +1,12 @@
 import Fastify from 'fastify';
-import { MediaError } from '@vidload/shared';
+import { MediaError, type ProviderHealth } from '@vidload/shared';
 import type { createResolver } from '@vidload/providers';
 
-export function createApp(resolveMedia: ReturnType<typeof createResolver>, maxPerMinute = 30) {
+export function createApp(
+  resolveMedia: ReturnType<typeof createResolver>,
+  maxPerMinute = 30,
+  getHealth?: () => ProviderHealth[],
+) {
   const app = Fastify({ logger: false, bodyLimit: 4096, trustProxy: false, requestTimeout: 5000, routerOptions: { ignoreTrailingSlash: true }, ajv: { customOptions: { coerceTypes: false, removeAdditional: false } } });
   const buckets = new Map<string, { count: number; expires: number }>();
   app.addHook('onRequest', async (request, reply) => {
@@ -24,7 +28,12 @@ export function createApp(resolveMedia: ReturnType<typeof createResolver>, maxPe
     reply.status(status).send({ error: { code: known ? error.code : status < 500 ? 'INVALID_REQUEST' : 'INTERNAL_ERROR',
       message: known ? error.message : status < 500 ? 'The request body is invalid or too large.' : 'The service could not complete this request.' } });
   });
-  app.get('/health', async () => ({ status: 'ok', mode: 'local-original-media-poc', productionReady: false }));
+  app.get('/health', async () => ({
+    status: 'ok',
+    mode: 'local-original-media-poc',
+    productionReady: false,
+    ...(getHealth ? { providers: getHealth() } : {}),
+  }));
   app.post<{ Body: { url: string; permissionConfirmed: boolean } }>('/v1/resolve', { schema: { body: {
     type: 'object', additionalProperties: false, required: ['url', 'permissionConfirmed'], properties: {
       url: { type: 'string', minLength: 1, maxLength: 2048 }, permissionConfirmed: { type: 'boolean' }

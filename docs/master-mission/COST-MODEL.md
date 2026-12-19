@@ -1,42 +1,61 @@
-# Cost model — dated 2026-12-18, USD, scenario estimates
+# Operating costs — Part 2A revision, 2026-12-18 UTC
 
-No service has been purchased or approved. These scenarios compare infrastructure shapes on authorized sources, not a forecast for unrestricted social downloads. The 95% success rate, source availability, request mix, media sizes and direct delivery are assumptions; none has been validated on live social traffic.
+**No measured social workload exists.** No credentials/qualified vendor are available and zero authenticated calls occurred. Social success rate, file size, retry rate, direct eligibility and processing share remain hypothetical. Original fixture bytes/timing are regression measurements, not social inputs. Actual service spend: $0. Actual cost per successful social download: undefined, not zero.
 
-## Models and supplier evidence
+The Part 1 model is preserved in checkpoint `7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6` and historical docs/evidence/cost-scenarios.*. This revision supersedes its single hybrid assumption.
 
-A: every request uses a paid resolver reference; 80% of permitted deliveries use source links, 20% require our processing/R2. B: official/owned authorized sources without a mandatory third-party resolver bill, final files streamed through AWS, temporary worker files deleted, no persistent object storage. C: hybrid, 90% of requests resolved through permitted internal/official sources and 10% paid reference fallback, with 80% direct source delivery and 20% processing/R2. A failed permission decision must never trigger a fallback that circumvents it.
+## Scenarios
 
-The paid reference is the official [Apify pricing example](https://apify.com/pricing): $19 Starter includes $19 usage and $2.30/1,000 actor results. Billing is per result, not per successful download. The scenario explicitly assumes one billed result per attempted paid resolution, including failures, no output multiplication, no extra compute/proxy/storage fees and no volume discount. Actual billing may differ. This scraper has not passed source-rights or commercial-delivery approval. API cost is `max(19, billed_attempts × 0.0023)`; no double counting of included usage.
+`npm run costs` calculates **384 rows**: 10k/100k/1m/10m requests; 0/10/50/100% paid resolution; 0/50/90/100% source-direct delivery; R2 versus AWS-proxy non-direct routing; three success/retry profiles. Every row has liveCapabilityVerified=false.
 
-[FastDL MCP](https://fastdl.app/mcp) separately advertises $50/50k, $150/250k and $250/1m request caps. At 10k/100k/1m a plan capable of covering that many MCP requests is $50/$150/$250. Ten million requires a custom quote; do not multiply Mega plans without contract evidence. MCP entitlements, failed-request billing, REST access, resale permission, retention and SLA are unverified. Its pricing is an alternative reference, not substituted into the main model or approved for use.
+Profiles: base 95% success/10% extra paid attempts; no-retry 95%/0%; stress 80%/30%. No cache hits assumed. A retry allowance is aggregate extra attempts, not an unlimited loop. Permission denial cannot trigger fallback. Assume 20 MB files and 10 KB metadata/request. Processing is explicitly min(20%,1-directShare): 20% at direct 0/50%, 10% at 90%, zero at 100%. A processed file cannot simultaneously come directly from its original source. High-direct rows therefore also change transformation workload; do not compare them as identical functionality. Every direct share remains conditional on permitted actual source delivery, not established here.
 
-## Inputs, prices and arithmetic
+Artifacts: [base component grid](../evidence/part-02/cost-grid.md), [all profiles CSV](../evidence/part-02/cost-grid.csv), [inputs/rows JSON](../evidence/part-02/cost-grid.json).
 
-All inputs are machine-readable in docs/evidence/cost-scenarios.json; regenerate with `npm run costs`.
+## Documented prices versus assumptions
 
-- Monthly requests N; estimated successful deliveries `S = 0.95N`; 5% failures; one 20 MB (decimal 0.02 GB) final file per success; no retries or carousel multiplier. Estimated cost/success divides the modeled bill by S, not by N. Client completion is assumed for costing, not measured by the application.
-- Process 20% of S; each task billed for 60 seconds at 1 vCPU +2 GB RAM, including startup. At US-East Linux/x86 reference rates $0.04048/vCPU-hour and $0.004445/GB-hour, compute is `$0.04937 × jobs /60`. A 30-second transform is not a 30-second billed isolated task when the minimum is one minute. [AWS Fargate](https://aws.amazon.com/fargate/pricing/), [official AWS rate example](https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/cost1.html).
-- R2 Standard for A/C: processed outputs retained an assumed 24 hours, output also 20 MB, average GB-month `jobs ×0.02 /30`; subtract 10 included GB-month and round billable GB upward. Use conservative upcoming $0.0185/GB-month rate: new subscriptions from Jan 1, 2027; existing subscriptions switch Mar 15, 2027. One write +one read per processed result; $4.50/million A operations above 1m and $0.36/million B above 10m, rounded up to million-operation units. R2 outbound delivery is free; only one read/write assumed. [R2 pricing](https://developers.cloudflare.com/r2/pricing/).
-- AWS outbound is not free when uploading worker output to R2. A/C charge processed-output GB +assumed 10 KB control response/request; B charges all final media GB +control responses. Conservative $0.09/GB flat after an assumed otherwise-unused account-wide 100 GB allowance; tier discounts are ignored. Region/global audience tariffs may differ. [AWS data transfer](https://aws.amazon.com/ec2/pricing/on-demand/).
-- Control-plane budget allowances $12/$24/$84/$384 respectively are sizing assumptions, numerically comparable to published [Lightsail bundles](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html). They are not proven capacities or an EC2 quote. Worker egress is modeled separately, without applying a control-instance transfer bundle to workers. B uses included worker ephemeral space and immediate deletion; it assumes no 24-hour media retention.
+| Component | Input | Evidence / qualification |
+| --- | --- | --- |
+| Paid resolver reference | $0.0023/result, $19 usage minimum only if paid share >0 | [Apify pricing](https://apify.com/pricing); no qualified supplier or per-download quote. One billed result/attempt, including failed attempts, is a conservative assumption; actor events/output/start billing can differ. |
+| API retries | Paid base attempts ×0/10/30% | Hypothetical; providerRetryUSD exposed separately; not a claim about actual failed-request billing. |
+| Worker | $0.04048/vCPU-hour +$0.004445/GB-hour | [Official AWS rate example](https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/cost1.html), [Fargate](https://aws.amazon.com/fargate/pricing/); US-East Linux/x86 reference. Assume 1 vCPU, 2 GB, 60 billed seconds/job, plus 2% failed-job compute. |
+| AWS inbound | $0 ordinary Internet ingress; bytes shown | [AWS transfer pricing](https://aws.amazon.com/ec2/pricing/on-demand/); source/provider charges unknown. |
+| AWS outbound including R2 uploads | Flat conservative $0.09/GB after otherwise-unused 100 GB/account/month | Same AWS source; ignores tier discounts/regional differences. R2 uploads are AWS outbound. |
+| R2 Standard | $0.0185/GB-month planning rate, one-day uniform retention | [R2 pricing](https://developers.cloudflare.com/r2/pricing/): new subscriptions Jan 1, 2027; existing Mar 15. Current $0.015 may still apply earlier. Deduct 10 included GB-month, round billable GB upward. |
+| R2 operations/egress | $4.50/million A above 1m; $0.36/million B above 10m; outbound $0 | Same source. Assume one output PUT/GET per non-direct result; rounded billing units, no extra formats/reads. |
+| Control plane | $12/$24/$84/$384 per traffic tier | Budget assumptions, not validated sizing or supplier quotes. |
+| Cache infrastructure | $0/$15/$50/$200 per tier | Hypothetical single-process/shared-service allowance; no cache-hit savings assumed. |
+| Monitoring | $5/$10/$30/$100 per tier | Hypothetical controlled-telemetry budget; no subscription enabled. |
 
-Local POC resolution currently reads a complete 22 KB sample to sniff it. The model's 10 KB control traffic and direct-delivery mix require production metadata/range adapters and have not been established by the POC.
+Zero paid share incurs no provider minimum. Paid cost = base +retry +minimum shortfall; usage credit is not double-counted. Official Meta access has no verified mandatory commercial resolver fee in this model; app eligibility/quotas remain gates, and zero per-request fee is not unlimited access.
 
-## Scenario totals
+## Transfer/storage accounting
 
-| Requests/month | Assumed successes | A total / success | B total / success | C total / success |
+S=N×assumed success. Non-direct files=S×(1-directShare). They enter AWS (ingress quantity shown, zero-priced here). R2 route uploads all non-direct outputs from AWS (charged), retains them one day and delivers from R2. Proxy route sends those files from AWS to browsers (charged), deletes temporary output and has no R2 storage/ops. Metadata shares one AWS free allowance; it is never deducted twice. Workers process only the reported share. Source/retention rights are prerequisites even when costs are low.
+
+## One-million-request base illustration, R2 route
+
+| Paid share | 0% direct | 50% direct | 90% direct | 100% direct |
 | --- | --- | --- | --- | --- |
-| 10,000 | 9,500 | $36.56 / $0.003849 | $21.67 / $0.002281 | $32.56 / $0.003428 |
-| 100,000 | 95,000 | $294.98 / $0.003105 | $201.72 / $0.002123 | $87.98 / $0.000926 |
-| 1,000,000 | 950,000 | $2,876.40 / $0.003028 | $1,942.24 / $0.002044 | $806.40 / $0.000849 |
-| 10,000,000 | 9,500,000 | $28,395.14 / $0.002989 | $19,047.38 / $0.002005 | $7,695.14 / $0.000810 |
+| 0% | $2,036.91 | $1,176.04 | $407.63 | $164.00 |
+| 10% | $2,289.91 | $1,429.04 | $660.63 | $417.00 |
+| 50% | $3,301.91 | $2,441.04 | $1,672.63 | $1,429.00 |
+| 100% | $4,566.91 | $3,706.04 | $2,937.63 | $2,694.00 |
 
-Full API, control, storage, operation, data-transfer and processing columns: [calculated component table](../evidence/cost-scenarios.md), CSV and JSON alongside it. At 10m requests modeled user delivery is 190,000 GB, 1.9m processing jobs/31,666.67 billed hours and 1,266.67 average R2 GB (A/C). Hybrid AWS egress is $3,420; proxy AWS egress is $17,100. This is an economic comparison, not evidence that the assumed authorized sources exist or the allotted control plane can handle peaks.
+The 10% paid/90% direct row includes $230 base API +$23 retries, $162.90 AWS transfer, ~$1 R2, ~$79.73 workers, $50 cache, $30 monitoring and $84 control: ~$660.63, or ~$0.000695/assumed success. This is neither a measured download cost nor a revenue forecast.
 
-## Failures, sensitivities and exclusions
+FastDL MCP advertises $50/50k, $150/250k, $250/1m hard caps and custom pricing above; not a linear REST resale quote. Bright Data advertises $1.50/1k success records with different free/plan units. Neither can replace the actor reference without billing/output/rights equivalence. [Provider comparison](PROVIDER-COMPARISON.md).
 
-At 10% failures versus 5%, a fixed $1,000 bill gives $0.001111 versus $0.001053 per success. With paid requests billed regardless of success, outage retries increase API charges. A 100 MB file multiplies media transfer/storage by five; a five-minute billed worker multiplies processing cost by five. Carousel output counts, partial deliveries, multiple format attempts, cold starts, repeated downloads, cache misses and abuse can dominate costs. Source rate limits may reduce achievable traffic long before compute does.
+## Commercial decision and exclusions
 
-Excluded: staff/maintenance, taxes/currency, legal review, domain renewal, paid SEO tools, dedicated Redis/Postgres, HA replicas/load balancers, WAF/bot plans, logs/backups, NAT/IPv4, inter-region transfer, reserved capacity, failed-job compute, inbound staging storage and input upload requests, malware scanning and operations beyond one output PUT/GET. Source/provider charges and free allowances must be revalidated under the actual account/region. This is a lower-scope infrastructure estimate, never an all-in business budget, free/unlimited promise, or scalability proof.
+Conditionally lighter: approved creator-connected reads, already-suitable permitted direct source links and minimal copies/retention. Heavier: low direct share, large files, widespread paid resolution and retries. The grid exposes infrastructure break-even revenue/1,000 requests; that is not advertising RPM/pageviews or predicted earnings. Millions of requests are not validated capacity.
 
-Recommendation: hybrid architecture with no compulsory paid resolver and strict adapter approval. Start with owned uploads and official account integrations. Minimize processing fraction and retention, test attachment/direct-source behavior, and instrument measured provider cost/latency/failure rates before selecting commercial fallback. Do not enable a paid fallback until rights, contract, hard spend caps and owner approval exist.
+**The anonymous arbitrary-public-social downloader is not commercially validated.** No source/provider qualification or live delivery passed; advertising eligibility/revenue is unknown and no independent-tool pivot is approved. No architecture is declared commercially viable from infrastructure arithmetic alone.
+
+## Snapchat cost note — Mission V2.1 (2026-12-19)
+
+- **Official Snapchat Public Profile API:** No verified per-request commercial resolver fee is documented once allowlisted, though Business Manager OAuth approval, rate limits, and ongoing infrastructure costs apply. Because allowlist approval has not been granted, actual Snapchat quota/latency/cost per download is **undefined** ($0 spent).
+- **Official Memories export (`accounts.snapchat.com`):** Zero VIDLOAD API or bandwidth cost — users download ZIP archives directly from Snapchat.
+- **Third-party Snapchat scraper wrappers:** Services such as Apify actors, Social Fetch, or similar unofficial APIs remain **NOT APPROVED**. No trial, signup, or paid request occurred; source authorization, commercial delivery rights, failed-request billing, and retention terms are unverified.
+
+Unpriced/excluded: staff/maintenance/legal/licensing/app review, domain, tax/currency, webpages/static assets, HA/load balancer/NAT/IPv4/inter-region, backups, source/output/start-event multipliers, repeated downloads/carousels/multiple formats, input-upload staging/scanning and actual log volume. Cache/monitoring/control budgets are not account quotes. Revalidate region/account prices and shared allowances before spending.

@@ -1,5 +1,9 @@
 # Competitor intelligence — observed 2026-12-18 UTC
 
+## Part 2A provider/business update
+
+Fresh official FastDL API/MCP, price, terms and privacy pages were inspected. Its commercial media claims do not establish VIDLOAD source authorization, REST resale entitlements, retention or SLA. Apify and Bright Data were independently screened as additional commercial options; none qualified for the proposed anonymous media backend. See PROVIDER-COMPARISON.md and the dated source fingerprints. No paid signup or API request occurred. Competitor frontend features still do not reveal a private backend or source-rights contract. Part 1 traffic estimates were not promoted to verified analytics or re-used as revenue predictions.
+
 Read-only public HTML/robots/XML audit: docs/evidence/competitor-audit.json. Mobile Chromium first-view screenshots and observations: competitor-*-mobile.png and competitor-mobile.json. No media submitted, account accessed, challenge bypassed, ad clicked or private endpoint reverse-engineered. HTML measurements are a snapshot and can differ across time/region; request fetch time is not a Core Web Vital. Titles/H1 and description lengths are recorded as metadata, not copied marketing content.
 
 ## Primary sites: verified facts

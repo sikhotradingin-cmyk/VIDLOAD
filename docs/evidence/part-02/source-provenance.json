@@ -1,0 +1,366 @@
+{
+  "observed_at_utc": "2026-12-18T22:02:19.157381+00:00",
+  "method": "Public official documentation read-only HTTP. No login, signup, paid trial, provider API or media request. Content bodies are not copied into the repository; notes cite each source. A 200 can be a shell, so assertions require readable substantive text.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+      "final_url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+      "status": 200,
+      "bytes_read": 9718,
+      "truncated": false,
+      "sha256_of_received_body": "c7e1e43c229873a8527c6b7d3a220eec6b8cf745ad24baf482d407ac6a19a5fb",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started/",
+      "final_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/get-started",
+      "status": 200,
+      "bytes_read": 6344,
+      "truncated": false,
+      "sha256_of_received_body": "fa464d40bb3235e369c99a37733e56b262d59a7190fe4075e92cf55f361f0c34",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login/",
+      "final_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login",
+      "status": 200,
+      "bytes_read": 14573,
+      "truncated": false,
+      "sha256_of_received_body": "a064cca47304871115540612982462a3468e2dcb8aeea51e6da2d6fe6c8bbd18",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/",
+      "final_url": "https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media",
+      "status": 200,
+      "bytes_read": 23065,
+      "truncated": false,
+      "sha256_of_received_body": "4563062de5e4ba7d358d0e7adf67291dcac8ff4991edec545b438b4b5efa1540",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/stories",
+      "final_url": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/stories",
+      "status": 200,
+      "bytes_read": 3152,
+      "truncated": false,
+      "sha256_of_received_body": "f0c725b9df10c294e6d22f466bb3762e08b6ccd3bd742694513fc8ea2e761335",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/page/videos/",
+      "final_url": "https://developers.facebook.com/docs/graph-api/reference/page/videos/",
+      "status": 200,
+      "bytes_read": 271446,
+      "truncated": false,
+      "sha256_of_received_body": "454b04d2a1e043f35e552f7af4be139e020de552293915480dfbb88f8e988f0b",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/reference/video/",
+      "final_url": "https://developers.facebook.com/docs/graph-api/reference/video/",
+      "status": 200,
+      "bytes_read": 242594,
+      "truncated": false,
+      "sha256_of_received_body": "c4741def9cc4882e95084eac751c74bcad40630c5e97efc4932798822c0604e8",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/video-api/guides/reels-publishing/",
+      "final_url": "https://developers.facebook.com/documentation/video-api/guides/reels-publishing",
+      "status": 200,
+      "bytes_read": 25435,
+      "truncated": false,
+      "sha256_of_received_body": "400224c727238f99fd54210ed60192a2669aa40dccd78a618784149bc52e3f6d",
+      "content_type": "text/markdown; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/overview/rate-limiting/",
+      "final_url": "https://developers.facebook.com/docs/graph-api/overview/rate-limiting/",
+      "status": 200,
+      "bytes_read": 271556,
+      "truncated": false,
+      "sha256_of_received_body": "2be51b19221adf9604c070d31814131a24780f642f1467896ff4f7b7e3873316",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/meta-content-library",
+      "final_url": "https://developers.facebook.com/documentation/meta-content-library",
+      "status": 200,
+      "bytes_read": 311020,
+      "truncated": false,
+      "sha256_of_received_body": "4894c0f9fabac5920f7660df4662984a8226bacfafa41491a568d8d2c4d038c5",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/documentation/meta-content-library/changelog",
+      "final_url": "https://developers.facebook.com/documentation/meta-content-library/changelog",
+      "status": 200,
+      "bytes_read": 407024,
+      "truncated": false,
+      "sha256_of_received_body": "08c85f8dd40630b18d1b34922c6ab0c188ecb58408b657e983910b6100165fd6",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.facebook.com/terms/",
+      "final_url": "https://developers.facebook.com/terms/",
+      "status": 200,
+      "bytes_read": 293656,
+      "truncated": false,
+      "sha256_of_received_body": "d547bc228a39692927fa96a1267412545ce65d5494b8a30a9d510521eab4a73e",
+      "content_type": "text/html; charset=\"utf-8\"",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.google.com/youtube/v3/docs/videos/list",
+      "final_url": "https://developers.google.com/youtube/data/reference/rest/v3/videos/list",
+      "status": 200,
+      "bytes_read": 166982,
+      "truncated": false,
+      "sha256_of_received_body": "f335c03b8d8b913ad3dca05406b28a527c3858a6b64025cf3112738e3d1a6fb9",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.google.com/youtube/v3/determine_quota_cost",
+      "final_url": "https://developers.google.com/youtube/data/determine_quota_cost",
+      "status": 200,
+      "bytes_read": 144096,
+      "truncated": false,
+      "sha256_of_received_body": "65ba2cc15fb196892c60e2241e86e4547312d8bf1e195ca2d860eb9becca91d7",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.google.com/youtube/terms/developer-policies",
+      "final_url": "https://developers.google.com/youtube/terms/developer-policies",
+      "status": 200,
+      "bytes_read": 201916,
+      "truncated": false,
+      "sha256_of_received_body": "1634ad91c6cb1961d90b88450bf7e4a56e7b8af2e756166926cf8e85394165b2",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/56100",
+      "final_url": "https://support.google.com/youtube/answer/56100",
+      "status": 200,
+      "bytes_read": 1665901,
+      "truncated": false,
+      "sha256_of_received_body": "4a37bf5ddaa11ccec2a3654b8741cdf5ab80fd40f34af0ca410558e47ff358fe",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://fastdl.app/api",
+      "final_url": "https://fastdl.app/api",
+      "status": 200,
+      "bytes_read": 25532,
+      "truncated": false,
+      "sha256_of_received_body": "8a5241e1d8251bb7211c848b0c70ed1e29251e9393661bafc17ec9e75f3f0670",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://fastdl.app/mcp",
+      "final_url": "https://fastdl.app/mcp",
+      "status": 200,
+      "bytes_read": 81957,
+      "truncated": false,
+      "sha256_of_received_body": "ca6ab22044e0ab0e713f3e71bf7733885d023c4167a4c7db0aabce7558f7b78f",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://fastdl.app/privacy-policy",
+      "final_url": "https://fastdl.app/privacy-policy",
+      "status": 200,
+      "bytes_read": 55970,
+      "truncated": false,
+      "sha256_of_received_body": "3693db9b0e37ac3517f1663d75a35db14f652d33078cb34eeef9bbe04f8acfc2",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://fastdl.app/terms-and-conditions",
+      "final_url": "https://fastdl.app/terms-and-conditions",
+      "status": 200,
+      "bytes_read": 33227,
+      "truncated": false,
+      "sha256_of_received_body": "41fe1822619fa388f28a36305024a13e7482ddf271084265cc7ac20e3c1293be",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://apify.com/pricing",
+      "final_url": "https://apify.com/pricing",
+      "status": 200,
+      "bytes_read": 461793,
+      "truncated": false,
+      "sha256_of_received_body": "0102f3a439d26365e4ee3ef51ee770d6a4a7234e57c8f3d4436a94b087dd83db",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://apify.com/apify/instagram-scraper/pricing",
+      "final_url": "https://apify.com/apify/instagram-scraper/pricing",
+      "status": 200,
+      "bytes_read": 551852,
+      "truncated": false,
+      "sha256_of_received_body": "c101a472b41008d57ecdb017dde578c96a8939aba6e8aae17a93877d82706cf4",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/account/limits",
+      "final_url": "https://docs.apify.com/account/limits",
+      "status": 200,
+      "bytes_read": 37293,
+      "truncated": false,
+      "sha256_of_received_body": "81a312f05e66c733d271566f71fe5c4692157ad9fabe6485039aa60814589fe6",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/api/v2",
+      "final_url": "https://docs.apify.com/api/v2",
+      "status": 200,
+      "bytes_read": 273029,
+      "truncated": false,
+      "sha256_of_received_body": "a78f27c7dd48a26ae41125fe8fcf2db9f1723ee38adbee1025dabce40867162d",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/security/architecture",
+      "final_url": "https://docs.apify.com/security/architecture",
+      "status": 200,
+      "bytes_read": 47778,
+      "truncated": false,
+      "sha256_of_received_body": "6a92111e3eead73a13584b90a295497678e13fda24399572b8be7be6b16bd9c0",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/legal/general-terms-and-conditions",
+      "final_url": "https://docs.apify.com/legal/general-terms-and-conditions",
+      "status": 200,
+      "bytes_read": 88979,
+      "truncated": false,
+      "sha256_of_received_body": "91516991ac3c938bfb99db90e4d900a837016b77c1023accf147da1eaa4910c6",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/legal/acceptable-use-policy",
+      "final_url": "https://docs.apify.com/legal/acceptable-use-policy",
+      "status": 200,
+      "bytes_read": 39094,
+      "truncated": false,
+      "sha256_of_received_body": "3b2cbc697ae51693fdafe855ba9f036427c8d7f9ad8b5dc4837bf4f7ebbec6cb",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.apify.com/actors/monetize/pay-per-event",
+      "final_url": "https://docs.apify.com/actors/monetize/pay-per-event",
+      "status": 200,
+      "bytes_read": 122753,
+      "truncated": false,
+      "sha256_of_received_body": "6b0faa7f5e9bb388630f3b481785b4ecb55293111c111926549bd217a18e4dd5",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://brightdata.com/products/web-scraper/instagram",
+      "final_url": "https://brightdata.com/products/web-scraper/instagram",
+      "status": 200,
+      "bytes_read": 370084,
+      "truncated": false,
+      "sha256_of_received_body": "c6a4280fcef085641729588b6353e84ce5afb43c2fd8ba3ddf79073be05f9792",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://brightdata.com/license",
+      "final_url": "https://brightdata.com/license",
+      "status": 200,
+      "bytes_read": 219164,
+      "truncated": false,
+      "sha256_of_received_body": "8c6d0477d577b1463ef6af56dbc3e5b3ad985b4b6abda5bfcee3cf7dfc7bc683",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.brightdata.com/datasets/scrapers/scrapers-library/overview",
+      "final_url": "https://docs.brightdata.com/products/scrapers/overview",
+      "status": 200,
+      "bytes_read": 317052,
+      "truncated": false,
+      "sha256_of_received_body": "609cd9a3b026f13c2570470dce63ad0576db2cab3bb5eb94d715b0f049762870",
+      "content_type": "text/html; charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "final_url": "https://developers.cloudflare.com/r2/pricing/",
+      "status": 200,
+      "bytes_read": 149580,
+      "truncated": false,
+      "sha256_of_received_body": "c8671febd7cec0f80cb9c6368d8a9fc87813049d14f553e189ae463af8dfa863",
+      "content_type": "text/html",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "final_url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "status": 200,
+      "bytes_read": 355684,
+      "truncated": false,
+      "sha256_of_received_body": "d4a19b932945f1fa304a82e802c4e0cc8d658867417f6fedad8c9c620d7792e0",
+      "content_type": "text/html;charset=utf-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/cost1.html",
+      "final_url": "https://docs.aws.amazon.com/solutions/latest/prebid-server-deployment-on-aws/cost1.html",
+      "status": 200,
+      "bytes_read": 77845,
+      "truncated": false,
+      "sha256_of_received_body": "ba736b178adef4483fc63951a65b2d58ebe76cd1521fcd77c2593b9f59d51a5e",
+      "content_type": "text/html",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://ffmpeg.org/download.html",
+      "final_url": "https://ffmpeg.org/download.html",
+      "status": 200,
+      "bytes_read": 30537,
+      "truncated": false,
+      "sha256_of_received_body": "0526265438738820e6e0d23e899649ec42112d4f5054549c0fa1ff26f1ad68fd",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    },
+    {
+      "url": "https://ffmpeg.org/security.html",
+      "final_url": "https://ffmpeg.org/security.html",
+      "status": 200,
+      "bytes_read": 178769,
+      "truncated": false,
+      "sha256_of_received_body": "7655392e1e628a033f2f99440aad4fb96628d2f304813f6ad12103e88e3db07e",
+      "content_type": "text/html; charset=UTF-8",
+      "not_live_integration": true
+    }
+  ]
+}

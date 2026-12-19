@@ -1,5 +1,11 @@
 # Performance and service evidence
 
+## Part 2A refreshed verification — 2026-12-18 UTC
+
+Clean updated-lockfile npm ci, Biome lint (46 files), root/web typechecks, 107/107 automated checks, optimized static build, 15/15 original POC scenarios, 8/8 desktop/mobile Chromium checks, zero known package advisories and 384 hypothetical cost rows passed. Exact durations/outputs: docs/evidence/part-02/final-commands.json and final-*.txt. Latest original MP4 local resolution 17.18 ms, local download 18.10 ms; still synthetic loopback, not a social/network capacity result. Instagram owner-lab configuration check: BLOCKED, zero platform requests; no live social latency/success/bytes/quota or field vitals measured. No new upload/worker/browser-platform integration benchmark exists.
+
+The following table is historical Part 1 evidence; its original raw snapshots are preserved in checkpoint 7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6.
+
 Date: 2026-12-18 UTC. Environments and raw evidence are in docs/evidence/workspace-inspection.json, poc-results.json, unit-results.json and e2e-results.json.
 
 | Measurement | Observed | Interpretation |

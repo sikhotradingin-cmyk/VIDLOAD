@@ -17,7 +17,6 @@ for (const [index, requests] of [10000, 100000, 1000000, 10000000].entries()) {
   const r2Storage = Math.ceil(Math.max(0, r2GBMonth - 10)) * a.r2GBMonthUSD;
   const r2Ops = Math.ceil(Math.max(0, processed - 1000000) / 1000000) * a.r2ClassAPerMillionUSD
     + Math.ceil(Math.max(0, processed - 10000000) / 1000000) * a.r2ClassBPerMillionUSD;
-  const metadataEgress = Math.max(0, requests * a.metadataGBPerRequest - a.awsEgressAllowanceGB) * a.awsEgressPerGBUSD;
   for (const model of ['A-reference-provider-direct', 'B-self-hosted-proxy', 'C-hybrid-direct-and-R2']) {
     const api = model.startsWith('A') ? Math.max(a.referenceProviderMinimumUSD, requests * a.referenceProviderPerResultUSD)
       : model.startsWith('C') ? Math.max(a.referenceProviderMinimumUSD, requests * a.hybridPaidFraction * a.referenceProviderPerResultUSD) : 0;

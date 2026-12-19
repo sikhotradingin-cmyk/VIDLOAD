@@ -1,5 +1,11 @@
 # VIDLOAD.IN
 
+**Current mission: Part 2A platform feasibility. Live gate BLOCKED; Part 2B has not started.** Owner confirmed no Meta app/professional test account is ready. The existing interface remains an original-media local sample. No social capability has been enabled or publicly published.
+
+Read [Part 2A report](docs/master-mission/PART-02A-REPORT.md), [owner setup](docs/master-mission/META-OWNER-SETUP.md), [provider comparison](docs/master-mission/PROVIDER-COMPARISON.md) and [live evidence](docs/master-mission/LIVE-INTEGRATION-EVIDENCE.md). `npm run live:instagram` is an internal, credential-gated owner lab; absent configuration exits 2/BLOCKED, never success. Follow the setup guide before supplying any secret. No public OAuth callback or Facebook adapter exists.
+
+`npm run check` now includes Biome lint. `npm run costs` creates the Part 2A sensitivity grid. `npm run verify:part2` performs a clean lockfile install and all local verification, without running live social requests. Part 1 historical documents and code are preserved in local checkpoint 7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6.
+
 Part 1 local foundation and authorized media proof of concept. Nothing has been deployed. Instagram/Facebook adapters are blocked and YouTube downloading is unavailable. The included sample is an original two-second MP4 with a generated color card and tone.
 
 Read [AGENTS.md](AGENTS.md) and [the Part 1 report](docs/master-mission/PART-01-REPORT.md) first.

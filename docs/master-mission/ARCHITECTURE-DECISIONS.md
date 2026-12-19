@@ -1,5 +1,19 @@
 # Architecture decision records
 
+## Part 2A decisions — 2026-12-18
+
+| ADR | Decision | Reason / consequence |
+| --- | --- | --- |
+| 013 | Gate 2B on live, permission-reviewed platform evidence | Owner explicitly prioritized social feasibility; no decorative rebuild or independent-tool pivot while blocked. |
+| 014 | Isolate Instagram owner lab from product adapters | Safe credential preparation can proceed; simulated contracts/metadata cannot promote a capability flag. |
+| 015 | Reject omitted media_url and incompatible field/scope families | Current documentation protects some owner media; no scraping fallback, and media_product_type is excluded from IG Login. |
+| 016 | Do not add Facebook provider from publishing examples | Current Page Videos read is unavailable; credentials plus a real supported read path are required. |
+| 017 | Qualify no commercial provider | Public prices/listings do not prove source/commercial delivery rights; no spending or provider trial. |
+| 018 | Use Biome 2.6.11 lint without a TS downgrade | Current typescript-eslint peer range excludes TS7; retain working lockfile stack and meaningful lint. |
+| 019 | Model paid/direct/retry scenarios independently | 384 hypothetical rows expose processing share, AWS ingress/egress/R2 uploads, cache/monitoring; no fabricated live metrics or viability claim. |
+
+The following are historical Part 1 decisions.
+
 All decisions dated 2026-12-18. Status: accepted for local Part 1, review before production.
 
 | ADR | Decision and reason | Consequence / revisit trigger |

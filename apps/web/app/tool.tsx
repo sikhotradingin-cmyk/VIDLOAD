@@ -4,7 +4,7 @@ import type { MediaResult } from '@vidload/shared';
 const sample = 'https://media.vidload.test/media/original.mp4';
 function identify(value: string) {
   try { const host = new URL(value).hostname;
-    return host === 'media.vidload.test' ? 'Original test media' : ['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(host) ? 'Instagram' : ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host) ? 'YouTube' : ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.watch'].includes(host) ? 'Facebook' : 'Unsupported source';
+    return host === 'media.vidload.test' ? 'Original test media' : ['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(host) ? 'Instagram' : ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host) ? 'YouTube' : ['facebook.com', 'www.facebook.com', 'm.facebook.com', 'fb.watch'].includes(host) ? 'Facebook' : ['snapchat.com', 'www.snapchat.com', 'story.snapchat.com'].includes(host) ? 'Snapchat' : 'Unsupported source';
   } catch { return value ? 'Enter a complete URL' : 'Waiting for a link'; }
 }
 export default function MediaTool() {

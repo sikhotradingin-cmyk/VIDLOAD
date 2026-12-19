@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-18T22:28:12.752Z",
+  "platform": "instagram",
+  "mode": "LIVE_OWNER_LAB",
+  "status": "BLOCKED",
+  "productionReady": false,
+  "requestsAttempted": 0,
+  "providerChargesUSD": 0,
+  "quotaUnits": null,
+  "sensitiveDataStored": false,
+  "reason": "OWNER_CONFIGURATION_MISSING",
+  "elapsedMs": 0.2
+}

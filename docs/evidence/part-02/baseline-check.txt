@@ -1,0 +1,66 @@
+
+> vidload@0.1.0 check
+> npm run typecheck && npm test && npm run build
+
+
+> vidload@0.1.0 typecheck
+> tsc --noEmit && npm run typecheck --workspace @vidload/web
+
+
+> @vidload/web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> vidload@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile=docs/evidence/unit-results.json
+
+
+ RUN  v5.1.2 C:/Users/9823a/Desktop/Vidload
+
+ ✓ tests/media-integration.test.ts (25 tests) 1043ms
+   ✓ actual HTTP original-media workflow (no live social integration) (22)
+     ✓ reports simulated source state timeout.mp4 621ms
+ ✓ tests/url-security.test.ts (42 tests) 22ms
+ ✓ tests/locale-routes.test.ts (2 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  69 passed (69)
+   Start at  03:22:52
+   Duration  2.14s (tests 70%, import 21%, transform 8%, worker 1%)
+
+    Isolate  3 workers spawned · ~192ms startup each (spawn + environment, per file)
+             at least ~383ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/9823a/Desktop/Vidload/docs/evidence/unit-results.json
+
+> vidload@0.1.0 build
+> npm run build --workspace @vidload/web
+
+
+> @vidload/web@0.1.0 build
+> node ../../scripts/next.mjs build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 60ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 531ms
+  Running TypeScript ...
+  Finished TypeScript in 1046ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/5) ...
+  Generating static pages using 3 workers (1/5) 
+  Generating static pages using 3 workers (2/5) 
+  Generating static pages using 3 workers (3/5) 
+✓ Generating static pages using 3 workers (5/5) in 561ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+

@@ -1,0 +1,7 @@
+{
+  "command": "npm run live:instagram",
+  "processExitCode": 2,
+  "observedAt": "2026-12-18T22:16:15.696Z",
+  "note": "Explicit child-process status; PowerShell tool wrapper can normalize nonzero exits to 1",
+  "platformRequests": 0
+}

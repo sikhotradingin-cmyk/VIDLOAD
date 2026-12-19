@@ -1,5 +1,13 @@
 # Media feasibility
 
+## Part 2A current gate — 2026-12-18 UTC
+
+**BLOCKED.** Fresh original-lockfile baseline passed 69 tests/15 local POC/8 browser checks and build/audit. Owner confirmed no Meta app or professional test account. Zero live authenticated social requests/downloads. The credential-gated Instagram owner lab is prepared but absent from public routes; its actual invocation returned OWNER_CONFIGURATION_MISSING and exit 2. Successful future lab bytes would still require permission/browser/live-failure/quota review before readiness. See LIVE-INTEGRATION-EVIDENCE.md and PLATFORM-INTEGRATION-RESEARCH.md.
+
+Current primary IG Media documentation omits media_url for protected/licensed-audio/download-disabled media, even some owner assets; media_product_type is Facebook-Login-only. Never reconstruct an omitted URL or mix scope families. Current Page Videos documentation disallows reading; Facebook cannot be implemented from its publishing examples. Content Library has research story-highlight data, but no appropriate commercial Highlights path for VIDLOAD was established. API/URL expiration and social success/cost remain unmeasured. No qualified commercial provider found; no utility-product pivot/Part 2B implementation occurred.
+
+The following original-media section is historical Part 1 evidence, preserved at Git checkpoint 7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6. Fresh regression measurements are in docs/evidence/part-02/baseline-poc.json; fixture measurements do not establish social capabilities.
+
 ## Verified local result
 
 The critical authorized-original-media gate passed: a real MP4 was generated from color + sine sources, retrieved over HTTP, sniffed as MP4, previewed through an original PNG, and downloaded with source byte equality and SHA-256 verification. WAV and PNG retrieval/download also pass integration tests. No third-party media, social credentials or social content was used.

@@ -1,5 +1,27 @@
 # Architecture
 
+## Mission V2.1 update — common provider interface (2026-12-19)
+
+Extended the shared media engine without enabling any unverified social download or new public route:
+- `packages/shared/src/index.ts`: added `'snapchat'` to `Platform`, exported consistent `MediaProvider`, `ProviderHealth`, `ProviderHealthStatus`, `PermissionEvaluation`, `MediaFormat`, and `ProviderMetadata` contracts, and registered planned/blocked Snapchat entries in `routePlan` (`/` remains the only `scaffold` route).
+- `packages/media-core/src/url.ts`: added strict Snapchat URL detection/normalization for official Spotlight (`/spotlight/{id}`, `/@{username}/spotlight/{id}`) and Public Story/Snap share paths (`story.snapchat.com/s/{id}`, `/p/{id}`), rejecting non-media paths (`/add/`, `/settings`) and lookalike hosts.
+- Independent provider modules under `packages/providers/src/`:
+  - `original-provider.ts` (`createOriginalMediaProvider`): local original-media POC provider (`status: 'available'`, `localOnly: true`, `verified: false`).
+  - `instagram-provider.ts` (`createInstagramProvider`): fail-closed `INTEGRATION_BLOCKED` (HTTP 422), separate from the candidate owner lab (`instagram-feasibility.ts`).
+  - `facebook-provider.ts` (`createFacebookProvider`): fail-closed `INTEGRATION_BLOCKED` (HTTP 422).
+  - `snapchat-provider.ts` (`createSnapchatProvider`): fail-closed `INTEGRATION_BLOCKED` (HTTP 422) with official My Data export guidance.
+  - `index.ts` (`createProviderRegistry`): wires all independent providers, exposes unified `health()` reporting, and keeps `createResolver()` backwards-compatible (including YouTube fail-closed fallback).
+- `apps/api/src/app.ts` & `apps/api/src/server.ts`: optionally expose structured `providers` health array on `GET /health` with `productionReady: false`.
+- `apps/web/app/tool.tsx` & `apps/web/app/page.tsx`: recognize Snapchat URLs in the client detector label and display a truthful `Snapchat: Integration blocked` capability entry. No fake downloader buttons added.
+
+## Part 2A update
+
+Architecture is preserved. No public adapter, new public page, worker service or infrastructure was enabled while the live gate is blocked. An owner-only Instagram candidate reader/probe sits behind a separate package subpath/CLI, never imported by the public resolver. It fixes the Graph host/version/resource contract, uses header-only credentials, validates owner identity and treats omitted media URLs as restrictions. It requires exact reviewed Meta CDN hosts and a separately verified maintained ffprobe before downloading an original owner asset. Its report cannot automatically pass product readiness. Facebook has no new adapter because a supported current read path is unverified.
+
+The bounded network transport now supports optional JSON/error reads and authorization, preserving existing media defaults. Authorization is scoped to the original origin and is not forwarded across redirects; every destination still undergoes DNS/address/allowlist validation. The lab disables redirects completely. No raw tokens/IDs/URLs/provider bodies enter evidence. Temporary lab files are deleted by known filename and empty-directory removal, not arbitrary recursive deletion. This trusted owner lab is not a public-upload sandbox.
+
+Biome 2.6.11 provides syntax/correctness lint for the existing TypeScript 7 code; current typescript-eslint peer range did not support TS7, so no dependency override/downgrade was forced. Native img for a short-lived signed sample is retained to avoid a server image-optimization copy/cache; this intentional lint exception does not assert a field performance result. Lint does not replace independent security/accessibility review.
+
 ## Chosen boundary
 
 A TypeScript npm-workspaces monorepo keeps one Next.js public web app and one Fastify internal API. Shared contracts, pure URL/network logic, and independent adapters live in packages. This is a small modular system; queue/DB/storage infrastructure is not running in Part 1.

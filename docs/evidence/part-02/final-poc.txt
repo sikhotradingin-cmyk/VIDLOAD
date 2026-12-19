@@ -1,0 +1,149 @@
+
+> vidload@0.1.0 poc
+> tsx scripts/run-poc.ts
+
+{
+  "timestamp": "2026-12-18T22:12:00.123Z",
+  "mode": "LOCAL ORIGINAL MEDIA; failures simulated; no live social credentials or integration",
+  "node": "v24.19.0",
+  "scenarios": [
+    {
+      "name": "valid media",
+      "expected": "SUCCESS",
+      "actual": "SUCCESS",
+      "passed": true,
+      "cacheHit": false,
+      "format": "video/mp4",
+      "method": "direct-signed",
+      "sourceBytes": 22357,
+      "downloadedBytes": 22357,
+      "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
+      "resolveMs": 17.18,
+      "downloadMs": 18.1
+    },
+    {
+      "name": "invalid URL",
+      "expected": "INVALID_URL",
+      "actual": "INVALID_URL",
+      "passed": true,
+      "elapsedMs": 0.13
+    },
+    {
+      "name": "unsupported platform",
+      "expected": "UNSUPPORTED_PLATFORM",
+      "actual": "UNSUPPORTED_PLATFORM",
+      "passed": true,
+      "elapsedMs": 0.06
+    },
+    {
+      "name": "expired resource (simulated)",
+      "expected": "EXPIRED_MEDIA",
+      "actual": "EXPIRED_MEDIA",
+      "passed": true,
+      "elapsedMs": 2.15
+    },
+    {
+      "name": "restricted resource (simulated)",
+      "expected": "RESTRICTED_MEDIA",
+      "actual": "RESTRICTED_MEDIA",
+      "passed": true,
+      "elapsedMs": 1.71
+    },
+    {
+      "name": "permitted redirect (simulated)",
+      "expected": "SUCCESS",
+      "actual": "SUCCESS",
+      "passed": true,
+      "cacheHit": false,
+      "format": "video/mp4",
+      "method": "direct-signed",
+      "sourceBytes": 22357,
+      "downloadedBytes": 22357,
+      "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
+      "resolveMs": 3.61,
+      "downloadMs": 11.26
+    },
+    {
+      "name": "unavailable resource (simulated)",
+      "expected": "UNAVAILABLE_MEDIA",
+      "actual": "UNAVAILABLE_MEDIA",
+      "passed": true,
+      "elapsedMs": 1.79
+    },
+    {
+      "name": "oversized resource (simulated)",
+      "expected": "RESOURCE_TOO_LARGE",
+      "actual": "RESOURCE_TOO_LARGE",
+      "passed": true,
+      "elapsedMs": 2.16
+    },
+    {
+      "name": "malicious destination",
+      "expected": "UNSAFE_DESTINATION",
+      "actual": "UNSAFE_DESTINATION",
+      "passed": true,
+      "elapsedMs": 0.07
+    },
+    {
+      "name": "provider timeout (simulated)",
+      "expected": "PROVIDER_TIMEOUT",
+      "actual": "PROVIDER_TIMEOUT",
+      "passed": true,
+      "elapsedMs": 609.78
+    },
+    {
+      "name": "duplicate normalized request",
+      "expected": "SUCCESS",
+      "actual": "SUCCESS",
+      "passed": true,
+      "cacheHit": true,
+      "format": "video/mp4",
+      "method": "direct-signed",
+      "sourceBytes": 0,
+      "downloadedBytes": 22357,
+      "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
+      "resolveMs": 0.21,
+      "downloadMs": 3.2
+    },
+    {
+      "name": "missing permission",
+      "expected": "PERMISSION_REQUIRED",
+      "actual": "PERMISSION_REQUIRED",
+      "passed": true,
+      "elapsedMs": 0.09
+    },
+    {
+      "name": "unconfigured Instagram",
+      "expected": "INTEGRATION_BLOCKED",
+      "actual": "INTEGRATION_BLOCKED",
+      "passed": true,
+      "elapsedMs": 0.15
+    },
+    {
+      "name": "unconfigured Facebook",
+      "expected": "INTEGRATION_BLOCKED",
+      "actual": "INTEGRATION_BLOCKED",
+      "passed": true,
+      "elapsedMs": 0.08
+    },
+    {
+      "name": "YouTube download unavailable",
+      "expected": "INTEGRATION_BLOCKED",
+      "actual": "INTEGRATION_BLOCKED",
+      "passed": true,
+      "elapsedMs": 0.06
+    }
+  ],
+  "failures": 0,
+  "resourceMeasurements": {
+    "wallMs": 672.16,
+    "cpuMicroseconds": {
+      "user": 78000,
+      "system": 16000
+    },
+    "rssStartBytes": 76562432,
+    "rssEndBytes": 81563648,
+    "heapUsedEndBytes": 14395328,
+    "note": "Single local process sample; RSS is not peak and includes the fixture server. Not a capacity benchmark."
+  }
+}

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const omit = new Set(['node_modules','.git','.next','.cache','test-results','playwright-report']);
 function list(dir='.') { return readdirSync(dir,{withFileTypes:true}).flatMap(e=>omit.has(e.name)?[]:e.isDirectory()?list(join(dir,e.name)):[join(dir,e.name).replaceAll('\\','/')]).filter(p=>!p.endsWith('.tsbuildinfo')); }
 const required = ['MASTER-PLAN.md','PROJECT-STATUS.md','PRODUCT-REQUIREMENTS.md','COMPETITOR-INTELLIGENCE.md','ARCHITECTURE.md','ARCHITECTURE-DECISIONS.md','MEDIA-FEASIBILITY.md','PROVIDER-CAPABILITY-MATRIX.md','COST-MODEL.md','SECURITY-REQUIREMENTS.md','SEO-ARCHITECTURE.md','INTERNATIONAL-STRATEGY.md','KEYWORD-MASTER.csv','KEYWORD-URL-MAP.csv','COUNTRY-TRACKER.csv','BACKLINK-TRACKER.csv','INDEXING-TRACKER.csv','AI-VISIBILITY-TRACKER.csv','PERFORMANCE-TRACKER.md','AGENT-HANDOFF.md','CHANGELOG.md','PART-01-REPORT.md'];
-required.forEach(name=>readFileSync(`docs/master-mission/${name}`));
+required.forEach(name=>{ readFileSync(`docs/master-mission/${name}`); });
 const json = name=>JSON.parse(readFileSync(`docs/evidence/${name}`,'utf8').replace(/^\uFEFF/,''));
 const unit=json('unit-results.json'), browser=json('e2e-results.json'), poc=json('poc-results.json'), audit=json('npm-audit.json');
 if (!unit.success || unit.numFailedTests || browser.stats.unexpected || browser.stats.expected!==8 || poc.failures || audit.metadata.vulnerabilities.total) throw new Error('Verification evidence does not pass');

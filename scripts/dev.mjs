@@ -7,6 +7,6 @@ const tasks = [
 // npm workspaces hoist Next to the repository root.
 tasks[1].on('error', error => { console.error(error); stop(); });
 let stopping = false;
-function stop() { if (stopping) return; stopping = true; tasks.forEach(child => child.kill('SIGTERM')); }
-tasks.forEach(child => child.on('exit', code => { if (!stopping) { process.exitCode = code ?? 1; stop(); } }));
+function stop() { if (stopping) return; stopping = true; tasks.forEach(child => { child.kill('SIGTERM'); }); }
+tasks.forEach(child => { child.on('exit', code => { if (!stopping) { process.exitCode = code ?? 1; stop(); } }); });
 process.once('SIGINT', stop); process.once('SIGTERM', stop);
