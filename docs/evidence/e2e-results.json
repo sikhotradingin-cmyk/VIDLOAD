@@ -168,7 +168,7 @@
       "line": 0,
       "specs": [
         {
-          "title": "original media resolves, previews, and actually downloads",
+          "title": "frictionless V6 homepage resolves, previews, and downloads original media without checkbox",
           "ok": true,
           "tags": [],
           "tests": [
@@ -183,12 +183,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3988,
+                  "duration": 2514,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:26.078Z",
+                  "startTime": "2026-12-23T19:39:22.955Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -206,12 +206,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2156,
+                  "duration": 1784,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:42.485Z",
+                  "startTime": "2026-12-23T19:39:43.773Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -219,13 +219,13 @@
               "status": "expected"
             }
           ],
-          "id": "c601ceb5ecfc8efa4a14-0f74aa70b814e5b20d0f",
+          "id": "c601ceb5ecfc8efa4a14-96ffb671204fb4c14bde",
           "file": "workflow.spec.ts",
-          "line": 3,
+          "line": 6,
           "column": 1
         },
         {
-          "title": "blocked integrations, clear control, and permission state are truthful",
+          "title": "blocked integrations, clear control, invalid URLs, and YouTube guide are truthful",
           "ok": true,
           "tags": [],
           "tests": [
@@ -240,12 +240,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 873,
+                  "duration": 2687,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:30.782Z",
+                  "startTime": "2026-12-23T19:39:25.689Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -263,12 +263,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 940,
+                  "duration": 1188,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:44.857Z",
+                  "startTime": "2026-12-23T19:39:45.677Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -276,13 +276,13 @@
               "status": "expected"
             }
           ],
-          "id": "c601ceb5ecfc8efa4a14-fd1f5c99bb0a7f1e530a",
+          "id": "c601ceb5ecfc8efa4a14-3af743c6c52b558e3e42",
           "file": "workflow.spec.ts",
-          "line": 34,
+          "line": 53,
           "column": 1
         },
         {
-          "title": "staging SEO controls and unpublished routes",
+          "title": "staging SEO controls, root html lang/dir across locales, and unpublished routes",
           "ok": true,
           "tags": [],
           "tests": [
@@ -297,12 +297,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9395,
+                  "duration": 11247,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:31.660Z",
+                  "startTime": "2026-12-23T19:39:28.380Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -320,12 +320,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2729,
+                  "duration": 3475,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:45.801Z",
+                  "startTime": "2026-12-23T19:39:46.868Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -333,9 +333,66 @@
               "status": "expected"
             }
           ],
-          "id": "c601ceb5ecfc8efa4a14-e2350e122f3e7072bbb8",
+          "id": "c601ceb5ecfc8efa4a14-f4b5b9c10dd5a29c7e3a",
           "file": "workflow.spec.ts",
-          "line": 46,
+          "line": 76,
+          "column": 1
+        },
+        {
+          "title": "zero horizontal overflow across all 8 target viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2562,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:39:39.631Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-chromium",
+              "projectName": "mobile-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T19:39:50.346Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c601ceb5ecfc8efa4a14-c67362a768bd154fb9ac",
+          "file": "workflow.spec.ts",
+          "line": 110,
           "column": 1
         },
         {
@@ -354,12 +411,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 749,
+                  "duration": 856,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:41.058Z",
+                  "startTime": "2026-12-23T19:39:42.196Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -382,7 +439,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-23T19:13:48.534Z",
+                  "startTime": "2026-12-23T19:39:52.941Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -392,7 +449,7 @@
           ],
           "id": "c601ceb5ecfc8efa4a14-a17ab675a376293f936c",
           "file": "workflow.spec.ts",
-          "line": 60,
+          "line": 122,
           "column": 1
         }
       ]
@@ -400,9 +457,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-23T19:13:19.966Z",
-    "duration": 29624.84,
-    "expected": 8,
+    "startTime": "2026-12-23T19:39:15.269Z",
+    "duration": 38674.248999999996,
+    "expected": 10,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

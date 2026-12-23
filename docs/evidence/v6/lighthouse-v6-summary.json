@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-23T19:40:31.777Z",
+  "baseUrl": "http://127.0.0.1:3001",
+  "note": "Staging noindex is intentionally enabled; local Lighthouse SEO score reflects intentional X-Robots-Tag/meta noindex.",
+  "runs": {
+    "home-desktop": {
+      "path": "/",
+      "preset": "desktop",
+      "lighthouseVersion": "13.9.1",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 218,
+      "cls": 0,
+      "tbtMs": 0
+    },
+    "home-mobile": {
+      "path": "/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 761,
+      "cls": 0,
+      "tbtMs": 167
+    },
+    "instagram-reels-mobile": {
+      "path": "/instagram-reels-downloader/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 824,
+      "cls": 0,
+      "tbtMs": 137
+    },
+    "facebook-video-mobile": {
+      "path": "/facebook-video-downloader/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 764,
+      "cls": 0,
+      "tbtMs": 267
+    },
+    "snapchat-video-mobile": {
+      "path": "/snapchat-video-downloader/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 815,
+      "cls": 0,
+      "tbtMs": 131
+    },
+    "es-mobile": {
+      "path": "/es/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 769,
+      "cls": 0,
+      "tbtMs": 186
+    },
+    "ar-mobile": {
+      "path": "/ar/",
+      "preset": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 880,
+      "cls": 0,
+      "tbtMs": 259
+    }
+  }
+}

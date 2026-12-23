@@ -16,6 +16,9 @@ describe('V5.0 international SEO, hreflang, and route validation', () => {
       expect(t.htmlLang).toBeTruthy();
       expect(t.dir).toBe(localeConfig[loc].direction);
       expect(t.checkBtn.length).toBeGreaterThan(0);
+      expect(t.submitBtn.length).toBeGreaterThan(0);
+      expect(t.rightsNotice.length).toBeGreaterThan(0);
+      expect(t.ytGuideBadge.length).toBeGreaterThan(0);
       expect(t.urlPlaceholder.length).toBeGreaterThan(0);
       for (const tool of TOOL_KEYS) {
         const slug = TOOL_SLUGS[tool][loc];

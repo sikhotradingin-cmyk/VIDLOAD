@@ -1,29 +1,65 @@
-# UI / UX report — VIDLOAD.IN V3.0 Local MVP
+# VIDLOAD.IN — V6.0 UI/UX Redesign Report
 
-Updated 2026-12-19 UTC.
+- **Date:** 2026-12-24
+- **Palette:** Candidate A — Precision Slate & Indigo (60-30-10), see [COLOR-PALETTE-RESEARCH.md](COLOR-PALETTE-RESEARCH.md)
+- **Visual Palette Comparison:** [palette-previews-top3.png](../evidence/v6/palette-previews-top3.png)
 
-## 1. Original VIDLOAD design system
+## 1. Key UX & Visual Changes Implemented
 
-- **Palette:** Deep botanical ink (`#153e39`), muted sage (`#51635d`), off-white paper (`#fbfcf8`), lime accent (`#d8f197`), subtle hairline borders (`#dde5d9`).
-- **Original brand mark:** Inline SVG logo (`BrandMark` in `apps/web/app/components/site-chrome.tsx`).
-- **No competitor assets cloned:** Distinct layout, typography, copy, and iconography.
-- **No ads, fake counters, fake testimonials, or deceptive download buttons.**
+1. **Removed unnecessary mandatory checkbox:**
+   - Removed `"I have permission to save this media."` checkbox from the consumer downloader form (`apps/web/app/tool.tsx`).
+   - Replaced with a concise, localized media-rights notice beneath the tool card across all 15 languages (`apps/web/app/lib/i18n.ts`).
+   - **Backend security preserved:** `POST /v1/resolve` and `packages/providers` still enforce `permissionConfirmed: true`; `npm.cmd run poc` confirms missing permission returns `PERMISSION_REQUIRED`.
+   - New frictionless flow: **PASTE LINK → CLICK DOWNLOAD → MEDIA RESULT → DOWNLOAD FILE**.
 
-## 2. Core user flow implemented
+2. **Recognizable social platform icons (zero bloated icon dependency):**
+   - Added [platform-icons.tsx](../../apps/web/app/components/platform-icons.tsx) using lightweight inline SVGs derived from Simple Icons (CC0 1.0) geometric paths:
+     - **Instagram** (`#E4405F`)
+     - **Facebook** (`#1877F2`)
+     - **Snapchat** (`#FFFC00` fill with `#111827` frame/outline for high contrast on white surfaces)
+     - **YouTube** (`#FF0000` — always accompanied by `Creator Guide` label)
+   - Updated [icon.svg](../../apps/web/app/icon.svg) to match the `#4F46E5` Indigo VIDLOAD brand mark.
+   - Displayed across main navigation, platform selector tabs, tool page `<h1>` headings, supported platforms list, URL auto-detection prefix, and media result cards.
 
-`PASTE LINK → CHECK MEDIA → PREVIEW → DOWNLOAD`
+3. **Removed developer-facing clutter from consumer pages:**
+   - Removed `.lab-banner` (`V5.0 GLOBAL RELEASE · LOCAL MVP`), `Cobalt 11.7.1 online` badge, `/api/health/` fetch from the homepage tool, and `Use VIDLOAD sample` dev button.
+   - Moved diagnostics and sample fixture testing to strictly `noindex` internal route `/dev-lab/` ([page.tsx](../../apps/web/app/(en)/dev-lab/page.tsx)), omitted from `sitemap.xml` and navigation.
+   - `https://media.vidload.test/media/original.mp4` remains resolvable when pasted directly into `#media-url` for automated E2E verification.
 
-- Live platform & media type hint (`Instagram · Reel`, `Facebook · Video`, `Snapchat · Spotlight`, `YouTube · Short`, `Original test media · Sample`).
-- Live non-blocking Cobalt status pill (`Cobalt 11.7.1 online` when reachable).
-- Preferred quality (`Original / Best`, `1080p`, `720p`, `480p`, `360p`) and mode (`Video + Audio`, `Audio only`) selectors with clear notice that only genuinely available formats are returned.
-- Clipboard **Paste** button with keyboard fallback message; **Clear URL** button; Enter key submit; duplicate-submission guard (`disabled={busy}`).
-- URL preserved on error for immediate retry; **Check another link** action after success.
-- **Real Media Preview Engine:** native HTML5 `<video controls playsInline preload="metadata">` (no autoplay with sound), `<audio controls>`, `<img>`, multi-item carousel picker chips, and truthful notice for unsupported browser preview formats.
-- Accessible FAQ accordions (`<details>`) and clean footer linking to `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/copyright/`, and `/youtube-creator-download-guide/`.
+4. **Dedicated YouTube Creator Export Card:**
+   - `/youtube-creator-download-guide/` no longer displays a downloader URL form that could imply unrestricted YouTube downloading.
+   - Shows an honest **Official Creator Export Tools** card with direct external links to YouTube Studio (`studio.youtube.com`) and Google Takeout (`takeout.google.com`).
 
-## 3. Accessibility & mobile quality
+5. **Visual Polish Fixes Caught During Screenshot Review:**
+   - Removed leftover negative margin on `.brand-dot` and wrapped `VIDLOAD.in` with `dir="ltr"` so the wordmark renders cleanly without overlap in LTR and RTL.
+   - Adjusted `.hero h1.tool-h1` (`clamp(24px, 3.6vw, 40px)`, `flex-wrap: nowrap`) so platform icons sit cleanly inline beside headings on desktop tool pages.
+   - Wrapped `.platform-tabs` cleanly on mobile so all 5 platform pills remain immediately visible above the fold at `390px` width.
 
-- Lighthouse 13.9.0 Mobile Accessibility score: **`100 / 100`**.
-- Semantic `<fieldset>` controls verified clean by Biome lint (`66` files, `0` errors).
-- `desktop-chromium` and `mobile-chromium` (Pixel 7) Playwright E2E checks: **8/8 passed** with zero horizontal overflow.
-- Fresh screenshots captured at `docs/evidence/desktop-chromium.png` and `docs/evidence/mobile-chromium.png`.
+## 2. Responsive Verification Matrix (8 Viewports)
+
+Verified via Playwright (`tests/e2e/workflow.spec.ts`, desktop & mobile Chromium) — **0 px document horizontal overflow** on all 8 target viewports:
+
+| Viewport | Status | Notes |
+| --- | :---: | --- |
+| `320px` | PASS | Zero overflow, clean stacked input + CTA |
+| `360px` | PASS | Zero overflow, compact paste icon |
+| `390px` | PASS | Zero overflow, all 5 platform pills wrapped cleanly |
+| `430px` | PASS | Zero overflow |
+| `768px` | PASS | Zero overflow |
+| `1024px` | PASS | Zero overflow, full desktop header nav |
+| `1440px` | PASS | Zero overflow, centered 60-30-10 hero |
+| `1920px` | PASS | Zero overflow |
+
+## 3. Before & After Screenshot Evidence
+
+- Before Desktop: [before-home-desktop.png](../evidence/v6/before-home-desktop.png)
+- Before Mobile: [before-home-mobile.png](../evidence/v6/before-home-mobile.png)
+- After Desktop Home: [after-home-desktop.png](../evidence/v6/after-home-desktop.png)
+- After Mobile Home: [after-home-mobile.png](../evidence/v6/after-home-mobile.png)
+- After Instagram Reels: [after-instagram-downloader.png](../evidence/v6/after-instagram-downloader.png)
+- After Facebook Video: [after-facebook-downloader.png](../evidence/v6/after-facebook-downloader.png)
+- After Snapchat Spotlight: [after-snapchat-downloader.png](../evidence/v6/after-snapchat-downloader.png)
+- After YouTube Creator Guide: [after-youtube-guide.png](../evidence/v6/after-youtube-guide.png)
+- After Media Result: [after-media-result.png](../evidence/v6/after-media-result.png)
+- After Error State: [after-error-state.png](../evidence/v6/after-error-state.png)
+- After Arabic RTL (`/ar/`): [after-arabic-rtl.png](../evidence/v6/after-arabic-rtl.png)

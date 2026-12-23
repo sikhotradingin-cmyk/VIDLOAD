@@ -1,6 +1,23 @@
-# Performance report — VIDLOAD.IN V5.0 (Production Builds)
+# Performance report — VIDLOAD.IN V6.0 (Production Builds)
 
 Measured 2026-12-24 UTC against actual local **production builds (`next start`)** — **NOT** production field Core Web Vitals.
+
+## 0. Real Lighthouse 13.9.1 Production Build Audits (V6.0)
+
+| Page & Preset | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **`/` — Desktop** | **`100 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `218 ms` | **`0`** | `0 ms` |
+| **`/` — Mobile** | **`98 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `761 ms` | **`0`** | `167 ms` |
+| **`/instagram-reels-downloader/` — Mobile** | **`99 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `824 ms` | **`0`** | `137 ms` |
+| **`/facebook-video-downloader/` — Mobile** | **`95 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `764 ms` | **`0`** | `267 ms` |
+| **`/snapchat-video-downloader/` — Mobile** | **`99 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `815 ms` | **`0`** | `131 ms` |
+| **`/es/` — Mobile** | **`97 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `769 ms` | **`0`** | `186 ms` |
+| **`/ar/` — Mobile** | **`95 / 100`** | **`100 / 100`** | **`100 / 100`** | `66 / 100` (`noindex`) | `880 ms` | **`0`** | `259 ms` |
+
+Summary JSON: [lighthouse-v6-summary.json](../evidence/v6/lighthouse-v6-summary.json).
+*All 7 targets achieved **95+ Performance**, **100 Accessibility**, **100 Best Practices** (up from 96 in V5.0), and **0 CLS**. Staging `noindex` keeps SEO at `66` intentionally.*
+
+## Prior V5.0 measurements (preserved)
 
 ## 1. Real Lighthouse 13.9.1 Production Build Audits (V5.0)
 

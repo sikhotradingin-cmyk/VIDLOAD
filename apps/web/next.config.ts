@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: true,
   transpilePackages: ['@vidload/shared'],
+  experimental: {
+    globalNotFound: true,
+  },
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiOrigin}/:path*` }];
   },

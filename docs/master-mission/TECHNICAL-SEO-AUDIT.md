@@ -1,4 +1,19 @@
-# Technical SEO audit — Project Global Domination V5.0
+# Technical SEO audit — V6.0 Regression & V5.0 Baseline
+
+## 0. V6.0 Post-Redesign SEO Regression (2026-12-24 UTC)
+Evidence: [seo-regression-v6.json](../evidence/v6/seo-regression-v6.json).
+- **Root HTML `lang` & `dir` fixed** via Next.js 16 multiple root layouts (`apps/web/app/(en)/layout.tsx` + `apps/web/app/[locale]/layout.tsx` + `global-not-found.tsx` with `experimental.globalNotFound: true`):
+  - `/` → `<html lang="en" dir="ltr">`
+  - `/es/` → `<html lang="es" dir="ltr">`
+  - `/ar/` → `<html lang="ar" dir="rtl">`
+  - `/ur/` → `<html lang="ur" dir="rtl">`
+  - All 15 locales verified via `tests/seo-international.test.ts` and Playwright E2E.
+- **All 105 public routes preserved** (plus strictly `noindex` internal `/dev-lab/` = `106` static routes built, omitted from `sitemap.ts` and navigation).
+- **`site_check.py audit`:** exit `0` — staging `X-Robots-Tag: noindex, nofollow`, `robots.txt` `Disallow: /`, empty `sitemap.xml`, `/llms.txt` HTTP `200`, unpublished `/instagram/video/` HTTP `404`.
+- **`onpage_check.py urls` (15 sampled URLs):** exit `0` — **`0` duplicate titles**, **`0` duplicate meta descriptions**, all Schema.org JSON-LD blocks preserved (`Organization`, `WebSite`, `WebApplication`, `BreadcrumbList`, `FAQPage`).
+- **Minor V6.1 follow-up disclosed honestly:** 9 localized `/[locale]/` pages do not yet emit page-level Open Graph tags (`og:title` / `og:image`); English pages emit them from `(en)/layout.tsx`.
+
+## V5.0 Baseline Audit (preserved)
 
 Audited 2026-12-24 UTC using `SEO-Agent-Pack/technical-seo/scripts/site_check.py`, `on-page-seo/scripts/onpage_check.py`, and Lighthouse `13.9.1`.
 Raw evidence: [site-check.md](../evidence/v5/site-check.md), [onpage-check.md](../evidence/v5/onpage-check.md).

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — Project V6.0 (Premium 60-30-10 UI/UX, Platform Icons, Frictionless Downloader, Root HTML lang/dir)
+
+- Researched 5 candidate color palettes from free public design tools (Huemint/Adobe Color, Coolors/Colorsinspo, Coolors/Color Hunt, Happy Hues, Coolors SaaS Neutral); generated visual preview of top 3 (`docs/evidence/v6/palette-previews-top3.png`) and selected **Candidate A — Precision Slate & Indigo** (`#F8FAFC`/`#FFFFFF`, `#0F172A`/`#475569`/`#E2E8F0`, `#4F46E5` CTA).
+- Added lightweight inline SVG brand & UI icons (`apps/web/app/components/platform-icons.tsx`, Simple Icons CC0 paths) for Instagram, Facebook, Snapchat (`#FFFC00` framed in `#111827`), and YouTube (`Creator Guide`), and updated `apps/web/app/icon.svg`.
+- Removed mandatory permission checkbox, `.lab-banner`, Cobalt version badge, and `Use VIDLOAD sample` button from consumer UI; added concise localized media-rights notices and V6.0 button labels across all 15 languages in `apps/web/app/lib/i18n.ts` while preserving backend `permissionConfirmed: true` enforcement.
+- Added internal `noindex` `/dev-lab/` route for developer health checks and original sample fixture testing (excluded from `sitemap.xml` and nav).
+- Replaced downloader form on `/youtube-creator-download-guide/` with an official YouTube Studio + Google Takeout creator-export card.
+- Fixed root HTML `lang` and `dir` attributes across all 15 locales via Next.js 16 multiple root layouts (`apps/web/app/(en)/layout.tsx`, `apps/web/app/[locale]/layout.tsx`, `apps/web/app/global-not-found.tsx` with `experimental.globalNotFound: true`).
+- Fixed 3 visual polish findings from screenshot review (`.brand-dot` spacing + `dir="ltr"` on `VIDLOAD.in`, inline desktop tool-page `<h1>` icons, wrapped mobile platform pills).
+- Updated `tests/seo-international.test.ts` and `tests/e2e/workflow.spec.ts` (covers 8 viewports `320–1920px` and root `html` `lang`/`dir`).
+- Verified: `check` exit `0` (Biome `90` files, `tsc`, **136/136** Vitest, Next.js `16.5.3` build `106` routes), `poc` **16/16**, `test:e2e` **10/10**, `audit` **0** vulns, Lighthouse `13.9.1` (**95–100 Perf, 100 A11y, 100 BP, 0 CLS** across all 7 targets), `site_check.py audit` & `onpage_check.py urls` exit `0`.
+
 ## 2026-12-24 — Project Global Domination V5.0 (15 languages, 1,402 keywords, 27 competitors, GitHub/Vercel prep)
 
 - Checkpointed V3.0 Cobalt local MVP (`68e46fc`) and branched `v5/global-release`.

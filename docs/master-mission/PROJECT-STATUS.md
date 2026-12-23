@@ -1,4 +1,17 @@
-# Project status — Project Global Domination V5.0
+# Project status — Project V6.0 (Premium UI/UX & Frictionless Downloader)
+
+Updated 2026-12-24 UTC. **V6.0 IMPLEMENTED & LOCALLY VERIFIED (106 static routes incl. internal noindex `/dev-lab/`, 15 languages with root `<html lang dir>`, 60-30-10 Precision Slate & Indigo palette, inline CC0 platform icons, zero-checkbox UX) — INSTAGRAM/FACEBOOK/SNAPCHAT `LIVE VERIFICATION PENDING`.**
+
+## V6.0 highlights
+- **Checkpoints preserved:** `7a352ff` (Part 1), `b7a9a84` (Part 2A/V2.1), `68e46fc` (V3.0 Cobalt MVP), `38eb5dc` / `f3c3845` (V5.0 Global Release).
+- **Color palette & 60-30-10:** 5 palettes researched ([COLOR-PALETTE-RESEARCH.md](COLOR-PALETTE-RESEARCH.md)) + Top-3 preview ([palette-previews-top3.png](../evidence/v6/palette-previews-top3.png)); implemented **Candidate A — Precision Slate & Indigo** (`#F8FAFC`/`#FFFFFF`, `#0F172A`/`#475569`/`#E2E8F0`, `#4F46E5` CTA 6.29:1 AA).
+- **Streamlined UX:** Mandatory permission checkbox, dev banner, Cobalt badge, and dev fixture button removed from consumer UI; concise localized media-rights notice added across all 15 languages. Backend `permissionConfirmed` enforcement remains intact (`poc` `PERMISSION_REQUIRED` PASS).
+- **Icons & YouTube honesty:** Crisp inline SVG brand icons (`platform-icons.tsx`, Simple Icons CC0 paths) for Instagram, Facebook, Snapchat (`#FFFC00` w/ `#111827` outline), YouTube (`Creator Guide` badge). `/youtube-creator-download-guide/` shows official YouTube Studio & Google Takeout links without a fake downloader form.
+- **Root HTML `lang`/`dir` fix:** Next.js 16 multiple root layouts (`(en)/layout.tsx` + `[locale]/layout.tsx` + `global-not-found.tsx`). Verified `<html lang="ar" dir="rtl">` and `<html lang="ur" dir="rtl">`.
+- **Fresh verification:** `npm.cmd run check` exit `0` (Biome `90` files, `tsc`, **9/9 files / 136 tests**, Next.js `16.5.3` build `106` routes), `poc` **16/16**, `test:e2e` **10/10** (incl. 8 viewports 320–1920px & root `html` `lang`/`dir`), `audit` **`0`** vulns, Lighthouse `13.9.1` (**95–100 Perf, 100 A11y, 100 BP, 0 CLS** across all 7 audited routes).
+- **Live stack running:** `:3000`, `:4000`, `:4000/health/diagnostics`, `:9000` (Cobalt `11.7.1`) all `[OK]`.
+
+## Historical V5.0 status (preserved)
 
 Updated 2026-12-24 UTC. **V5.0 GLOBAL RELEASE IMPLEMENTED (105 static routes, 15 languages, 1,402 real keywords, 27 competitors audited) — INSTAGRAM REEL `LIVE VERIFICATION PENDING`.**
 

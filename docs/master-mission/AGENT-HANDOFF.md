@@ -1,4 +1,16 @@
-# Agent handoff — Project Global Domination V5.0 (GitHub pushed & localhost running)
+# Agent handoff — Project V6.0 (Premium UI/UX, 60-30-10 Palette & GitHub Release)
+
+Updated 2026-12-24 UTC. Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
+Preserved commit chain: `7a352ff` (Part 1) → `b7a9a84` (Part 2A/V2.1) → `68e46fc` (V3.0 Cobalt MVP) → `38eb5dc` / `f3c3845` (V5.0 Global Release) → V6.0 release commit (pushed to `origin/main`).
+
+## V6.0 live state
+- **Running services (daemon `dev:full`):** Web `http://localhost:3000`, API `http://127.0.0.1:4000` (`mode: local-mvp-cobalt`, `cobaltReachable=true`), Diagnostics `http://127.0.0.1:4000/health/diagnostics`, Cobalt `http://127.0.0.1:9000/` (`11.7.1`, pinned digest, `Api-Key` enforced via gitignored `cobalt/keys.json` & `.env.local`).
+- **Key V6.0 docs:** `COLOR-PALETTE-RESEARCH.md`, `UI-UX-REPORT.md`, `PERFORMANCE-REPORT.md`, `TECHNICAL-SEO-AUDIT.md`, `GITHUB-RELEASE-REPORT.md`.
+- **Verification:** `check` exit `0` (Biome `90` files, **136/136** Vitest, Next.js `16.5.3` build `106` static routes), `poc` **16/16**, `test:e2e` **10/10** (8 viewports + root `html` `lang`/`dir`), `audit` **`0`** vulns, Lighthouse `13.9.1` (**95–100 Perf, 100 A11y, 100 BP, 0 CLS** on all 7 targets), `site_check.py audit` & `onpage_check.py urls` exit `0`.
+- **Known V6.1 follow-up:** Add page-level Open Graph metadata (`openGraph.title` / `openGraph.images`) to `apps/web/app/[locale]/page.tsx` and `[toolSlug]/page.tsx` (9 localized pages noted by `onpage_check.py`).
+- **Exact next action / production blockers:** Owner pastes an authorized Instagram Reel URL at `http://localhost:3000` (`LIVE VERIFICATION PENDING`), completes Meta/Snap developer app approvals if using official APIs, deploys Fastify + Cobalt backend separately, and sets `NEXT_PUBLIC_ALLOW_INDEXING=true` only on approved production launch.
+
+## Prior V5.0 handoff (preserved)
 
 Updated 2026-12-24 UTC. Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
 Preserved commit chain: `7a352ff` (Part 1) → `b7a9a84` (Part 2A/V2.1) → `68e46fc` (V3.0 Cobalt MVP) → **`38eb5dc00cb769a31eeb25fa29bcfc6334ac5236`** (V5.0 Global Release).
