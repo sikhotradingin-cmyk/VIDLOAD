@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-23T19:11:25.753280+00:00",
+  "totalUniqueKeywords": 1402,
+  "apiCallsMade": 334,
+  "rateLimitedEvents": 0,
+  "byPlatform": {
+    "instagram": 498,
+    "facebook": 263,
+    "snapchat": 418,
+    "youtube": 223
+  },
+  "byLanguage": {
+    "en": 1050,
+    "hi": 19,
+    "es": 78,
+    "pt-BR": 8,
+    "id": 21,
+    "ar": 16,
+    "fr": 32,
+    "de": 27,
+    "tr": 22,
+    "ru": 33,
+    "bn": 20,
+    "ur": 9,
+    "vi": 24,
+    "th": 16,
+    "ja": 27
+  },
+  "byIntent": {
+    "transactional-tool": 1348,
+    "navigational": 9,
+    "informational": 39,
+    "commercial": 6
+  },
+  "byPriority": {
+    "P0": 388,
+    "P1": 373,
+    "P2": 418,
+    "P3": 223
+  },
+  "bySource": {
+    "V5-seed": 91,
+    "google-suggest": 457,
+    "google-suggest-alpha": 854
+  },
+  "volumeNote": "monthly_search_volume and keyword_difficulty are honestly marked UNKNOWN because no paid keyword API (Keyword Planner/Ahrefs/Semrush) was queried."
+}

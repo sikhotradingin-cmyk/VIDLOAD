@@ -1,4 +1,15 @@
-# Project status — Master Execution V3.0 (Part 2 Recovery & Part 3 Local MVP)
+# Project status — Project Global Domination V5.0
+
+Updated 2026-12-24 UTC. **V5.0 GLOBAL RELEASE IMPLEMENTED (105 static routes, 15 languages, 1,402 real keywords, 27 competitors audited) — INSTAGRAM REEL `LIVE VERIFICATION PENDING`.**
+
+## V5.0 highlights
+- **Checkpoints preserved:** `7a352ff` (Part 1), `b7a9a84` (Part 2A/V2.1), `68e46fc` (V3.0 Cobalt MVP).
+- **Competitors & keywords:** 27 competitors audited (`26` HTTP `200`, `1` `403`); **1,402 unique deduplicated real keywords** collected from Google Suggest across 15 languages (volumes honestly `UNKNOWN`).
+- **Multilingual tool-first site:** 15 languages (`en` + 14 localized, RTL `ar`/`ur`), 5 intent-clustered tool/guide routes per locale (`90` home/tool pages), trust/policy/AEO pages (`/about/`, `/contact/`, `/faq/`, `/privacy-policy/`, `/terms-of-service/`, `/copyright/`, `/disclaimer/`), `/llms.txt`, `/icon.svg`, custom `404` (`105` static routes total).
+- **Vercel & SEO readiness:** Env-driven `VIDLOAD_API_ORIGIN`, `NEXT_PUBLIC_ALLOW_INDEXING` gating (`false` locally/preview), `apps/web/vercel.json`, `.env.vercel.example`, truthful Schema.org JSON-LD (zero fake ratings), reciprocal `hreflang` + `x-default`.
+- **Verification:** `npm.cmd run check` exit `0` (Biome `86` files, `tsc`, **9/9 files / 136 tests**, Next.js `16.5.3` build `105` routes), `poc` **16/16**, `test:e2e` **8/8** (incl. RTL `/ar/` & `/ur/`), `audit` **`0`** vulns, SEO Agent Pack `site_check.py` + `onpage_check.py` executed.
+
+## Historical Part 3 / V3.0 status (preserved)
 
 Updated 2026-12-19 UTC. **LOCAL MVP RUNNING ON `http://localhost:3000` — INSTAGRAM REEL `LIVE VERIFICATION PENDING`.** No production deployment, DNS change, Git push, paid API, or ad activation occurred.
 

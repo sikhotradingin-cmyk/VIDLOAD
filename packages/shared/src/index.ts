@@ -99,27 +99,54 @@ export type MediaResult = {
   cacheHit: boolean;
   measurements: { resolveMs: number; sourceBytes: number };
 };
-export const locales = ['en', 'hi', 'id', 'es', 'pt-BR', 'ar', 'de', 'fr', 'tr'] as const;
+export const locales = [
+  'en', 'hi', 'es', 'pt-BR', 'id', 'ar', 'fr', 'de', 'tr', 'ru', 'bn', 'ur', 'vi', 'th', 'ja'
+] as const;
 export type Locale = typeof locales[number];
-export const localeConfig: Record<Locale, { segment: string; direction: 'ltr' | 'rtl'; published: boolean }> = {
-  en: { segment: '', direction: 'ltr', published: false }, hi: { segment: 'hi', direction: 'ltr', published: false },
-  id: { segment: 'id', direction: 'ltr', published: false }, es: { segment: 'es', direction: 'ltr', published: false },
-  'pt-BR': { segment: 'pt-br', direction: 'ltr', published: false }, ar: { segment: 'ar', direction: 'rtl', published: false },
-  de: { segment: 'de', direction: 'ltr', published: false }, fr: { segment: 'fr', direction: 'ltr', published: false }, tr: { segment: 'tr', direction: 'ltr', published: false }
+export const localeConfig: Record<Locale, { segment: string; hreflang: string; nativeName: string; direction: 'ltr' | 'rtl'; published: boolean }> = {
+  en: { segment: '', hreflang: 'en', nativeName: 'English', direction: 'ltr', published: true },
+  hi: { segment: 'hi', hreflang: 'hi', nativeName: 'हिन्दी', direction: 'ltr', published: true },
+  es: { segment: 'es', hreflang: 'es', nativeName: 'Español', direction: 'ltr', published: true },
+  'pt-BR': { segment: 'pt-br', hreflang: 'pt-BR', nativeName: 'Português (BR)', direction: 'ltr', published: true },
+  id: { segment: 'id', hreflang: 'id', nativeName: 'Bahasa Indonesia', direction: 'ltr', published: true },
+  ar: { segment: 'ar', hreflang: 'ar', nativeName: 'العربية', direction: 'rtl', published: true },
+  fr: { segment: 'fr', hreflang: 'fr', nativeName: 'Français', direction: 'ltr', published: true },
+  de: { segment: 'de', hreflang: 'de', nativeName: 'Deutsch', direction: 'ltr', published: true },
+  tr: { segment: 'tr', hreflang: 'tr', nativeName: 'Türkçe', direction: 'ltr', published: true },
+  ru: { segment: 'ru', hreflang: 'ru', nativeName: 'Русский', direction: 'ltr', published: true },
+  bn: { segment: 'bn', hreflang: 'bn', nativeName: 'বাংলা', direction: 'ltr', published: true },
+  ur: { segment: 'ur', hreflang: 'ur', nativeName: 'اردو', direction: 'rtl', published: true },
+  vi: { segment: 'vi', hreflang: 'vi', nativeName: 'Tiếng Việt', direction: 'ltr', published: true },
+  th: { segment: 'th', hreflang: 'th', nativeName: 'ไทย', direction: 'ltr', published: true },
+  ja: { segment: 'ja', hreflang: 'ja', nativeName: '日本語', direction: 'ltr', published: true },
 };
+export function isLocale(value: string): value is Locale {
+  return Object.values(localeConfig).some(cfg => cfg.segment && cfg.segment === value.toLowerCase());
+}
+export function localeFromSegment(segment: string): Locale | undefined {
+  const lower = segment.toLowerCase();
+  return locales.find(loc => localeConfig[loc].segment === lower);
+}
 export function localizedPath(path: string, locale: Locale): string {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) throw new Error('Only stable registered-style route paths are supported.');
   return localeConfig[locale].segment ? `/${localeConfig[locale].segment}${path}` : path;
 }
 export const routePlan = [
-  ['/', 'scaffold'], ['/instagram/', 'blocked'], ['/instagram/video/', 'blocked'], ['/instagram/reels/', 'blocked'],
+  ['/', 'scaffold'],
+  ['/instagram-reels-downloader/', 'published-local'],
+  ['/instagram-video-downloader/', 'published-local'],
+  ['/facebook-video-downloader/', 'published-local'],
+  ['/snapchat-video-downloader/', 'published-local'],
+  ['/youtube-creator-download-guide/', 'published-local'],
+  ['/instagram/', 'blocked'], ['/instagram/video/', 'blocked'], ['/instagram/reels/', 'blocked'],
   ['/instagram/stories/', 'blocked'], ['/instagram/photos/', 'blocked'], ['/instagram/carousel/', 'blocked'],
   ['/facebook/', 'blocked'], ['/facebook/video/', 'blocked'], ['/facebook/reels/', 'blocked'],
   ['/snapchat/', 'blocked'], ['/snapchat/spotlight/', 'blocked'], ['/snapchat/stories/', 'blocked'], ['/snapchat/memories-guide/', 'planned-guide'],
   ['/youtube/', 'planned-guide'], ['/youtube/creator-download-guide/', 'published-local'],
-  ['/youtube-creator-download-guide/', 'published-local'],
   ['/tools/', 'planned'], ['/tools/video-compressor/', 'planned'], ['/tools/video-converter/', 'planned'],
   ['/guides/', 'planned'], ['/compare/', 'planned'],
   ['/about/', 'published-local'], ['/contact/', 'published-local'],
-  ['/privacy/', 'published-local'], ['/terms/', 'published-local'], ['/copyright/', 'published-local']
+  ['/privacy/', 'published-local'], ['/privacy-policy/', 'published-local'],
+  ['/terms/', 'published-local'], ['/terms-of-service/', 'published-local'],
+  ['/copyright/', 'published-local'], ['/disclaimer/', 'published-local'], ['/faq/', 'published-local']
 ] as const;

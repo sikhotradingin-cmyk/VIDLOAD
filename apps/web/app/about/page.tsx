@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SiteFooter, SiteHeader } from '../components/site-chrome';
 
 export const metadata: Metadata = {
-  title: 'About VIDLOAD',
+  title: 'About VIDLOAD — Authorized Media Utilities & Boundaries',
   description: 'How VIDLOAD approaches authorized media utilities with transparent capabilities.',
   alternates: { canonical: '/about/' },
   robots: { index: false, follow: false },

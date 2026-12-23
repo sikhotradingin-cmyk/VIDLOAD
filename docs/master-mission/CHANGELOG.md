@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — Project Global Domination V5.0 (15 languages, 1,402 keywords, 27 competitors, GitHub/Vercel prep)
+
+- Checkpointed V3.0 Cobalt local MVP (`68e46fc`) and branched `v5/global-release`.
+- Discovered and applied all 5 Desktop `SEO-Agent-Pack` roles/scripts (`site_check.py`, `onpage_check.py`, `autocomplete.py` methodology), `SEO-Skills` (`internal-linking`, `ai-seo-report`, `seo-title-optimization`), and `web-perf`.
+- Executed live SERP discovery and public HTTP/SEO audit of 27 competitors (`26` HTTP `200`, `1` `403` honest block) + collected **1,402 unique real keywords** from Google Suggest across 15 languages (0 `429`s, volumes honestly `UNKNOWN`).
+- Implemented Vercel-ready architecture (`apps/web/vercel.json`, `.env.vercel.example`, env-driven `VIDLOAD_API_ORIGIN`, `NEXT_PUBLIC_ALLOW_INDEXING` gate for `robots.ts`/`sitemap.ts`/`X-Robots-Tag`, privacy-safe analytics stub).
+- Expanded to **15 languages** (including RTL `ar` & `ur`), native localized slugs, reciprocal `hreflang` + `x-default`, `LanguageSwitcher`, `ToolLandingView`, truthful Schema.org JSON-LD (no `dangerouslySetInnerHTML`, no fake ratings), experimental `/llms.txt`, custom `404`, and `/faq/`, `/disclaimer/`, `/privacy-policy/`, `/terms-of-service/`.
+- Fixed JSON-LD Biome security lint finding, expanded `/about/` title, added default Open Graph image (`/icon.svg`), expanded `locale-routes.test.ts` and added `seo-international.test.ts`.
+- Verified: `check` exit `0` (Biome `86` files, **136/136** Vitest, Next.js `16.5.3` build **`105` static routes**), `poc` **16/16**, `test:e2e` **8/8**, `audit` **0** vulns.
+- Created/updated V5.0 mission docs and prepared clean GitHub release push to `https://github.com/sikhotradingin-cmyk/VIDLOAD`.
+
 ## 2026-12-19 — Master Execution V3.0: Part 2 recovery & Part 3 Cobalt Local MVP
 
 - Revalidated baseline (`121/121` tests, `16/16` POC), updated `.gitignore` for `cobalt/keys.json` / `cobalt/cookies.json` / `.cobalt-upstream/`, committed local checkpoint `b7a9a84`, and branched `part-03/local-mvp-cobalt`.

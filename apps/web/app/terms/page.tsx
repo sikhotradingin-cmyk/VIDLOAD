@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from '../components/site-chrome';
 export const metadata: Metadata = {
   title: 'Terms & Open-Source Notices — VIDLOAD',
   description: 'Draft terms of use and AGPL-3.0 open-source license notice.',
-  alternates: { canonical: '/terms/' },
+  alternates: { canonical: '/terms-of-service/' },
   robots: { index: false, follow: false },
 };
 

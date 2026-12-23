@@ -32,6 +32,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand-dot { font-size: 10px; align-self: flex-start; margin-top: 4px; margin-left: -6px; }
 .header nav { display: flex; gap: 26px; font-size: 13px; }
 .header nav a:hover { text-decoration: underline; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.lang-switcher select { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 20px; padding: 6px 10px; font-size: 11px; min-height: 34px; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.breadcrumbs { display: flex; justify-content: center; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.breadcrumbs a:hover { text-decoration: underline; }
 .privacy-chip { border: 1px solid var(--line); border-radius: 30px; padding: 8px 13px; font-size: 11px; white-space: nowrap; }
 .hero { text-align: center; padding-top: 52px; padding-bottom: 60px; }
 .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; display: flex; align-items: center; gap: 9px; }

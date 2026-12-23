@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import type { MediaResult, ResolveOptions } from '@vidload/shared';
+import type { Locale, MediaResult, ResolveOptions } from '@vidload/shared';
+import { TRANSLATIONS } from './lib/i18n';
+import { trackEvent } from './lib/site-config';
 
 const SAMPLE_URL = 'https://media.vidload.test/media/original.mp4';
 
@@ -50,7 +52,8 @@ function identify(value: string): { label: string; tone: 'neutral' | 'ready' | '
   }
 }
 
-export default function MediaTool() {
+export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
+  const t = TRANSLATIONS[locale];
   const [url, setUrl] = useState('');
   const [permission, setPermission] = useState(false);
   const [quality, setQuality] = useState<NonNullable<ResolveOptions['videoQuality']>>('1080');
@@ -104,6 +107,7 @@ export default function MediaTool() {
     setError('');
     setResult(undefined);
     setSelectedItemIndex(0);
+    trackEvent('download_attempt', { platform: detected.label, locale });
     try {
       const payload =
         detected.label.startsWith('Original test media')
@@ -122,8 +126,10 @@ export default function MediaTool() {
       });
       const data = await response.json();
       if (!response.ok) {
+        trackEvent('download_failure', { platform: detected.label, locale, errorCode: data.error?.code });
         throw new Error(data.error?.message ?? 'This media could not be resolved.');
       }
+      trackEvent('download_success', { platform: data.platform, locale });
       setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The local service is unavailable.');
@@ -152,14 +158,14 @@ export default function MediaTool() {
       <div className="tool-top">
         <span className="source-label">
           <span className={`status-dot dot-${detected.tone}`} />
-          {detected.label}
+          {url.trim() ? detected.label : t.waitingLabel}
         </span>
         <span className={`engine-pill ${health?.cobalt?.reachable ? 'engine-online' : ''}`}>{engineBadge}</span>
       </div>
 
       <form onSubmit={submit}>
         <label className="input-label" htmlFor="media-url">
-          Media URL
+          {t.urlLabel}
         </label>
         <div className="url-row">
           <input
@@ -168,18 +174,18 @@ export default function MediaTool() {
             type="url"
             value={url}
             onChange={e => change(e.target.value)}
-            placeholder="Paste an authorized Instagram, Facebook, Snapchat, or sample link"
+            placeholder={t.urlPlaceholder}
             autoComplete="off"
             spellCheck={false}
             required
             disabled={busy}
           />
           <button className="paste-button" type="button" onClick={paste} disabled={busy}>
-            Paste
+            {t.pasteBtn}
           </button>
           <button
             className="clear-button"
-            aria-label="Clear URL"
+            aria-label={t.clearLabel}
             type="button"
             onClick={() => change('')}
             disabled={!url || busy}
@@ -189,14 +195,14 @@ export default function MediaTool() {
         </div>
 
         <fieldset className="options-row" aria-label="Preferred format options">
-          <span className="options-label">Preferred:</span>
+          <span className="options-label">{t.preferredLabel}</span>
           <select
             aria-label="Preferred video quality"
             value={quality}
             onChange={e => setQuality(e.target.value as NonNullable<ResolveOptions['videoQuality']>)}
             disabled={busy || downloadMode === 'audio'}
           >
-            <option value="max">Original / Best</option>
+            <option value="max">{t.qualityBest}</option>
             <option value="1080">Up to 1080p</option>
             <option value="720">Up to 720p</option>
             <option value="480">Up to 480p</option>
@@ -208,10 +214,10 @@ export default function MediaTool() {
             onChange={e => setDownloadMode(e.target.value as NonNullable<ResolveOptions['downloadMode']>)}
             disabled={busy}
           >
-            <option value="auto">Video + Audio</option>
-            <option value="audio">Audio only</option>
+            <option value="auto">{t.modeAuto}</option>
+            <option value="audio">{t.modeAudio}</option>
           </select>
-          <span className="options-hint">Only actually available formats are returned.</span>
+          <span className="options-hint">{t.optionsHint}</span>
         </fieldset>
 
         <div className="tool-bottom">
@@ -222,17 +228,17 @@ export default function MediaTool() {
               onChange={e => setPermission(e.target.checked)}
               disabled={busy}
             />
-            I have permission to save this media.
+            {t.permissionLabel}
           </label>
           <button className="primary" type="submit" disabled={!url.trim() || !permission || busy}>
-            {busy ? 'Checking media…' : 'Check media'}
+            {busy ? t.checkingBtn : t.checkBtn}
             <span aria-hidden="true">↗</span>
           </button>
         </div>
       </form>
 
       <div className="sample-line">
-        <span>Verify the full preview &amp; download flow with our original clip.</span>
+        <span>{t.sampleLead}</span>
         <button
           type="button"
           onClick={() => {
@@ -241,15 +247,15 @@ export default function MediaTool() {
           }}
           disabled={busy}
         >
-          Use VIDLOAD sample <span aria-hidden="true">→</span>
+          {t.sampleBtn} <span aria-hidden="true">→</span>
         </button>
       </div>
 
       <div aria-live="polite" aria-busy={busy}>
-        {busy && <p className="message loading">Checking permission, resolving media, and preparing preview…</p>}
+        {busy && <p className="message loading">{t.loadingMsg}</p>}
         {error && (
           <div className="message error" role="alert">
-            <strong>Unable to resolve link:</strong> {error}
+            <strong>{t.errorPrefix}</strong> {error}
           </div>
         )}
 
@@ -333,8 +339,8 @@ export default function MediaTool() {
               </p>
               <p aria-live="off">
                 {secondsLeft > 0
-                  ? `Link expires in ${secondsLeft} seconds`
-                  : 'Link expired. Check media again for a new link.'}
+                  ? `${t.expiresPrefix} ${secondsLeft} seconds`
+                  : t.expiredMsg}
               </p>
 
               {result.items && result.items.length > 1 && (
@@ -367,12 +373,12 @@ export default function MediaTool() {
                         download
                         rel="noreferrer"
                       >
-                        Download {format.extension.toUpperCase()} <span aria-hidden="true">↓</span>
+                        {t.downloadBtn} {format.extension.toUpperCase()} <span aria-hidden="true">↓</span>
                       </a>
                     ))
                   )}
                   <button className="reset-link" type="button" onClick={() => change('')}>
-                    Check another link
+                    {t.checkAnotherBtn}
                   </button>
                 </div>
               )}

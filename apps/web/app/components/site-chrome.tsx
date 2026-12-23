@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import type { Locale } from '@vidload/shared';
+import { getToolHref, TRANSLATIONS, type ToolKey } from '../lib/i18n';
+import { LanguageSwitcher } from './language-switcher';
 
 export function BrandMark() {
   return (
@@ -16,51 +19,59 @@ export function BrandMark() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ locale = 'en', tool = 'home' }: { locale?: Locale; tool?: ToolKey }) {
+  const t = TRANSLATIONS[locale];
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
       <div className="lab-banner">
-        PART 3 · LOCAL MVP BUILD <span>Self-hosted engine · Live social verification pending</span>
+        {t.banner} <span>{t.bannerSub}</span>
       </div>
       <header className="header wrap">
-        <Link className="brand" href="/" aria-label="VIDLOAD home">
+        <Link className="brand" href={getToolHref('home', locale)} aria-label="VIDLOAD home">
           <BrandMark />
           VIDLOAD<span className="brand-dot">.in</span>
         </Link>
         <nav aria-label="Main navigation">
-          <Link href="/#how-it-works">How it works</Link>
-          <Link href="/#capabilities">Capabilities</Link>
-          <Link href="/#faq">FAQ</Link>
-          <Link href="/youtube-creator-download-guide/">YouTube Guide</Link>
+          <Link href={getToolHref('instagram-reels', locale)}>{t.navIgReels}</Link>
+          <Link href={getToolHref('instagram-video', locale)}>{t.navIgVideo}</Link>
+          <Link href={getToolHref('facebook-video', locale)}>{t.navFbVideo}</Link>
+          <Link href={getToolHref('snapchat-video', locale)}>{t.navSnapVideo}</Link>
+          <Link href={getToolHref('youtube-guide', locale)}>{t.navYtGuide}</Link>
         </nav>
-        <span className="privacy-chip">No social passwords</span>
+        <div className="header-actions">
+          <LanguageSwitcher locale={locale} tool={tool} />
+          <span className="privacy-chip">{t.privacyChip}</span>
+        </div>
       </header>
     </>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
+  const t = TRANSLATIONS[locale];
   return (
     <footer className="wrap footer">
       <div className="footer-brand-row">
-        <Link className="brand" href="/">
+        <Link className="brand" href={getToolHref('home', locale)}>
           <BrandMark />
           VIDLOAD
         </Link>
-        <p>Thoughtful, transparent utilities for media you are permitted to save.</p>
+        <p>{t.footerTagline}</p>
       </div>
       <nav className="footer-links" aria-label="Footer navigation">
         <Link href="/about/">About</Link>
         <Link href="/contact/">Contact</Link>
-        <Link href="/privacy/">Privacy</Link>
-        <Link href="/terms/">Terms</Link>
+        <Link href="/faq/">FAQ</Link>
+        <Link href="/privacy-policy/">Privacy</Link>
+        <Link href="/terms-of-service/">Terms</Link>
         <Link href="/copyright/">Copyright</Link>
+        <Link href="/disclaimer/">Disclaimer</Link>
         <Link href="/youtube-creator-download-guide/">YouTube Guide</Link>
       </nav>
-      <span className="footer-note">Local build · No ads, analytics, or external paid APIs enabled</span>
+      <span className="footer-note">{t.footerNote}</span>
     </footer>
   );
 }

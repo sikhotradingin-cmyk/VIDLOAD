@@ -49,9 +49,11 @@ test('staging SEO controls and unpublished routes', async ({ page, request }) =>
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect((await request.get('/instagram/video/')).status()).toBe(404);
-  for (const path of ['/about/', '/contact/', '/privacy/', '/terms/', '/copyright/', '/youtube-creator-download-guide/']) {
+  for (const path of ['/about/', '/contact/', '/privacy/', '/privacy-policy/', '/terms/', '/terms-of-service/', '/copyright/', '/disclaimer/', '/faq/', '/instagram-reels-downloader/', '/instagram-video-downloader/', '/facebook-video-downloader/', '/snapchat-video-downloader/', '/youtube-creator-download-guide/', '/es/', '/ar/', '/ur/', '/llms.txt']) {
     expect((await request.get(path)).status()).toBe(200);
   }
+  await page.goto('/ar/');
+  await expect(page.locator('[dir="rtl"]').first()).toBeVisible();
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('<loc>');
 });

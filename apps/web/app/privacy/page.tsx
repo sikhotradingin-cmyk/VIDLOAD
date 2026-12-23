@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from '../components/site-chrome';
 export const metadata: Metadata = {
   title: 'Privacy Policy — VIDLOAD',
   description: 'Draft privacy policy for the VIDLOAD local MVP.',
-  alternates: { canonical: '/privacy/' },
+  alternates: { canonical: '/privacy-policy/' },
   robots: { index: false, follow: false },
 };
 
