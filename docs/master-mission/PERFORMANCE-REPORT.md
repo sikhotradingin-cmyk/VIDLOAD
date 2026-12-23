@@ -1,4 +1,19 @@
-# Performance report — VIDLOAD.IN V3.0 Local MVP
+# Performance report — VIDLOAD.IN V5.0 (Production Builds)
+
+Measured 2026-12-24 UTC against actual local **production builds (`next start`)** — **NOT** production field Core Web Vitals.
+
+## 1. Real Lighthouse 13.9.1 Production Build Audits (V5.0)
+
+| Page & Preset | Performance | Accessibility | Best Practices | SEO | FCP | LCP | CLS | TBT |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **`/` — Mobile** | **`99 / 100`** | **`100 / 100`** | **`96 / 100`** | `66 / 100` (`noindex`) | `0.8 s` | `0.8 s` | **`0`** | `140 ms` |
+| **`/` — Desktop** | **`100 / 100`** | **`100 / 100`** | **`96 / 100`** | `66 / 100` (`noindex`) | `0.2 s` | `0.2 s` | **`0`** | `0 ms` |
+| **`/instagram-reels-downloader/` — Mobile** | **`100 / 100`** | **`100 / 100`** | **`96 / 100`** | `66 / 100` (`noindex`) | `0.8 s` | `0.8 s` | **`0`** | `60 ms` |
+
+Raw evidence: `docs/evidence/v5/lighthouse-home-mobile.json`, `lighthouse-home-desktop.json`, `lighthouse-reels-mobile.json`.
+*SEO `66` is expected because `NEXT_PUBLIC_ALLOW_INDEXING=false` keeps local/staging builds strictly `noindex`.*
+
+## Prior V3.0 measurements (preserved)
 
 Measured 2026-12-19 UTC against the running local development server (`http://127.0.0.1:3000/`, **Next.js `dev` mode**, NOT production-minified serving). Local results must **not** be presented as production Core Web Vitals.
 

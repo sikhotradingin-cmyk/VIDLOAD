@@ -1,4 +1,16 @@
-# Agent handoff — Master Execution V3.0 (Local MVP running)
+# Agent handoff — Project Global Domination V5.0 (GitHub pushed & localhost running)
+
+Updated 2026-12-24 UTC. Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
+Preserved commit chain: `7a352ff` (Part 1) → `b7a9a84` (Part 2A/V2.1) → `68e46fc` (V3.0 Cobalt MVP) → **`38eb5dc00cb769a31eeb25fa29bcfc6334ac5236`** (V5.0 Global Release).
+
+## V5.0 live state
+- **Running services (daemon `dev:full`):** Web `http://localhost:3000`, API `http://127.0.0.1:4000` (`mode: local-mvp-cobalt`), Fixture `http://127.0.0.1:4001`, Cobalt `http://127.0.0.1:9000/` (`11.7.1`, pinned `sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`, `Api-Key` enforced via gitignored `cobalt/keys.json` & `.env.local`).
+- **Research & data:** 27 competitors audited (`docs/evidence/v5/competitor-audit-v5.json`), **1,402 unique real keywords** (`docs/master-mission/KEYWORD-DATABASE.csv`, volumes honestly `UNKNOWN`), `SEO-Agent-Pack` `site_check.py` + `onpage_check.py` executed.
+- **Verification:** `check` exit 0 (Biome `86` files, **136/136** Vitest, Next.js `16.5.3` build **`105` static routes** across 15 languages incl. RTL `ar`/`ur`), `poc` **16/16**, `test:e2e` **8/8**, `audit` **`0`** vulns, Lighthouse `13.9.1` prod (`/` Mobile `99/100/96/66`, `/` Desktop `100/100/96/66`, `/instagram-reels-downloader/` Mobile `100/100/96/66`, `CLS 0`).
+- **Vercel readiness:** `apps/web/vercel.json`, `.env.vercel.example`, `VERCEL-DEPLOYMENT-GUIDE.md` (`VIDLOAD_API_ORIGIN`, `NEXT_PUBLIC_ALLOW_INDEXING=false` until approved).
+- **Exact next action:** Owner pastes an authorized Instagram Reel URL into `http://localhost:3000` (`LIVE VERIFICATION PENDING`), reviews non-English secondary copy, and deploys backend separately before enabling Vercel production.
+
+## Prior V3.0 handoff (preserved)
 
 Updated 2026-12-19 UTC. Active branch: **`part-03/local-mvp-cobalt`**. Checkpoints preserved: Codex Part 1 `7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6`, Part 2A + V2.1 `b7a9a84`.
 
