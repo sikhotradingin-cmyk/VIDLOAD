@@ -8,6 +8,23 @@ test('original media resolves, previews, and actually downloads', async ({ page 
   await expect(page.getByRole('region', { name: 'Media result' })).toBeVisible();
   await expect(page.getByRole('img', { name: /Preview/ })).toBeVisible();
   expect(await page.getByRole('img', { name: /Preview/ }).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('video.preview-video')).toBeVisible();
+  const videoMeta = await page.locator('video.preview-video').evaluate(async (video: HTMLVideoElement) => {
+    if (video.readyState < 1) {
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('video metadata timeout')), 5000);
+        video.addEventListener('loadedmetadata', () => { clearTimeout(timer); resolve(); }, { once: true });
+        video.addEventListener('error', () => { clearTimeout(timer); reject(new Error('video load error')); }, { once: true });
+      });
+    }
+    return { readyState: video.readyState, duration: video.duration, videoWidth: video.videoWidth, videoHeight: video.videoHeight, paused: video.paused };
+  });
+  expect(videoMeta.readyState).toBeGreaterThanOrEqual(1);
+  expect(videoMeta.duration).toBeGreaterThan(1.5);
+  expect(videoMeta.duration).toBeLessThan(3.0);
+  expect(videoMeta.videoWidth).toBe(640);
+  expect(videoMeta.videoHeight).toBe(360);
+  expect(videoMeta.paused).toBe(true);
   const downloadPromise = page.waitForEvent('download'); await page.getByRole('link', { name: 'Download MP4' }).click();
   const download = await downloadPromise; expect(download.suggestedFilename()).toBe('vidload-original.mp4');
   const file = await download.path(); expect(file).toBeTruthy(); expect((await readFile(file!)).equals(await readFile('tests/fixtures/media/original.mp4'))).toBe(true);
@@ -32,6 +49,9 @@ test('staging SEO controls and unpublished routes', async ({ page, request }) =>
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect((await request.get('/instagram/video/')).status()).toBe(404);
+  for (const path of ['/about/', '/contact/', '/privacy/', '/terms/', '/copyright/', '/youtube-creator-download-guide/']) {
+    expect((await request.get(path)).status()).toBe(200);
+  }
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /');
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('<loc>');
 });

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-19 — Master Execution V3.0: Part 2 recovery & Part 3 Cobalt Local MVP
+
+- Revalidated baseline (`121/121` tests, `16/16` POC), updated `.gitignore` for `cobalt/keys.json` / `cobalt/cookies.json` / `.cobalt-upstream/`, committed local checkpoint `b7a9a84`, and branched `part-03/local-mvp-cobalt`.
+- Installed and pinned official `imputnet/cobalt:11` container (`ghcr.io/imputnet/cobalt@sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`, API `11.7.1`, commit `a636575b09de1fc55d9b8cd98cac88f5f2f16b42`, AGPL-3.0) with loopback bind, `Api-Key` enforcement, read-only root, `cap_drop: ALL`, `no-new-privileges`, `1g` RAM / `1.5` CPU limits.
+- Added `cobalt-client.ts` (strict schema checks, error mapping, retry/circuit breaker, loopback & SSRF checks), `cobalt-provider.ts` (permission-first, 45s cache coalescing, `tunnel`/`redirect`/`picker` normalization), and `apps/api/src/delivery.ts` (HMAC-signed streaming, DNS pinning, `Range` `206`, magic check, disconnect abort, safe filenames).
+- Fixed stream disconnect/abort race in `delivery.ts` (`reply.raw.on('close')`, `if (finished) return;`, `reply.hijack()`).
+- Upgraded original UI (`tool.tsx`, `page.tsx`, `globals.css`, `site-chrome.tsx`) with native `<video controls>` preview, carousel picker chips, preferred quality/mode selectors, live Cobalt badge, FAQ, semantic `<fieldset>`, and 6 local draft info/policy pages (`about`, `contact`, `privacy`, `terms`, `copyright`, `youtube-creator-download-guide`).
+- Added one-command lifecycle scripts (`ensure-cobalt-key.mjs`, `dev-full.mjs`, `health-check.mjs`, `stop-full.mjs`) and package scripts (`dev:full`, `health`, `stop:full`, `cobalt:up`, `cobalt:down`).
+- Added `tests/cobalt-integration.test.ts`, expanded `url-security.test.ts` (53 tests) and `workflow.spec.ts` (8/8 passed). Full verification: `check` exit 0 (**134/134** Vitest, Biome 66 files, Next 16.5.3 build 11 routes), `poc` exit 0 (**16/16**), `audit` 0 vulns, Lighthouse 13.9.0 mobile (`perf: 78 [dev]`, `a11y: 100`, `bp: 96`, `seo: 66 [noindex]`, `CLS: 0`), live browser verification passed.
+- Added `apps/web/app/icon.svg` (accessible SVG favicon with `<title>VIDLOAD</title>`), added executable Chromium HTML5 `<video>` metadata assertions (`readyState>=1`, `640×360`, ~2s duration, `paused: true`) to `tests/e2e/workflow.spec.ts`, verified graceful `stop:full` + restart, and ran Lighthouse `13.9.1` against the real local production build (**Mobile `99/100/100/66`**, **Desktop `100/100/100/66`**, `CLS: 0`).
+- Created/updated all 20 V3.0 mission documents. Left `dev:full` running on `http://localhost:3000` for owner's authorized Instagram Reel live gate (`LIVE VERIFICATION PENDING`).
+
 ## 2026-12-19 — Mission V2.1: Common provider engine, Snapchat prep, Meta console check
 
 - Checked live Meta for Developers console (`https://developers.facebook.com/`) in the built-in browser; paused cleanly at `business.facebook.com/business/loginpage` for owner sign-in (tab kept open for resumption).

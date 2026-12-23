@@ -1,4 +1,15 @@
-# Project status — Master Mission V2.1 / Part 2A
+# Project status — Master Execution V3.0 (Part 2 Recovery & Part 3 Local MVP)
+
+Updated 2026-12-19 UTC. **LOCAL MVP RUNNING ON `http://localhost:3000` — INSTAGRAM REEL `LIVE VERIFICATION PENDING`.** No production deployment, DNS change, Git push, paid API, or ad activation occurred.
+
+## V3.0 highlights
+- **Checkpoints preserved:** Codex Part 1 (`7a352ff`), Part 2A + V2.1 (`b7a9a84` on `part-02/platform-feasibility`), active branch `part-03/local-mvp-cobalt`.
+- **Self-hosted Cobalt running:** `vidload-cobalt` (`127.0.0.1:9000`, `ghcr.io/imputnet/cobalt@sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`, API **`11.7.1`**, commit `a636575b09de1fc55d9b8cd98cac88f5f2f16b42`, `Api-Key` enforced, `0.00%`–`0.04%` CPU / `100.8`–`120.4 MiB` idle RAM).
+- **Full stack running (`dev:full`):** Next.js (`:3000`), Fastify (`:4000`, `mode: local-mvp-cobalt`), Fixture (`:4001`), Cobalt (`:9000`). All 4 report `[OK]` via `npm.cmd run health`.
+- **Fresh verification:** `npm.cmd run check` exit `0` (Biome **67 files**, `tsc`, **8/8 files / 134 tests**, Next.js 16.5.3 build **12 routes** incl. `/icon.svg`), `npm.cmd run poc` exit `0` (**16/16**), `npm.cmd run test:e2e` exit `0` (**8/8** desktop & mobile Chromium incl. executable `<video>` `640×360` ~2s `paused: true`), `audit` **0** vulns, Lighthouse 13.9.1 prod build (**Mobile `99/100/100/66`**, **Desktop `100/100/100/66`**, `CLS: 0`), `stop:full` verified, live browser verification passed.
+- **Pending gate:** Paste one authorized Instagram Reel URL into `http://localhost:3000` to execute the real live verification gate. Official Meta login tab also remains paused at `business.facebook.com/business/loginpage`.
+
+## Historical Part 2A / V2.1 status (preserved)
 
 Updated 2026-12-19 UTC. **PART 2A BLOCKED — OWNER ACTION OR PLATFORM APPROVAL REQUIRED.** Part 2B has not started; Part 2 is incomplete and Part 3 is not ready. No live social capability is verified.
 

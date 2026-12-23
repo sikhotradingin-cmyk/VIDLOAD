@@ -3,7 +3,21 @@ export type ErrorCode = 'INVALID_URL' | 'UNSUPPORTED_PLATFORM' | 'UNSUPPORTED_UR
 export class MediaError extends Error {
   constructor(public code: ErrorCode, message: string, public status = 400) { super(message); }
 }
-export type NormalizedSource = { platform: Platform; url: string; resource: string };
+export type MediaTypeHint =
+  | 'reel'
+  | 'video'
+  | 'photo-or-video'
+  | 'story'
+  | 'highlight'
+  | 'spotlight'
+  | 'short'
+  | 'share-link'
+  | 'sample';
+export type NormalizedSource = { platform: Platform; url: string; resource: string; mediaTypeHint?: MediaTypeHint };
+export type ResolveOptions = {
+  videoQuality?: 'max' | '1080' | '720' | '480' | '360';
+  downloadMode?: 'auto' | 'audio';
+};
 export type ProviderHealthStatus = 'available' | 'blocked' | 'unsupported';
 export type ProviderHealth = {
   platform: Platform;
@@ -21,11 +35,29 @@ export type PermissionEvaluation = {
   requiredScopes?: string[];
 };
 export type MediaFormat = {
+  id?: string;
+  label?: string;
+  mediaType?: 'video' | 'image' | 'audio';
   mime: string;
   extension: string;
-  bytes: number;
+  bytes: number | null;
+  resolution?: string;
+  durationSeconds?: number;
   downloadUrl: string;
-  method: 'direct-signed' | 'direct-authorized';
+  previewUrl?: string;
+  previewEligible?: boolean;
+  downloadEligible?: boolean;
+  method: 'direct-signed' | 'cobalt-stream' | 'direct-authorized';
+  expiresAt: string;
+};
+export type MediaPickerItem = {
+  index: number;
+  mediaType: 'video' | 'image' | 'gif';
+  previewUrl: string;
+  downloadUrl: string;
+  thumbUrl?: string;
+  filename: string;
+  mime: string;
   expiresAt: string;
 };
 export type ProviderMetadata = {
@@ -50,12 +82,21 @@ export interface MediaProvider {
   getPreview(metadata: ProviderMetadata): string;
   getDelivery(metadata: ProviderMetadata): MediaFormat;
   health(): ProviderHealth;
-  resolve(source: NormalizedSource, permissionConfirmed: unknown): Promise<MediaResult>;
+  resolve(source: NormalizedSource, permissionConfirmed: unknown, options?: ResolveOptions): Promise<MediaResult>;
 }
 export type MediaResult = {
-  platform: Platform; title: string; permission: string; fixture: true;
+  platform: Platform;
+  title: string;
+  permission: string;
+  fixture: boolean;
+  engine?: 'original-fixture' | 'cobalt';
+  mediaType?: 'video' | 'image' | 'audio' | 'carousel';
+  mediaId?: string;
+  previewType?: 'video' | 'image' | 'audio' | 'unsupported';
+  items?: MediaPickerItem[];
   formats: MediaFormat[];
-  previewUrl: string; cacheHit: boolean;
+  previewUrl: string;
+  cacheHit: boolean;
   measurements: { resolveMs: number; sourceBytes: number };
 };
 export const locales = ['en', 'hi', 'id', 'es', 'pt-BR', 'ar', 'de', 'fr', 'tr'] as const;
@@ -75,8 +116,10 @@ export const routePlan = [
   ['/instagram/stories/', 'blocked'], ['/instagram/photos/', 'blocked'], ['/instagram/carousel/', 'blocked'],
   ['/facebook/', 'blocked'], ['/facebook/video/', 'blocked'], ['/facebook/reels/', 'blocked'],
   ['/snapchat/', 'blocked'], ['/snapchat/spotlight/', 'blocked'], ['/snapchat/stories/', 'blocked'], ['/snapchat/memories-guide/', 'planned-guide'],
-  ['/youtube/', 'planned-guide'], ['/youtube/creator-download-guide/', 'planned-guide'],
+  ['/youtube/', 'planned-guide'], ['/youtube/creator-download-guide/', 'published-local'],
+  ['/youtube-creator-download-guide/', 'published-local'],
   ['/tools/', 'planned'], ['/tools/video-compressor/', 'planned'], ['/tools/video-converter/', 'planned'],
-  ['/guides/', 'planned'], ['/compare/', 'planned'], ['/about/', 'planned'], ['/contact/', 'planned'],
-  ['/privacy/', 'planned'], ['/terms/', 'planned'], ['/copyright/', 'planned']
+  ['/guides/', 'planned'], ['/compare/', 'planned'],
+  ['/about/', 'published-local'], ['/contact/', 'published-local'],
+  ['/privacy/', 'published-local'], ['/terms/', 'published-local'], ['/copyright/', 'published-local']
 ] as const;

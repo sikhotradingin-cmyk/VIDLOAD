@@ -1,4 +1,14 @@
-# Operating costs — Part 2A revision, 2026-12-18 UTC
+# Operating costs — Part 2A / V3.0 update, 2026-12-19 UTC
+
+## V3.0 Self-Hosted Cobalt Resource & Cost Distinction
+
+- **Software licensing cost:** **`$0`** (`imputnet/cobalt` is AGPL-3.0; review Section 13 network-interaction obligations before public launch — see [COBALT-LICENSE-REVIEW.md](./COBALT-LICENSE-REVIEW.md)).
+- **Paid resolver API spend:** **`$0`** (zero RapidAPI, Apify, Bright Data, proxy, or cloud subscriptions activated).
+- **Measured local idle footprint (`vidload-cobalt`):** `0.04%` CPU, `120.4 MiB / 1 GiB` RAM, `5.75 kB / 7.23 kB` Net I/O.
+- **Bandwidth reality:** Open-source software does **not** mean free infrastructure. Every proxied/tunneled 20 MB download still consumes ~20 MB server egress (see [BANDWIDTH-ANALYSIS.md](./BANDWIDTH-ANALYSIS.md) for 10k / 100k / 1M monthly extrapolations).
+- **Ongoing unpriced costs:** Hosting VM/container compute, egress bandwidth, monitoring, domain, legal/copyright review, and maintenance when platforms update anti-bot rules.
+
+## Part 2A sensitivity model (2026-12-18 UTC, preserved)
 
 **No measured social workload exists.** No credentials/qualified vendor are available and zero authenticated calls occurred. Social success rate, file size, retry rate, direct eligibility and processing share remain hypothetical. Original fixture bytes/timing are regression measurements, not social inputs. Actual service spend: $0. Actual cost per successful social download: undefined, not zero.
 

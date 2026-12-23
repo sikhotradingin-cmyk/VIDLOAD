@@ -1,1 +1,12 @@
-{ "name": "@vidload/providers", "version": "0.1.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./fixture-source": "./src/fixture-source.ts", "./instagram-feasibility": "./src/instagram-feasibility.ts" } }
+{
+  "name": "@vidload/providers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixture-source": "./src/fixture-source.ts",
+    "./instagram-feasibility": "./src/instagram-feasibility.ts",
+    "./cobalt-client": "./src/cobalt-client.ts"
+  }
+}

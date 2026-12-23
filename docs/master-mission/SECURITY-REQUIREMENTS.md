@@ -1,5 +1,13 @@
 # Security and privacy review
 
+## Master Execution V3.0 additions — Cobalt & streaming delivery (2026-12-19)
+
+- **Cobalt container isolation:** `docker-compose.cobalt.yml` pins immutable image digest `sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`, binds strictly to `127.0.0.1:9000`, enforces `API_AUTH_REQUIRED=1` with read-only `cobalt/keys.json` (gitignored), `read_only: true`, `cap_drop: ALL`, `no-new-privileges:true`, `/tmp` `noexec,nosuid`, `1g` memory / `1.5` CPU limits, and `CORS_WILDCARD=0`.
+- **Loopback-only API client & circuit breaker:** `cobalt-client.ts` rejects non-loopback `COBALT_URL`, validates every response schema (`tunnel`, `redirect`, `picker`, `local-processing`, `error`), blocks private/reserved/non-HTTPS redirect targets, retries at most once on transient 5xx/transport errors, never retries 4xx/429, opens circuit after 5 failures, and never logs `Api-Key` values.
+- **Controlled streaming delivery (`apps/api/src/delivery.ts`):** No open proxy — streams only server-registered HMAC-SHA256 grants (90s TTL, `timingSafeEqual`), pins DNS socket lookups on external HTTPS destinations, forwards only safe `Range` headers, caps stream size (`250 MB`), inspects first chunk to reject HTML disguised as media (`422`), cancels upstream on client disconnect (`reply.raw.on('close')`), checks `if (finished) return;` on all stream callbacks, hijacks reply cleanly only after headers are ready, and sanitizes filenames (`sanitizeFilename`).
+- **Privacy & policy drafts:** Draft `/about/`, `/contact/`, `/privacy/`, `/terms/` (AGPL-3.0 notice), `/copyright/`, and `/youtube-creator-download-guide/` pages remain `noindex, nofollow` with explicit `[OWNER ... PENDING]` placeholders.
+- **Zero dependency advisories:** `npm.cmd audit --json` reports `total: 0` (`docs/evidence/part-03-audit.json`). See [SECURITY-TEST-REPORT.md](./SECURITY-TEST-REPORT.md).
+
 ## Mission V2.1 additions — Snapchat boundaries & provider registry (2026-12-19)
 
 - **Snapchat URL validation:** `parseSource` accepts only exact HTTPS hosts `snapchat.com`, `www.snapchat.com`, and `story.snapchat.com` with strict Spotlight (`/spotlight/{id}`, `/@{username}/spotlight/{id}`) and Public Story share (`/s/{id}`, `/p/{id}`) patterns. Non-media routes (`/add/`, `/settings`), lookalike domains (`snapchat.com.evil.example`), credentials, custom ports, backslashes, control characters, and private/local IPs are rejected before any provider dispatch.

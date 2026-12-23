@@ -14,6 +14,11 @@
   ],
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "dev:full": "node scripts/dev-full.mjs",
+    "health": "node scripts/health-check.mjs",
+    "stop:full": "node scripts/stop-full.mjs",
+    "cobalt:up": "node scripts/ensure-cobalt-key.mjs && docker compose -f docker-compose.cobalt.yml up -d",
+    "cobalt:down": "docker compose -f docker-compose.cobalt.yml down",
     "dev:api": "tsx apps/api/src/server.ts",
     "dev:web": "npm run dev --workspace @vidload/web",
     "fixtures:generate": "node scripts/generate-media.mjs",

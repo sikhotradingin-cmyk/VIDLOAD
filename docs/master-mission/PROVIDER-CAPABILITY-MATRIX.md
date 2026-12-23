@@ -1,4 +1,23 @@
-# Platform/provider capability matrix — 2026-12-19 (Mission V2.1)
+# Platform/provider capability matrix — 2026-12-19 (Master Execution V3.0)
+
+## V3.0 Cobalt Local MVP + Official API Matrix
+
+Classification: `VERIFIED WORKING` | `SUPPORTED BY UPSTREAM BUT NOT LIVE VERIFIED` | `LIMITED` | `BLOCKED` | `UNSUPPORTED`.
+
+| Platform | Feature | Cobalt v11.7.1 upstream | Official API status | Local V3.0 verified state | Notes |
+| --- | --- | --- | --- | --- | --- |
+| **Original local** | MP4/WAV/PNG sample | N/A (fixture `:4001`) | Owner grant | **VERIFIED WORKING** (local only) | Full parse → preview `<img>` + `<video controls>` → signed download |
+| **Instagram** | Reel URLs (`/reel/`, `/reels/`, `/share/reel/`) | Service module present | `BLOCKED` (Meta login pending) | **SUPPORTED BY UPSTREAM BUT NOT LIVE VERIFIED** | Mandatory owner live gate: `LIVE VERIFICATION PENDING` |
+| **Instagram** | Video / Photo / Carousel (`/p/`, `/tv/`) | Service module present (`picker` supported) | `BLOCKED` (Meta login pending) | **SUPPORTED BY UPSTREAM BUT NOT LIVE VERIFIED** | Picker UI & multi-item tests pass (simulated) |
+| **Instagram** | Stories (`/stories/{user}/{id}`) | Depends on auth/public rules | `BLOCKED` (Meta login pending) | **LIMITED** | Ephemeral/login-gated stories may legitimately fail |
+| **Instagram** | Highlights (`/stories/highlights/{id}`) | Not verified | `UNSUPPORTED` | **UNSUPPORTED** | No verified commercial/API route |
+| **Facebook** | Video / Reel / Share / `fb.watch` | Service module present | `BLOCKED` (`video_reels` POST-only; `videos` read unverified) | **SUPPORTED BY UPSTREAM BUT NOT LIVE VERIFIED** | Requires authorized live Page/video test |
+| **Snapchat** | Spotlight / Public Story / `t.snapchat.com` | Service module present | `BLOCKED` (Public Profile API allowlist-only; Login Kit identity-only) | **SUPPORTED BY UPSTREAM BUT NOT LIVE VERIFIED** | Official Memories export: `accounts.snapchat.com` |
+| **YouTube** | Standard video / Shorts | Service module present (often needs `yt-session-generator`) | `UNSUPPORTED` for arbitrary download; creator export via Studio/Takeout | **UNSUPPORTED** (intentionally disabled in `COBALT_ALLOWED_PLATFORMS`) | Guide live locally at `/youtube-creator-download-guide/` |
+| **Future research** | TikTok / X / Pinterest / Reddit / Vimeo | Modules present in Cobalt `11.7.1` | Not evaluated | **NOT ENABLED (research only)** | Do not prioritize before Instagram live gate |
+| **All platforms** | Private / login-gated / DRM / disabled download | Refused / fails | Prohibited | **UNSUPPORTED** | Never bypass access controls |
+
+## Historical V2.1 matrix (preserved)
 
 ## Mission V2.1 current matrix (supersedes Part 2A & Part 1 rows below where updated)
 

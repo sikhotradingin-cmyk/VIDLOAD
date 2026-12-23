@@ -1,4 +1,24 @@
-# Live integration evidence — Part 2A / Mission V2.1
+# Live integration evidence — Master Execution V3.0
+
+Updated 2026-12-19 UTC. **Local MVP stack running (`dev:full`); Instagram Reel live gate `LIVE VERIFICATION PENDING`.**
+
+| Component / gate | Actual observed evidence | Status |
+| --- | --- | --- |
+| Cobalt container (`vidload-cobalt`, `127.0.0.1:9000`) | Pinned `sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`; `GET /` HTTP `200`, `version: 11.7.1`, `services: 21`, commit `a636575b09de1fc55d9b8cd98cac88f5f2f16b42` | **VERIFIED RUNNING** |
+| Cobalt `Api-Key` enforcement | Unauth `POST /` → HTTP `400 {"status":"error","error":{"code":"error.api.auth.key.missing"}}`; auth `POST /` on `https://example.com/video` → HTTP `400 {"status":"error","error":{"code":"error.api.link.invalid"}}` | **VERIFIED LIVE** |
+| Fastify ↔ Cobalt connectivity | `GET /health` → HTTP `200`, `mode: local-mvp-cobalt`, `cobaltReachable: true`, `servicesCount: 21` | **VERIFIED LIVE** |
+| Original sample full browser workflow | Live browser (`http://localhost:3000`, host-verified) confirmed `Cobalt 11.7.1 online`, preview `<img>` + `<video controls>` (no autoplay), `Download MP4`, HTTP `400` error recovery preserving URL | **VERIFIED LIVE (local sample)** |
+| Streaming delivery engine (`/v1/stream/:id`) | Simulated loopback tunnel (`tests/cobalt-integration.test.ts`): HMAC, `403` tamper, `206` Range, `422` HTML spoof, `413` oversize, cache coalescing | **PASS (SIMULATED)** |
+| Instagram Reel (authorized real media) | Awaiting owner-supplied authorized Reel URL in running `http://localhost:3000` | **`LIVE VERIFICATION PENDING`** |
+| Instagram Post / Photo / Carousel / Story | Not yet tested against real authorized URLs | NOT RUN |
+| Facebook Video / Reel | Not yet tested against real authorized URLs | NOT RUN |
+| Snapchat Spotlight / Public Story | Not yet tested against real authorized URLs | NOT RUN |
+| Meta Developer Console (official API) | Paused at `business.facebook.com/business/loginpage` (host-verified) awaiting owner login | BLOCKED (AUTH REQUIRED) |
+| Regression suite (post-final-edit) | `npm.cmd run check` exit `0` (Biome **67 files**, `tsc`, **8/8 files / 134 tests**, Next.js 16.5.3 build **12 routes** incl. `/icon.svg`), `npm.cmd run poc` exit `0` (**16/16**), `npm.cmd run test:e2e` exit `0` (**8/8** incl. executable `<video>` `readyState>=1`, `640×360`, ~2s duration, `paused: true`), `audit` **0** vulns | **PASS** |
+| Lighthouse 13.9.1 Prod Build (`next start`) | **Mobile:** `perf: 99`, `a11y: 100`, `bp: 100`, `seo: 66` (`noindex`), `FCP/LCP 0.8 s`, `CLS 0`, `TBT 140 ms` \| **Desktop:** `perf: 100`, `a11y: 100`, `bp: 100`, `seo: 66`, `FCP/LCP 0.2 s`, `CLS 0`, `TBT 0 ms` | **MEASURED (local prod)** |
+| Cobalt idle resources | `docker stats --no-stream`: `0.00%`–`0.04%` CPU, `100.8`–`120.4 MiB / 1 GiB` (`9.84%`–`11.76%`), NetIO `6.83kB / 9.73kB` | MEASURED |
+
+## Prior V2.1 / Part 2A record (preserved)
 
 Updated 2026-12-19 UTC. **BLOCKED — OWNER ACTION OR PLATFORM APPROVAL REQUIRED.**
 

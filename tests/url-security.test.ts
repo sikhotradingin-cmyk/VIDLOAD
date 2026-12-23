@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseSource, isPublicAddress, validateDestination, detectFormat } from '@vidload/media-core';
+import { parseSource, isPublicAddress, validateDestination, detectFormat, sanitizeFilename } from '@vidload/media-core';
 describe('URL normalization and platform detection', () => {
   it.each([
     [' https://instagram.com/reels/Abc_12/?igsh=tracking#x ', 'instagram', 'https://www.instagram.com/reel/Abc_12/'],
@@ -9,6 +9,10 @@ describe('URL normalization and platform detection', () => {
     ['https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPw?utm=1', 'snapchat', 'https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPw'],
     ['https://www.snapchat.com/@creator_name/spotlight/Abc_123/', 'snapchat', 'https://www.snapchat.com/spotlight/Abc_123'],
     ['https://story.snapchat.com/s/StoryId_99', 'snapchat', 'https://story.snapchat.com/s/StoryId_99'],
+    ['https://t.snapchat.com/AbCdEf123/', 'snapchat', 'https://t.snapchat.com/AbCdEf123'],
+    ['https://www.instagram.com/share/reel/Abc_123?utm_source=ig_web', 'instagram', 'https://www.instagram.com/share/reel/Abc_123/'],
+    ['https://web.facebook.com/share/r/Abc_987/', 'facebook', 'https://www.facebook.com/share/r/Abc_987/'],
+    ['https://fb.watch/XyZ123/?ref=share', 'facebook', 'https://fb.watch/XyZ123/'],
     ['https://media.vidload.test/media/original.mp4?utm_source=unused', 'owned-test', 'https://media.vidload.test/media/original.mp4']
   ])('%s', (raw, platform, normalized) => { expect(parseSource(raw)).toMatchObject({ platform, url: normalized }); });
   it.each(['invalid', 'javascript:alert(1)', 'http://instagram.com/p/a/', 'https://user:password@instagram.com/p/a/', 'https://instagram.com:444/p/a/', 'https://instagram.com/\\evil', 'https://instagram.com/p/a/\nmalicious'])('rejects malformed URL %s', raw => expect(() => parseSource(raw)).toThrow());
@@ -25,4 +29,10 @@ describe('network boundaries', () => {
     for (const url of ['http://127.0.0.1:1235/a', 'http://169.254.169.254/a', 'https://cdn.example.evil/a', 'https://user@cdn.example/a', 'https://cdn.example:444/a']) expect(validateDestination(new URL(url), policy)).toBe(false);
   });
   it('rejects HTML disguised as a video', () => expect(() => detectFormat(Buffer.from('<html>error</html>'), 'video/mp4')).toThrow());
+  it('sanitizes filenames against traversal and header injection', () => {
+    expect(sanitizeFilename('../../evil\r\nname".mp4', 'mp4')).toBe('evilname.mp4');
+    expect(sanitizeFilename('clip video name', 'mp4')).toBe('clip-video-name.mp4');
+    expect(sanitizeFilename('', 'webm')).toBe('vidload-media.webm');
+    expect(sanitizeFilename('..\\secret\\file.mp4', 'mp4')).toBe('file.mp4');
+  });
 });

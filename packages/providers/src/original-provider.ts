@@ -162,12 +162,28 @@ export function createOriginalMediaProvider(
     }
     const metadata = await fetchMetadata(source);
     const formats = listFormats(metadata);
+    const mediaType = metadata.mime.startsWith('video/')
+      ? 'video'
+      : metadata.mime.startsWith('audio/')
+        ? 'audio'
+        : 'image';
     return {
       platform: metadata.platform,
       title: metadata.title,
       permission: metadata.permission,
       fixture: true,
-      formats,
+      engine: 'original-fixture',
+      mediaType,
+      mediaId: metadata.filename,
+      previewType: mediaType,
+      formats: formats.map(f => ({
+        ...f,
+        label: `Original ${f.extension.toUpperCase()}`,
+        mediaType,
+        previewUrl: f.downloadUrl,
+        previewEligible: true,
+        downloadEligible: true,
+      })),
       previewUrl: getPreview(metadata),
       cacheHit: metadata.cacheHit,
       measurements: {

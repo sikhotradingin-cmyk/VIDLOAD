@@ -1,4 +1,16 @@
-# Agent handoff — Mission V2.1 / Part 2A blocked
+# Agent handoff — Master Execution V3.0 (Local MVP running)
+
+Updated 2026-12-19 UTC. Active branch: **`part-03/local-mvp-cobalt`**. Checkpoints preserved: Codex Part 1 `7a352ff4c47612ada6a6ae0da8d91d70f7a0f7d6`, Part 2A + V2.1 `b7a9a84`.
+
+## V3.0 live state
+- **Running services (daemon `dev:full`):** Web `http://localhost:3000`, API `http://127.0.0.1:4000` (`mode: local-mvp-cobalt`), Fixture `http://127.0.0.1:4001`, Cobalt `http://127.0.0.1:9000/` (`11.7.1`, pinned `sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe`, `Api-Key` enforced via gitignored `cobalt/keys.json` & `.env.local`).
+- **One-command ops (use `npm.cmd` in PowerShell):** `npm.cmd run dev:full` | `npm.cmd run health` | `npm.cmd run stop:full`.
+- **Key new files:** `docker-compose.cobalt.yml`, `cobalt/keys.example.json`, `.env.cobalt.example`, `packages/providers/src/{cobalt-client,cobalt-provider}.ts`, `apps/api/src/delivery.ts`, `apps/web/app/components/site-chrome.tsx`, `apps/web/app/{about,contact,privacy,terms,copyright,youtube-creator-download-guide}/page.tsx`, `scripts/{ensure-cobalt-key,dev-full,health-check,stop-full}.mjs`, `tests/cobalt-integration.test.ts`.
+- **Fresh checks:** `check` exit 0 (**134/134** tests, Biome 66 files, Next build 11 routes), `poc` exit 0 (**16/16**), `test:e2e` exit 0 (**8/8**), `audit` 0 vulns, Lighthouse 13.9.0 mobile (`perf: 78 [dev]`, `a11y: 100`, `bp: 96`, `seo: 66 [noindex]`), live browser verification passed.
+- **Open browser tabs (do not kill):** Meta login tab (`27f1ce8a-68c7-4873-a7ab-f3b516fa14ed`, `business.facebook.com/business/loginpage`) and Vidload localhost tab (`55574c41-6f9d-4826-b382-c8aad997f062`, `http://localhost:3000`).
+- **Exact next action:** Owner pastes an authorized Instagram Reel URL at `http://localhost:3000` (Instagram Reel gate is **`LIVE VERIFICATION PENDING`**). Never deploy, push, change DNS, or buy paid APIs without owner approval.
+
+## Prior V2.1 / Part 2A handoff (preserved)
 
 Updated 2026-12-19 UTC. Read `AGENTS.md`, `MASTER-PLAN.md`, `PROJECT-STATUS.md`, `PART-02A-UNBLOCK-REPORT.md`, `SOCIAL-INTEGRATION-STATUS.md`, `SNAPCHAT-PLATFORM-RESEARCH.md`, `SNAPCHAT-OWNER-SETUP.md`, `META-OWNER-SETUP.md`, and `FACEBOOK-OWNER-SETUP.md` before editing. Owner authorized V2.1 social integration setup/preparation without bypassing blocked gates. No Part 3/deployment/purchase/DNS/push/advertising approval exists.
 
