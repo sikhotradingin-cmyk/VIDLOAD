@@ -1,4 +1,14 @@
-# Project status — Project V7.0 (Zero-VPS Feasibility & Vercel Services)
+# Project status — Project V7.2 (Vercel Linux Build Blocker Fixed)
+
+Updated 2026-12-26 (IST). **V7.2 CRITICAL VERCEL BUILD FIX VERIFIED — Root cause reproduced inside fresh `node:24-slim` Linux (`npm ci --workspace=@vidload/web` omitted `@vidload/shared` symlink because `apps/web/package.json` lacked explicit dependency declaration). Fixed across all 5 workspace `package.json` files, `package-lock.json`, `apps/web/next.config.ts` (`turbopack.root` & `outputFileTracingRoot`), and `apps/web/vercel.json`. All 3 clean Linux builds + API smoke test exited `0` ([linux-build-verification.txt](../evidence/v7/linux-build-verification.txt)).**
+
+## V7.2 highlights
+- **Exact root cause reproduced (`984f71a` in `node:24-slim`):** Filtered `npm ci --workspace=@vidload/web` linked only `@vidload/web -> ../../apps/web` (omitting `@vidload/shared`), producing the exact 5 Turbopack `Module not found: Can't resolve '@vidload/shared'` errors (`sitemap.ts`, `language-switcher.tsx`, `[locale]/layout.tsx`, `[locale]/page.tsx`, `[locale]/[toolSlug]/page.tsx`).
+- **Fixes applied:** Explicit `"@vidload/*": "0.1.0"` dependencies + `main`/`types`/`exports` in all 5 workspace `package.json` files; synced `package-lock.json` (zero external package churn); added `outputFileTracingRoot` & `turbopack.root` to `apps/web/next.config.ts`; updated `apps/web/vercel.json` install command to `cd ../.. && npm ci`; added workspace integrity test to `tests/vercel-services.test.ts`.
+- **Clean Linux proof (`node:24-slim` `v24.24.0`):** Build 1 (full `npm ci` + `VERCEL=1` build) `106/106` exit `0`; Build 2 (filtered `npm ci --workspace=@vidload/web --include-workspace-root` + `VERCEL=1` build) `106/106` exit `0`; Build 3 (standalone `apps/web/vercel.json` flow) `106/106` exit `0`; `apps/api` Linux smoke test (`VERCEL=1`, fail-closed) exit `0`.
+- **Vercel CLI status:** Local `vercel` CLI token returned `The specified token is not valid` — remote Vercel redeploy (without build cache) requires owner sign-in or dashboard click.
+
+## Historical V7.0 status (preserved)
 
 Updated 2026-12-26 (IST). **V7.0 IMPLEMENTED & LOCALLY VERIFIED — Vercel Services (`services` + `rewrites`), dual-prefix Fastify API, stateless AES-256-GCM delivery grants, remote HTTPS Cobalt SSRF guards, and direct-redirect bandwidth optimization complete. Live social downloads remain `LIVE VERIFICATION PENDING` awaiting owner-supplied permitted URLs.**
 

@@ -24,6 +24,42 @@ describe('V7.0 Vercel Services configuration & production API mode', () => {
     expect(cfg.rewrites?.[1]).toEqual({ source: '/(.*)', destination: { service: 'web' } });
   });
 
+  it('declares explicit workspace dependencies and Next.js monorepo roots for filtered Linux builds', async () => {
+    const readPkg = async (p: string) => JSON.parse(await readFile(p, 'utf8'));
+    const webPkg = await readPkg('apps/web/package.json');
+    const apiPkg = await readPkg('apps/api/package.json');
+    const providersPkg = await readPkg('packages/providers/package.json');
+    const mediaCorePkg = await readPkg('packages/media-core/package.json');
+    const sharedPkg = await readPkg('packages/shared/package.json');
+    const nextCfg = await readFile('apps/web/next.config.ts', 'utf8');
+
+    expect(webPkg.dependencies['@vidload/shared']).toBe('0.1.0');
+    expect(apiPkg.dependencies).toMatchObject({
+      '@vidload/media-core': '0.1.0',
+      '@vidload/providers': '0.1.0',
+      '@vidload/shared': '0.1.0',
+      fastify: '5.12.10',
+      'ipaddr.js': '2.3.0',
+    });
+    expect(providersPkg.dependencies).toMatchObject({
+      '@vidload/media-core': '0.1.0',
+      '@vidload/shared': '0.1.0',
+    });
+    expect(mediaCorePkg.dependencies).toMatchObject({
+      '@vidload/shared': '0.1.0',
+      'ipaddr.js': '2.3.0',
+    });
+    expect(sharedPkg.main).toBe('./src/index.ts');
+    expect(sharedPkg.types).toBe('./src/index.ts');
+    expect(sharedPkg.exports['.']).toEqual({
+      types: './src/index.ts',
+      import: './src/index.ts',
+      default: './src/index.ts',
+    });
+    expect(nextCfg).toContain('outputFileTracingRoot: workspaceRoot');
+    expect(nextCfg).toContain('turbopack:');
+  });
+
   it('fails closed cleanly on both /api/* and /* without Cobalt or local fixtures', async () => {
     const app = createProductionApp({});
 

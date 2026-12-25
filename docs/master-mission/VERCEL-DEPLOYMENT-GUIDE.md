@@ -1,6 +1,10 @@
-# Vercel Deployment Guide — VIDLOAD.IN V7.0 (Exact Import Screen Instructions)
+# Vercel Deployment Guide — VIDLOAD.IN V7.2 (Linux Build Fix Verified)
 
 Updated 2026-12-26 (IST). Matches the actual verified repository at `https://github.com/sikhotradingin-cmyk/VIDLOAD` (branch `main`).
+
+> **V7.2 Build Fix Note:** Previously, `apps/web/package.json` omitted `"@vidload/shared": "0.1.0"`, causing filtered Vercel/npm workspace installs (`npm ci --workspace=@vidload/web`) to skip linking `node_modules/@vidload/shared` and fail Next.js 16 Turbopack builds with `Module not found: Can't resolve '@vidload/shared'`. All 5 workspace `package.json` files now declare explicit internal dependencies and proper `main`/`types`/`exports`, `package-lock.json` is synced, and `apps/web/next.config.ts` sets `outputFileTracingRoot` and `turbopack.root` explicitly. Verified across 3 clean `node:24-slim` Linux builds (`docs/evidence/v7/linux-build-verification.txt`).
+>
+> **When redeploying in Vercel Dashboard:** Choose **Redeploy → uncheck "Use existing Build Cache"** so Vercel installs from the updated lockfile and `package.json` manifests.
 
 > **Important reminder before choosing a plan:**
 > - **Vercel Hobby (`$0/mo`)** is strictly for **non-commercial preview/personal use**.

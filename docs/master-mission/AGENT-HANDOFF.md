@@ -1,4 +1,14 @@
-# Agent handoff — Project V7.0 (Zero-VPS Feasibility & Vercel Services)
+# Agent handoff — Project V7.2 (Vercel Linux Build Blocker Fixed)
+
+Updated 2026-12-26 (IST). Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
+Preserved chain: `7a352ff` → `b7a9a84` → `68e46fc` → `38eb5dc` → `f3c3845` → `520ea3a` (V6.0) → `984f71a` (V7.0) → V7.2 Linux build fix.
+
+## V7.2 delta
+- **Root cause fixed:** Missing explicit `"@vidload/shared": "0.1.0"` in `apps/web/package.json` (and missing internal deps across `apps/api`, `packages/providers`, `packages/media-core`). Filtered workspace installs (`npm ci --workspace=@vidload/web`) skipped linking `@vidload/shared`, crashing Next.js 16 Turbopack with `Module not found: Can't resolve '@vidload/shared'`.
+- **Files updated:** `{apps/web,apps/api,packages/shared,packages/media-core,packages/providers}/package.json`, `package-lock.json`, `apps/web/next.config.ts` (`turbopack.root`, `outputFileTracingRoot`), `apps/web/vercel.json` (`cd ../.. && npm ci`), `tests/vercel-services.test.ts`, and `docs/evidence/v7/linux-build-verification.txt`.
+- **Owner action required:** Trigger a fresh Vercel deployment **without Build Cache** from the latest `main` commit (local Vercel CLI token is invalid).
+
+## Prior V7.0 handoff (preserved)
 
 Updated 2026-12-26 (IST). Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
 Preserved chain: `7a352ff` → `b7a9a84` → `68e46fc` → `38eb5dc` → `f3c3845` → `520ea3a` (V6.0) → V7.0 release commit.

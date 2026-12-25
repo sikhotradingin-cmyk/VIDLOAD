@@ -7,6 +7,10 @@
     "start": "tsx src/vercel.ts"
   },
   "dependencies": {
-    "fastify": "5.12.10"
+    "@vidload/media-core": "0.1.0",
+    "@vidload/providers": "0.1.0",
+    "@vidload/shared": "0.1.0",
+    "fastify": "5.12.10",
+    "ipaddr.js": "2.3.0"
   }
 }

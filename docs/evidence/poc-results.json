@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T20:22:09.376Z",
+  "timestamp": "2026-12-25T20:43:29.121Z",
   "mode": "LOCAL ORIGINAL MEDIA; failures simulated; no live social credentials or integration",
   "node": "v24.19.0",
   "scenarios": [
@@ -14,15 +14,15 @@
       "sourceBytes": 22357,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 17.44,
-      "downloadMs": 18.1
+      "resolveMs": 17.26,
+      "downloadMs": 18.36
     },
     {
       "name": "invalid URL",
       "expected": "INVALID_URL",
       "actual": "INVALID_URL",
       "passed": true,
-      "elapsedMs": 0.13
+      "elapsedMs": 0.14
     },
     {
       "name": "unsupported platform",
@@ -36,14 +36,14 @@
       "expected": "EXPIRED_MEDIA",
       "actual": "EXPIRED_MEDIA",
       "passed": true,
-      "elapsedMs": 2.62
+      "elapsedMs": 2.12
     },
     {
       "name": "restricted resource (simulated)",
       "expected": "RESTRICTED_MEDIA",
       "actual": "RESTRICTED_MEDIA",
       "passed": true,
-      "elapsedMs": 2.21
+      "elapsedMs": 1.67
     },
     {
       "name": "permitted redirect (simulated)",
@@ -56,36 +56,36 @@
       "sourceBytes": 22357,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 7.75,
-      "downloadMs": 4.8
+      "resolveMs": 3.78,
+      "downloadMs": 24.12
     },
     {
       "name": "unavailable resource (simulated)",
       "expected": "UNAVAILABLE_MEDIA",
       "actual": "UNAVAILABLE_MEDIA",
       "passed": true,
-      "elapsedMs": 1.91
+      "elapsedMs": 1.67
     },
     {
       "name": "oversized resource (simulated)",
       "expected": "RESOURCE_TOO_LARGE",
       "actual": "RESOURCE_TOO_LARGE",
       "passed": true,
-      "elapsedMs": 1.88
+      "elapsedMs": 1.89
     },
     {
       "name": "malicious destination",
       "expected": "UNSAFE_DESTINATION",
       "actual": "UNSAFE_DESTINATION",
       "passed": true,
-      "elapsedMs": 0.08
+      "elapsedMs": 0.06
     },
     {
       "name": "provider timeout (simulated)",
       "expected": "PROVIDER_TIMEOUT",
       "actual": "PROVIDER_TIMEOUT",
       "passed": true,
-      "elapsedMs": 606.87
+      "elapsedMs": 611.54
     },
     {
       "name": "duplicate normalized request",
@@ -98,22 +98,22 @@
       "sourceBytes": 0,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 0.17,
-      "downloadMs": 4.46
+      "resolveMs": 0.28,
+      "downloadMs": 3.93
     },
     {
       "name": "missing permission",
       "expected": "PERMISSION_REQUIRED",
       "actual": "PERMISSION_REQUIRED",
       "passed": true,
-      "elapsedMs": 0.12
+      "elapsedMs": 0.09
     },
     {
       "name": "unconfigured Instagram",
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.24
+      "elapsedMs": 0.22
     },
     {
       "name": "unconfigured Facebook",
@@ -127,7 +127,7 @@
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.12
+      "elapsedMs": 0.11
     },
     {
       "name": "YouTube download unavailable",
@@ -139,14 +139,14 @@
   ],
   "failures": 0,
   "resourceMeasurements": {
-    "wallMs": 671.13,
+    "wallMs": 689.66,
     "cpuMicroseconds": {
-      "user": 109000,
-      "system": 63000
+      "user": 93000,
+      "system": 0
     },
-    "rssStartBytes": 78172160,
-    "rssEndBytes": 83460096,
-    "heapUsedEndBytes": 12875992,
+    "rssStartBytes": 59490304,
+    "rssEndBytes": 66007040,
+    "heapUsedEndBytes": 13621672,
     "note": "Single local process sample; RSS is not peak and includes the fixture server. Not a capacity benchmark."
   }
 }

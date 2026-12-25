@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26 — Project V7.2 (Critical Vercel Linux `@vidload/shared` Build Fix)
+
+- Reproduced the exact Vercel `Module not found: Can't resolve '@vidload/shared'` failure inside a clean `node:24-slim` Linux container on commit `984f71a` when running a filtered workspace install (`npm ci --workspace=@vidload/web`).
+- Declared explicit internal workspace dependencies (`"0.1.0"`) and proper `main`/`types`/`exports` across all 5 workspace manifests (`packages/shared`, `packages/media-core`, `packages/providers`, `apps/web`, `apps/api`).
+- Regenerated `package-lock.json` via `npm install --package-lock-only` (only internal workspace dependency metadata changed; zero external package changes).
+- Added explicit `outputFileTracingRoot` and `turbopack.root` pointing to the monorepo root in `apps/web/next.config.ts`, and updated `apps/web/vercel.json` install command to `cd ../.. && npm ci`.
+- Added monorepo workspace dependency integrity test to `tests/vercel-services.test.ts`.
+- Verified **3 clean Linux production builds** + `apps/api` fail-closed smoke test inside `node:24-slim` (`docs/evidence/v7/linux-build-verification.txt`, all exit `0`, `106/106` static pages).
+
 ## 2026-12-26 — Project V7.0 (Zero-VPS Feasibility, Vercel Services & Stateless API)
 
 - Added root `vercel.json` using current post-July-6-2026 Vercel Services syntax (`services.web` + `services.api` + top-level `rewrites`, no deprecated `experimentalServices`).

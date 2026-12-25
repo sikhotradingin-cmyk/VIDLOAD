@@ -1,5 +1,8 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
+const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const explicitApiOrigin = (process.env.VIDLOAD_API_ORIGIN ?? '').trim().replace(/\/$/, '');
 const isVercel = process.env.VERCEL === '1';
 // On Vercel Services, top-level vercel.json routes /api/* directly to the api service (zero localhost dependency).
@@ -15,6 +18,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: true,
   transpilePackages: ['@vidload/shared'],
+  outputFileTracingRoot: workspaceRoot,
+  turbopack: {
+    root: workspaceRoot,
+  },
   experimental: {
     globalNotFound: true,
   },

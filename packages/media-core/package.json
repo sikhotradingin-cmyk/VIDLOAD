@@ -1,1 +1,19 @@
-{ "name": "@vidload/media-core", "version": "0.1.0", "private": true, "type": "module", "exports": "./src/index.ts" }
+{
+  "name": "@vidload/media-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@vidload/shared": "0.1.0",
+    "ipaddr.js": "2.3.0"
+  }
+}
