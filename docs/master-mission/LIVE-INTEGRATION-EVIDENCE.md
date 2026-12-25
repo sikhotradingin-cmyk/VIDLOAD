@@ -1,3 +1,23 @@
+# Live integration evidence — V7.0 Vercel Services & Production Readiness
+
+Updated 2026-12-26 (IST). **Vercel Services + stateless AES-256-GCM delivery grants verified locally (`tests/vercel-services.test.ts`); real authorized social media downloads remain `LIVE VERIFICATION PENDING`.**
+
+| Component / Gate | Actual Observed Evidence | Status |
+| --- | --- | --- |
+| Vercel Services `vercel.json` | Current `services` + `rewrites` schema (`web` = `apps/web/`, `api` = `apps/api/src/vercel.ts`), zero legacy `experimentalServices` | **VERIFIED (automated test)** |
+| Production fail-closed API (`createProductionApp({})`) | `GET /health` & `/api/health` HTTP `200` (`mode: vercel-serverless-fail-closed`, `cobalt.configured: false`); local fixture `media.vidload.test` + IG/FB/Snap/YT all return `422 INTEGRATION_BLOCKED`; remote `/api/health/diagnostics` returns `403` | **VERIFIED (automated test)** |
+| Remote HTTPS Cobalt SSRF guards | `allowRemoteHttps: true` accepts `https://cobalt.example.com`; blocks `http://`, `127.0.0.1`, `169.254.169.254`, `10.0.0.5`, custom ports, credentials | **VERIFIED (automated test)** |
+| Stateless AES-256-GCM cross-instance grants | Grant issued on Instance A (`/api/v1/stream/:id`) streamed exact MP4 bytes (`200`) & Range (`206`) on independent Instance B; tampered/wrong-secret/expired tokens return `403` | **VERIFIED (SIMULATED)** |
+| Direct redirect bandwidth optimization | `allowDirectRedirect: true` returns validated `direct-authorized` HTTPS URL (0 server bytes) for `redirect`, falls back to `cobalt-stream` for `tunnel` | **VERIFIED (SIMULATED)** |
+| Instagram Reels / Video (real authorized URL) | **Awaiting owner-supplied permitted test URL** | **`LIVE VERIFICATION PENDING`** |
+| Facebook Videos / Reels (real authorized URL) | **Awaiting owner-supplied permitted test URL** | **`LIVE VERIFICATION PENDING`** |
+| Snapchat Spotlight / Public Story (real authorized URL) | **Awaiting owner-supplied permitted test URL** | **`LIVE VERIFICATION PENDING`** |
+| Local Docker Cobalt daemon check (2026-12-26) | `dockerDesktopLinuxEngine` pipe not running after server restart; container live check deferred until Docker Desktop is started | ENVIRONMENT NOTE |
+
+---
+
+## Prior V3.0 / V2.1 / Part 2A records (preserved)
+
 # Live integration evidence — Master Execution V3.0
 
 Updated 2026-12-19 UTC. **Local MVP stack running (`dev:full`); Instagram Reel live gate `LIVE VERIFICATION PENDING`.**

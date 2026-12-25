@@ -1,4 +1,15 @@
-# Project status — Project V6.0 (Premium UI/UX & Frictionless Downloader)
+# Project status — Project V7.0 (Zero-VPS Feasibility & Vercel Services)
+
+Updated 2026-12-26 (IST). **V7.0 IMPLEMENTED & LOCALLY VERIFIED — Vercel Services (`services` + `rewrites`), dual-prefix Fastify API, stateless AES-256-GCM delivery grants, remote HTTPS Cobalt SSRF guards, and direct-redirect bandwidth optimization complete. Live social downloads remain `LIVE VERIFICATION PENDING` awaiting owner-supplied permitted URLs.**
+
+## V7.0 highlights
+- **Checkpoints preserved:** `7a352ff` (Part 1) → `b7a9a84` (Part 2A/V2.1) → `68e46fc` (V3.0) → `38eb5dc`/`f3c3845` (V5.0) → `520ea3a` (V6.0 UI/UX).
+- **Vercel Services ready:** Root [vercel.json](../../vercel.json) configures `web` (`apps/web/`, Next.js) + `api` (`apps/api/`, `src/vercel.ts`) using current `services` + `rewrites` (zero deprecated `experimentalServices`).
+- **Stateless production API:** `createProductionApp()` fails closed without `COBALT_URL` and omits local fixtures; `delivery.ts` adds AES-256-GCM cross-instance grants; `cobalt-client.ts` adds opt-in `allowRemoteHttps: true` with strict HTTPS/SSRF checks; `cobalt-provider.ts` adds opt-in `allowDirectRedirect: true`.
+- **Zero-VPS finding:** Next.js + Fastify **can** run on Vercel Services, **but** pinned Cobalt `11.7.1` (~435.5 MB container, `ffmpeg-static`, stateful tunnels, high egress) **cannot**. Lowest-cost sustainable production: **Vercel + Oracle Always Free (10 TB, `$0`)** or **Vercel Pro + Hetzner EU CAX11 (`~$27/mo` total, 20 TB egress)**.
+- **Deliverables written:** `VERCEL-FEASIBILITY-REPORT.md`, `ZERO-VPS-ARCHITECTURE.md`, `COBALT-RUNTIME-AUDIT.md`, `HOSTING-COMPARISON.md`, `COST-MODEL.md`, `LIVE-INTEGRATION-EVIDENCE.md`, `VERCEL-DEPLOYMENT-GUIDE.md`.
+
+## Historical V6.0 status (preserved)
 
 Updated 2026-12-24 UTC. **V6.0 IMPLEMENTED & LOCALLY VERIFIED (106 static routes incl. internal noindex `/dev-lab/`, 15 languages with root `<html lang dir>`, 60-30-10 Precision Slate & Indigo palette, inline CC0 platform icons, zero-checkbox UX) — INSTAGRAM/FACEBOOK/SNAPCHAT `LIVE VERIFICATION PENDING`.**
 

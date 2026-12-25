@@ -8,6 +8,8 @@ export type AppExtras = {
   delivery?: ReturnType<typeof createDeliveryStore>;
   cobalt?: CobaltClient;
   cacheMetrics?: CobaltCacheMetrics;
+  trustProxy?: boolean;
+  mode?: string;
 };
 
 export function createApp(
@@ -23,7 +25,7 @@ export function createApp(
   const app = Fastify({
     logger: false,
     bodyLimit: 4096,
-    trustProxy: false,
+    trustProxy: extras.trustProxy ?? false,
     requestTimeout: 30_000,
     routerOptions: { ignoreTrailingSlash: true },
     ajv: { customOptions: { coerceTypes: false, removeAdditional: false } },
@@ -85,101 +87,109 @@ export function createApp(
     });
   });
 
-  app.get('/health', async () => {
-    let cobaltSummary: { configured: boolean; reachable: boolean; version?: string; servicesCount?: number } | undefined;
-    if (extras.cobalt) {
-      try {
-        const info = await extras.cobalt.info();
-        cobaltSummary = {
-          configured: true,
-          reachable: true,
-          version: info.version,
-          servicesCount: info.services.length,
-        };
-      } catch {
-        cobaltSummary = { configured: true, reachable: false };
+  const mountRoutes = (prefix: '' | '/api') => {
+    app.get(`${prefix}/health`, async () => {
+      let cobaltSummary: { configured: boolean; reachable: boolean; version?: string; servicesCount?: number } | undefined;
+      if (extras.cobalt) {
+        try {
+          const info = await extras.cobalt.info();
+          cobaltSummary = {
+            configured: true,
+            reachable: true,
+            version: info.version,
+            servicesCount: info.services.length,
+          };
+        } catch {
+          cobaltSummary = { configured: true, reachable: false };
+        }
+      } else if (extras.mode?.startsWith('vercel')) {
+        cobaltSummary = { configured: false, reachable: false };
       }
-    }
-    return {
-      status: 'ok',
-      mode: extras.cobalt ? 'local-mvp-cobalt' : 'local-original-media-poc',
-      productionReady: false,
-      ...(extras.getHealth ? { providers: extras.getHealth() } : {}),
-      ...(cobaltSummary ? { cobalt: cobaltSummary } : {}),
-    };
-  });
+      return {
+        status: 'ok',
+        mode: extras.mode ?? (extras.cobalt ? 'local-mvp-cobalt' : 'local-original-media-poc'),
+        productionReady: false,
+        ...(extras.getHealth ? { providers: extras.getHealth() } : {}),
+        ...(cobaltSummary ? { cobalt: cobaltSummary } : {}),
+      };
+    });
 
-  app.get('/health/diagnostics', async (request, reply) => {
-    const ip = request.ip;
-    if (ip !== '127.0.0.1' && ip !== '::1' && ip !== '::ffff:127.0.0.1') {
-      return reply.status(403).send({ error: { code: 'FORBIDDEN', message: 'Diagnostics are loopback-only.' } });
-    }
-    return {
-      status: 'ok',
-      productionReady: false,
-      api: { requestsTotal, resolveSuccess, resolveFailure, lastResolveMs },
-      cache: extras.cacheMetrics ?? { cacheHits: 0, cacheMisses: 0 },
-      delivery: extras.delivery ? extras.delivery.metrics() : null,
-      cobalt: extras.cobalt ? extras.cobalt.diagnostics() : { configured: false },
-    };
-  });
+    app.get(`${prefix}/health/diagnostics`, async (request, reply) => {
+      const ip = request.ip;
+      if (ip !== '127.0.0.1' && ip !== '::1' && ip !== '::ffff:127.0.0.1') {
+        return reply.status(403).send({ error: { code: 'FORBIDDEN', message: 'Diagnostics are loopback-only.' } });
+      }
+      return {
+        status: 'ok',
+        productionReady: false,
+        api: { requestsTotal, resolveSuccess, resolveFailure, lastResolveMs },
+        cache: extras.cacheMetrics ?? { cacheHits: 0, cacheMisses: 0 },
+        delivery: extras.delivery ? extras.delivery.metrics() : null,
+        cobalt: extras.cobalt ? extras.cobalt.diagnostics() : { configured: false },
+      };
+    });
 
-  app.post<{
-    Body: {
-      url: string;
-      permissionConfirmed: boolean;
-      videoQuality?: ResolveOptions['videoQuality'];
-      downloadMode?: ResolveOptions['downloadMode'];
-    };
-  }>(
-    '/v1/resolve',
-    {
-      schema: {
-        body: {
-          type: 'object',
-          additionalProperties: false,
-          required: ['url', 'permissionConfirmed'],
-          properties: {
-            url: { type: 'string', minLength: 1, maxLength: 2048 },
-            permissionConfirmed: { type: 'boolean' },
-            videoQuality: { type: 'string', enum: ['max', '1080', '720', '480', '360'] },
-            downloadMode: { type: 'string', enum: ['auto', 'audio'] },
+    app.post<{
+      Body: {
+        url: string;
+        permissionConfirmed: boolean;
+        videoQuality?: ResolveOptions['videoQuality'];
+        downloadMode?: ResolveOptions['downloadMode'];
+      };
+    }>(
+      `${prefix}/v1/resolve`,
+      {
+        schema: {
+          body: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['url', 'permissionConfirmed'],
+            properties: {
+              url: { type: 'string', minLength: 1, maxLength: 2048 },
+              permissionConfirmed: { type: 'boolean' },
+              videoQuality: { type: 'string', enum: ['max', '1080', '720', '480', '360'] },
+              downloadMode: { type: 'string', enum: ['auto', 'audio'] },
+            },
           },
         },
       },
-    },
-    async request => {
-      requestsTotal++;
-      const start = performance.now();
-      try {
-        const opts: ResolveOptions | undefined =
-          request.body.videoQuality || request.body.downloadMode
-            ? {
-                ...(request.body.videoQuality ? { videoQuality: request.body.videoQuality } : {}),
-                ...(request.body.downloadMode ? { downloadMode: request.body.downloadMode } : {}),
-              }
-            : undefined;
-        const result = await resolveMedia(request.body.url, request.body.permissionConfirmed, opts);
-        resolveSuccess++;
-        lastResolveMs = Math.round((performance.now() - start) * 100) / 100;
-        return result;
-      } catch (error) {
-        resolveFailure++;
-        lastResolveMs = Math.round((performance.now() - start) * 100) / 100;
-        throw error;
-      }
-    },
-  );
+      async request => {
+        requestsTotal++;
+        const start = performance.now();
+        try {
+          const opts: ResolveOptions | undefined =
+            request.body.videoQuality || request.body.downloadMode
+              ? {
+                  ...(request.body.videoQuality ? { videoQuality: request.body.videoQuality } : {}),
+                  ...(request.body.downloadMode ? { downloadMode: request.body.downloadMode } : {}),
+                }
+              : undefined;
+          const result = await resolveMedia(request.body.url, request.body.permissionConfirmed, opts);
+          resolveSuccess++;
+          lastResolveMs = Math.round((performance.now() - start) * 100) / 100;
+          return result;
+        } catch (error) {
+          resolveFailure++;
+          lastResolveMs = Math.round((performance.now() - start) * 100) / 100;
+          throw error;
+        }
+      },
+    );
 
-  if (extras.delivery) {
-    const delivery = extras.delivery;
-    app.get<{
-      Params: { id: string };
-      Querystring: { expires?: string; sig?: string; mode?: string };
-    }>('/v1/stream/:id', async (request, reply) => {
-      await delivery.streamGrant(request, reply, request.params.id, request.query);
-    });
-  }
+    if (extras.delivery) {
+      const delivery = extras.delivery;
+      app.get<{
+        Params: { id: string };
+        Querystring: { expires?: string; sig?: string; mode?: string; t?: string };
+      }>(`${prefix}/v1/stream/:id`, async (request, reply) => {
+        await delivery.streamGrant(request, reply, request.params.id, request.query);
+      });
+    }
+  };
+
+  // Mount at both root (local Next rewrite / standalone) and /api (Vercel Services top-level rewrite).
+  mountRoutes('');
+  mountRoutes('/api');
 
   app.setNotFoundHandler((_req, reply) =>
     reply.status(404).send({ error: { code: 'NOT_FOUND', message: 'This API route does not exist.' } }),

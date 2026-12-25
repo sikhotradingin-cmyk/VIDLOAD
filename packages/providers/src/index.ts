@@ -50,10 +50,11 @@ export type CobaltRegistryConfig = {
   registerGrant: GrantRegistrar;
   enabledPlatforms: Platform[];
   cacheMetrics?: CobaltCacheMetrics;
+  allowDirectRedirect?: boolean;
 };
 
 export function createProviderRegistry(
-  fixture: FixtureSource,
+  fixture?: FixtureSource,
   options: ResolverOptions = { timeoutMs: 600, maxBytes: 2_000_000, cacheMs: 15000 },
   cobalt?: CobaltRegistryConfig,
 ) {
@@ -62,13 +63,14 @@ export function createProviderRegistry(
     if (cobalt && cobaltSet.has(platform)) {
       return createCobaltBackedProvider(platform, cobalt.client, cobalt.registerGrant, {
         metrics: cobalt.cacheMetrics,
+        allowDirectRedirect: cobalt.allowDirectRedirect,
       });
     }
     return fallback();
   };
 
   const providers: MediaProvider[] = [
-    createOriginalMediaProvider(fixture, options),
+    ...(fixture ? [createOriginalMediaProvider(fixture, options)] : []),
     makePlatformProvider('instagram', createInstagramProvider),
     makePlatformProvider('facebook', createFacebookProvider),
     makePlatformProvider('snapchat', createSnapchatProvider),
@@ -78,6 +80,7 @@ export function createProviderRegistry(
     providers.push(
       createCobaltBackedProvider('youtube', cobalt.client, cobalt.registerGrant, {
         metrics: cobalt.cacheMetrics,
+        allowDirectRedirect: cobalt.allowDirectRedirect,
       }),
     );
   }

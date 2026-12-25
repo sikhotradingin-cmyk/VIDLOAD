@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-26 — Project V7.0 (Zero-VPS Feasibility, Vercel Services & Stateless API)
+
+- Added root `vercel.json` using current post-July-6-2026 Vercel Services syntax (`services.web` + `services.api` + top-level `rewrites`, no deprecated `experimentalServices`).
+- Added `apps/api/src/production-app.ts` and `apps/api/src/vercel.ts` (`fastify.listen()` entrypoint, fail-closed without `COBALT_URL`, zero local fixture exposure) and updated `apps/api/package.json`.
+- Updated `apps/api/src/app.ts` to mount routes on both `""` and `"/api"` prefixes with configurable `trustProxy` (preserving loopback-only `403` on `/health/diagnostics`).
+- Added stateless AES-256-GCM cross-instance delivery grants (`statelessSecret`) and remote HTTPS Cobalt DNS SSRF checks to `apps/api/src/delivery.ts`.
+- Added opt-in `allowRemoteHttps` to `cobalt-client.ts`, opt-in `allowDirectRedirect` (`method: 'direct-authorized'`) to `cobalt-provider.ts`, and made `fixture` optional in `packages/providers/src/index.ts`.
+- Updated `apps/web/next.config.ts` to omit localhost rewrite/CSP on Vercel Services when `VIDLOAD_API_ORIGIN` is unset, and updated `.env.vercel.example`.
+- Added `tests/vercel-services.test.ts` verifying Services config, fail-closed production mode, remote HTTPS SSRF checks, stateless cross-instance streaming, and direct redirect optimization.
+- Created/updated `VERCEL-FEASIBILITY-REPORT.md`, `ZERO-VPS-ARCHITECTURE.md`, `COBALT-RUNTIME-AUDIT.md`, `HOSTING-COMPARISON.md`, `COST-MODEL.md`, `LIVE-INTEGRATION-EVIDENCE.md`, `VERCEL-DEPLOYMENT-GUIDE.md`, `PROJECT-STATUS.md`, and `AGENT-HANDOFF.md`.
+
 ## 2026-12-24 — Project V6.0 (Premium 60-30-10 UI/UX, Platform Icons, Frictionless Downloader, Root HTML lang/dir)
 
 - Researched 5 candidate color palettes from free public design tools (Huemint/Adobe Color, Coolors/Colorsinspo, Coolors/Color Hunt, Happy Hues, Coolors SaaS Neutral); generated visual preview of top 3 (`docs/evidence/v6/palette-previews-top3.png`) and selected **Candidate A — Precision Slate & Indigo** (`#F8FAFC`/`#FFFFFF`, `#0F172A`/`#475569`/`#E2E8F0`, `#4F46E5` CTA).

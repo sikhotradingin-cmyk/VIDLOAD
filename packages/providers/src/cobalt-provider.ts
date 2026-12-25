@@ -74,7 +74,12 @@ export function createCobaltBackedProvider(
   platform: Platform,
   cobalt: CobaltClient,
   registerGrant: GrantRegistrar,
-  options: { cacheMs?: number; maxCacheEntries?: number; metrics?: CobaltCacheMetrics } = {},
+  options: {
+    cacheMs?: number;
+    maxCacheEntries?: number;
+    metrics?: CobaltCacheMetrics;
+    allowDirectRedirect?: boolean;
+  } = {},
 ): MediaProvider {
   const cacheMs = options.cacheMs ?? 45_000;
   const maxCacheEntries = options.maxCacheEntries ?? 128;
@@ -181,6 +186,41 @@ export function createCobaltBackedProvider(
     if (response.status === 'tunnel' || response.status === 'redirect') {
       const dest = cobalt.validateDestinationUrl(response.url, response.status === 'tunnel');
       const info = guessMimeFromFilename(response.filename, resolveOptions?.downloadMode === 'audio' ? 'audio/mpeg' : 'video/mp4');
+      const previewEligible = ['video/mp4', 'video/webm', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'audio/mpeg', 'audio/mp4', 'audio/ogg', 'audio/wav'].includes(info.mime);
+
+      if (options.allowDirectRedirect && response.status === 'redirect' && !dest.isCobaltTunnel) {
+        const directUrl = dest.url.toString();
+        const expiresAt = new Date(Date.now() + 90_000).toISOString();
+        const format: MediaFormat = {
+          id: 'primary',
+          label: info.mediaType === 'audio' ? `Audio (${info.extension.toUpperCase()})` : `${info.extension.toUpperCase()} (${resolveOptions?.videoQuality ?? 'auto'})`,
+          mediaType: info.mediaType,
+          mime: info.mime,
+          extension: info.extension,
+          bytes: null,
+          downloadUrl: directUrl,
+          previewUrl: directUrl,
+          previewEligible,
+          downloadEligible: true,
+          method: 'direct-authorized',
+          expiresAt,
+        };
+        return {
+          platform,
+          title: baseTitle,
+          permission: 'User-confirmed authorized direct redirect via Cobalt engine',
+          fixture: false,
+          engine: 'cobalt',
+          mediaType: info.mediaType,
+          mediaId: source.resource,
+          previewType: previewEligible ? info.mediaType : 'unsupported',
+          formats: [format],
+          previewUrl: directUrl,
+          cacheHit,
+          measurements: { resolveMs, sourceBytes: 0 },
+        };
+      }
+
       const safeName = sanitizeFilename(response.filename, info.extension);
       const grant = registerGrant({
         targetUrl: dest.url.toString(),
@@ -188,7 +228,6 @@ export function createCobaltBackedProvider(
         mime: info.mime,
         isCobaltTunnel: dest.isCobaltTunnel,
       });
-      const previewEligible = ['video/mp4', 'video/webm', 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'audio/mpeg', 'audio/mp4', 'audio/ogg', 'audio/wav'].includes(info.mime);
       const format: MediaFormat = {
         id: 'primary',
         label: info.mediaType === 'audio' ? `Audio (${info.extension.toUpperCase()})` : `${info.extension.toUpperCase()} (${resolveOptions?.videoQuality ?? 'auto'})`,

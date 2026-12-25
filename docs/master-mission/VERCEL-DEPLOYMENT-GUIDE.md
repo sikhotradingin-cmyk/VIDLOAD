@@ -1,24 +1,70 @@
-# Vercel deployment guide — VIDLOAD.IN V5.0
+# Vercel Deployment Guide — VIDLOAD.IN V7.0 (Exact Import Screen Instructions)
 
-## 1. Critical Architecture Fact (Vercel Runtime Limits)
-Per official Vercel documentation verified 2026-12-24:
-- **Vercel CANNOT run a persistent Docker-based Cobalt container.** Cobalt (`vidload-cobalt`) and Fastify (`apps/api`) **must** run on a separate always-on HTTPS host (VPS / container platform).
-- **Function duration:** Hobby max `300 s` (5 min); Pro max `800 s` (1,800 s beta).
-- **Request payload:** Default `4.5 MB` (20 MiB opt-in beta on Pro).
-- **Bandwidth:** Hobby includes `100 GB/month` Fast Data Transfer (hard-capped); Pro includes `1 TB/month` + overages.
-- **Commercial use:** **Vercel Hobby is strictly non-commercial.** Because VIDLOAD plans future ad monetization, production commercial use requires **Vercel Pro (`$20/month/seat` incl. `$20` credit)**.
+Updated 2026-12-26 (IST). Matches the actual verified repository at `https://github.com/sikhotradingin-cmyk/VIDLOAD` (branch `main`).
 
-## 2. Step-by-step owner deployment instructions (when ready)
-1. **Deploy the backend separately first** (Fastify `:4000` + pinned `docker-compose.cobalt.yml` behind HTTPS TLS, e.g., `https://api.vidload.in`). Do **not** expose Cobalt `:9000` directly to the public internet.
-2. **Import GitHub repository into Vercel:** `https://github.com/sikhotradingin-cmyk/VIDLOAD` (branch `main`).
-3. **Set Root Directory to:** `apps/web` (picks up `apps/web/vercel.json`, `framework: nextjs`).
-4. **Configure Environment Variables** (see `.env.vercel.example`):
-   - `VIDLOAD_API_ORIGIN` = your real HTTPS backend origin (never `localhost`!)
+> **Important reminder before choosing a plan:**
+> - **Vercel Hobby (`$0/mo`)** is strictly for **non-commercial preview/personal use**.
+> - **Vercel Pro (`$20/mo/seat`)** is required once VIDLOAD runs ads or commercial monetization.
+> - **Keep `NEXT_PUBLIC_ALLOW_INDEXING=false`** until live authorized social media downloads pass verification and you approve launch.
+
+---
+
+## Choose Your Deployment Mode on the Vercel Import Screen
+
+Because Vercel detects both `apps/web` and `apps/api`, choose **one** of these two verified modes:
+
+### Mode 1 — Vercel Services (Zero-VPS Preview / Single Project) *(Use right now for `$0` preview!)*
+Deploys **both** Next.js (`apps/web`) and Fastify (`apps/api`) together using root [vercel.json](../../vercel.json). Runs cleanly in **fail-closed mode** until an external HTTPS Cobalt host is connected.
+
+- **Mode / Import Option:** **Vercel Services** (repo root with `vercel.json`)
+- **Root Directory:** `.` *(repository root — do NOT change to `apps/web`!)*
+- **Framework Preset:** Leave auto-detected (defined per service in `vercel.json`: `web` = `nextjs`, `api` = `src/vercel.ts`)
+- **Install Command:** Default (`npm ci`)
+- **Build Command:** Default *(each service builds automatically via `vercel.json`)*
+- **Output Directory:** Default *(handled per service by Vercel Services)*
+
+**Environment Variables (Mode 1):**
+
+| Variable | Preview | Production | Notes |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | `https://vidload.in` | `https://vidload.in` | Canonical origin |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | **`false`** | **`false`** *(flip to `true` only at launch)* | Controls `robots.txt`, `sitemap.xml`, `X-Robots-Tag` |
+| `VIDLOAD_API_ORIGIN` | *(leave unset)* | *(leave unset)* | Root `vercel.json` routes `/api/*` directly to the `api` service |
+| `COBALT_ENABLED` | `false` | `false` *(until external HTTPS Cobalt exists)* | Keeps API safely fail-closed (`422 INTEGRATION_BLOCKED`) |
+| `NEXT_PUBLIC_GA4_ID` | *(empty)* | *(empty)* | No active analytics until owner approves |
+
+---
+
+### Mode 2 — Standalone Frontend + Co-located Fastify/Cobalt Backend *(Recommended for High-Bandwidth Production!)*
+Avoids Vercel's `$0.15/GB` Fast Data Transfer overage by keeping video streaming on **Oracle Cloud Always Free (10 TB)** or **Hetzner Cloud EU (20 TB, `~$4.50–$7/mo`)**.
+
+1. Deploy `apps/api` + pinned `docker-compose.cobalt.yml` behind HTTPS (e.g., `https://api.vidload.in`). **Never expose Cobalt `:9000` publicly without API key & TLS.**
+2. In Vercel Import Screen:
+   - **Root Directory:** `apps/web` (uses [apps/web/vercel.json](../../apps/web/vercel.json))
+   - **Framework Preset:** `Next.js`
+   - **Install Command:** `npm ci`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `.next`
+3. **Environment Variables (Mode 2):**
+   - `VIDLOAD_API_ORIGIN` = your **real** HTTPS backend origin (only enter once deployed — never enter a fake domain or `localhost`!)
    - `NEXT_PUBLIC_SITE_URL` = `https://vidload.in`
-   - `NEXT_PUBLIC_ALLOW_INDEXING` = **`false`** on Preview/Staging; change to **`true`** only after live authorized media verification + native translation QA + legal review!
-   - `NEXT_PUBLIC_GA4_ID` = empty until approved.
-5. **Deploy a Preview** first and verify all routes, `/api/health/`, real preview playback, and file download.
-6. **Attach `vidload.in`** in Vercel Domains only after owner approval and DNS setup.
-7. **Enable production indexing** (`NEXT_PUBLIC_ALLOW_INDEXING=true`, redeploy, verify `/robots.txt` and `/sitemap.xml`).
+   - `NEXT_PUBLIC_ALLOW_INDEXING` = `false` on Preview; `true` only after final launch approval
+   - `NEXT_PUBLIC_GA4_ID` = *(empty)*
 
-*No Vercel project was deployed, no DNS changed, and no paid plan was purchased in V5.0.*
+*(On your external backend host, set `COBALT_ENABLED=true`, `COBALT_URL`, `COBALT_API_KEY`, `COBALT_DIRECT_REDIRECT=true`, `VIDLOAD_DELIVERY_SECRET=<32+ random bytes>`.)*
+
+---
+
+## Domain & SSL Setup (When Approved)
+1. Vercel Project → **Settings → Domains** → Add `vidload.in` and `www.vidload.in` (redirect `www` → apex `301`).
+2. Update registrar DNS records per Vercel's displayed A / CNAME instructions *(no DNS changes were made by agent)*.
+3. Vercel automatically provisions and renews **Let's Encrypt TLS/HTTPS** and sends HSTS headers in production.
+
+## Post-Deploy Verification Checklist
+1. Open deployed URL → verify 60-30-10 Precision Slate & Indigo UI, platform icons, zero checkbox, zero horizontal overflow on mobile.
+2. Check `/api/health` → verify HTTP `200`, `"status": "ok"`, `"productionReady": false` (until live social tests pass).
+3. Check `/api/health/diagnostics` → verify HTTP **`403 FORBIDDEN`** from external internet.
+4. Check `/ar/` → verify `<html lang="ar" dir="rtl">` in page source.
+5. Check `/robots.txt` → confirms `Disallow: /` while `NEXT_PUBLIC_ALLOW_INDEXING=false`.
+6. Check `/youtube-creator-download-guide/` → shows YouTube Studio & Google Takeout buttons, zero fake downloader form.
+7. Paste 1 permitted Instagram Reel, Facebook Video, and Snapchat Spotlight URL (only after Cobalt backend is connected) and verify real playback + file download.

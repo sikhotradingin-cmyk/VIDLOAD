@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
 import http from 'node:http';
 import https from 'node:https';
@@ -22,6 +22,7 @@ export type DeliveryMetrics = {
 export type DeliveryStoreConfig = {
   publicBaseUrl: string;
   secret?: Buffer;
+  statelessSecret?: Buffer | string;
   cobaltOrigin?: string;
   cobaltApiKey?: string;
   ttlMs?: number;
@@ -40,7 +41,10 @@ function isSafeRangeHeader(value: unknown): value is string {
 }
 
 export function createDeliveryStore(config: DeliveryStoreConfig) {
-  const secret = config.secret ?? randomBytes(32);
+  const isStateless = Boolean(config.statelessSecret);
+  const key = config.statelessSecret
+    ? createHash('sha256').update(config.statelessSecret).digest()
+    : config.secret ?? randomBytes(32);
   const ttlMs = config.ttlMs ?? 90_000;
   const maxEntries = config.maxEntries ?? 512;
   const maxStreamBytes = config.maxStreamBytes ?? 250 * 1024 * 1024;
@@ -53,9 +57,58 @@ export function createDeliveryStore(config: DeliveryStoreConfig) {
   let streamBytesTotal = 0;
 
   const sign = (id: string, expiryMs: number): string =>
-    createHmac('sha256', secret).update(`${id}\n${expiryMs}`).digest('hex');
+    createHmac('sha256', key).update(`${id}\n${expiryMs}`).digest('hex');
+
+  const sealStateless = (payload: Omit<StoredGrant, 'id'>): string => {
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', key, iv);
+    const encrypted = Buffer.concat([cipher.update(JSON.stringify(payload), 'utf8'), cipher.final()]);
+    const tag = cipher.getAuthTag();
+    return Buffer.concat([iv, tag, encrypted]).toString('base64url');
+  };
+
+  const openStateless = (token: string, expectedExpiryMs: number): StoredGrant => {
+    let raw: Buffer;
+    try {
+      raw = Buffer.from(token, 'base64url');
+    } catch {
+      throw new MediaError('PERMISSION_REQUIRED', 'Invalid download token.', 403);
+    }
+    if (raw.length < 29) {
+      throw new MediaError('PERMISSION_REQUIRED', 'Invalid download token.', 403);
+    }
+    try {
+      const iv = raw.subarray(0, 12);
+      const tag = raw.subarray(12, 28);
+      const ciphertext = raw.subarray(28);
+      const decipher = createDecipheriv('aes-256-gcm', key, iv);
+      decipher.setAuthTag(tag);
+      const json = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
+      const parsed = JSON.parse(json) as Partial<StoredGrant>;
+      if (
+        typeof parsed.targetUrl !== 'string' ||
+        typeof parsed.filename !== 'string' ||
+        typeof parsed.mime !== 'string' ||
+        typeof parsed.isCobaltTunnel !== 'boolean' ||
+        parsed.expiresAtMs !== expectedExpiryMs
+      ) {
+        throw new Error('Malformed grant payload');
+      }
+      return {
+        id: token,
+        targetUrl: parsed.targetUrl,
+        filename: parsed.filename,
+        mime: parsed.mime,
+        isCobaltTunnel: parsed.isCobaltTunnel,
+        expiresAtMs: parsed.expiresAtMs,
+      };
+    } catch {
+      throw new MediaError('PERMISSION_REQUIRED', 'Invalid or tampered download token.', 403);
+    }
+  };
 
   const cleanup = (now = Date.now()) => {
+    if (isStateless) return;
     for (const [id, grant] of grants) {
       if (grant.expiresAtMs <= now) grants.delete(id);
     }
@@ -63,36 +116,52 @@ export function createDeliveryStore(config: DeliveryStoreConfig) {
 
   const registerGrant = (input: GrantRegistration): RegisteredGrant => {
     const now = Date.now();
-    cleanup(now);
-    if (grants.size >= maxEntries) {
-      const oldest = grants.keys().next().value;
-      if (oldest) grants.delete(oldest);
-    }
-    const id = randomBytes(16).toString('hex');
     const expiresAtMs = now + ttlMs;
-    const sig = sign(id, expiresAtMs);
-    grants.set(id, { ...input, id, expiresAtMs });
-    const base = `${publicBase}/v1/stream/${id}?expires=${expiresAtMs}&sig=${sig}`;
+    let id: string;
+    let url: string;
+    if (isStateless) {
+      id = 's';
+      const token = sealStateless({ ...input, expiresAtMs });
+      const sig = sign(token, expiresAtMs);
+      url = `${publicBase}/v1/stream/${id}?t=${encodeURIComponent(token)}&expires=${expiresAtMs}&sig=${sig}`;
+    } else {
+      cleanup(now);
+      if (grants.size >= maxEntries) {
+        const oldest = grants.keys().next().value;
+        if (oldest) grants.delete(oldest);
+      }
+      id = randomBytes(16).toString('hex');
+      grants.set(id, { ...input, id, expiresAtMs });
+      const sig = sign(id, expiresAtMs);
+      url = `${publicBase}/v1/stream/${id}?expires=${expiresAtMs}&sig=${sig}`;
+    }
     return {
       id,
       expiresAt: new Date(expiresAtMs).toISOString(),
-      previewUrl: `${base}&mode=preview`,
-      downloadUrl: `${base}&mode=download`,
+      previewUrl: `${url}&mode=preview`,
+      downloadUrl: `${url}&mode=download`,
     };
   };
 
-  const verifyGrant = (id: string, expiresRaw: unknown, sigRaw: unknown): StoredGrant => {
+  const verifyGrant = (id: string, expiresRaw: unknown, sigRaw: unknown, tokenRaw?: unknown): StoredGrant => {
     const now = Date.now();
     cleanup(now);
     const expiryMs = Number(expiresRaw);
     if (!Number.isInteger(expiryMs) || expiryMs <= now) {
       throw new MediaError('EXPIRED_MEDIA', 'This download link has expired. Check media again for a new link.', 403);
     }
-    const expectedHex = sign(id, expiryMs);
+    const signSubject = isStateless ? (typeof tokenRaw === 'string' ? tokenRaw : '') : id;
+    if (isStateless && !signSubject) {
+      throw new MediaError('PERMISSION_REQUIRED', 'Missing download token.', 403);
+    }
+    const expectedHex = sign(signSubject, expiryMs);
     const providedBuf = Buffer.from(typeof sigRaw === 'string' ? sigRaw : '', 'hex');
     const expectedBuf = Buffer.from(expectedHex, 'hex');
     if (providedBuf.length !== expectedBuf.length || !timingSafeEqual(providedBuf, expectedBuf)) {
       throw new MediaError('PERMISSION_REQUIRED', 'Invalid download signature.', 403);
+    }
+    if (isStateless) {
+      return openStateless(signSubject, expiryMs);
     }
     const grant = grants.get(id);
     if (!grant) {
@@ -111,10 +180,26 @@ export function createDeliveryStore(config: DeliveryStoreConfig) {
         throw new MediaError('UNSAFE_DESTINATION', 'Rejected unexpected tunnel origin.', 502);
       }
       const parsed = new URL(config.cobaltOrigin);
+      const isLoopback = parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost';
+      if (isLoopback) {
+        return {
+          url: u,
+          address: parsed.hostname === 'localhost' ? '127.0.0.1' : parsed.hostname,
+          family: 4 as const,
+          isTunnel: true,
+        };
+      }
+      if (u.protocol !== 'https:' || (u.port && u.port !== '443')) {
+        throw new MediaError('UNSAFE_DESTINATION', 'Remote Cobalt tunnels must use HTTPS on port 443.', 502);
+      }
+      const records = await lookup(u.hostname, { all: true, verbatim: true });
+      if (!records.length || records.some(r => !isPublicAddress(r.address))) {
+        throw new MediaError('UNSAFE_DESTINATION', 'Private or reserved network addresses are blocked.', 502);
+      }
       return {
         url: u,
-        address: parsed.hostname === 'localhost' ? '127.0.0.1' : parsed.hostname,
-        family: 4 as const,
+        address: records[0].address,
+        family: records[0].family as 4 | 6,
         isTunnel: true,
       };
     }
@@ -137,9 +222,9 @@ export function createDeliveryStore(config: DeliveryStoreConfig) {
     request: FastifyRequest,
     reply: FastifyReply,
     id: string,
-    query: { expires?: string; sig?: string; mode?: string },
+    query: { expires?: string; sig?: string; mode?: string; t?: string },
   ) => {
-    const grant = verifyGrant(id, query.expires, query.sig);
+    const grant = verifyGrant(id, query.expires, query.sig, query.t);
     const mode = query.mode === 'preview' ? 'preview' : 'download';
     const upstream = await validateUpstream(grant);
 

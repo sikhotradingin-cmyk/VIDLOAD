@@ -1,3 +1,33 @@
+# Operating costs — V7.0 Zero-VPS Production Cost Comparison (2026-12-26)
+
+> **Assumptions (clearly labeled — NOT measured social traffic):**
+> - Average video file size: **20 MB** (`0.0195 GiB`; calculations use decimal `0.02 GB` for conservative planning).
+> - Metadata/API JSON overhead: ~10 KB/request (negligible vs video bytes).
+> - **Tunnel share:** Two columns shown per tier — **100% Tunneled** (worst case: every video streams through servers) vs **50% Direct Redirect** (`COBALT_DIRECT_REDIRECT=true`: half the videos bypass servers completely).
+> - **Commercial plan note:** **Vercel Hobby (`$0`) is non-commercial.** Once VIDLOAD enables ads or commercial monetization, **Vercel Pro (`$20/mo/seat`, includes `$20` credit + `1 TB` Fast Data Transfer, `$0.15/GB` overage)** is required.
+> - **Exclusions:** Taxes (VAT/GST), domain renewal (`vidload.in`), legal/AGPL compliance review, Redis HA, and paid third-party resolver APIs (`$0` used here).
+
+## V7.0 Monthly Cost Comparison (USD est., excl. tax)
+
+| Architecture | 1,000 downloads (20 GB) | 10,000 downloads (200 GB) | 100,000 downloads (2 TB) | 1,000,000 downloads (20 TB) |
+| :--- | :---: | :---: | :---: | :---: |
+| **A. Vercel Services Only (Hobby, Non-Commercial, No Cobalt)** | `$0` *(blocked — no Cobalt)* | `$0` *(blocked — paused >100 GB if tunneling)* | N/A (exceeds 100 GB hard cap) | N/A |
+| **A. Vercel Services Only (Pro, Commercial, No Cobalt)** | `$20` *(blocked — no Cobalt)* | `$20` *(blocked — no Cobalt)* | `$20` *(static/API shell only)* | `$20` *(static/API shell only)* |
+| **B. Vercel Services Pro + Hetzner CAX11 Cobalt (100% tunneled — double egress!)** | `$27` (`$20` Pro + `$7` VPS) | `$27` *(within 1 TB Pro)* | **`$177`** (`$20` + `$7` + `1 TB × $0.15/GB` Vercel overage!) | **`$2,877`** (`$20` + `$7` + `19 TB × $0.15/GB`!) |
+| **B. Vercel Services Pro + Hetzner CAX11 Cobalt (50% direct redirect)** | `$27` | `$27` | **`$27`** *(1 TB tunneled fits in Pro)* | **`$1,377`** (`$20` + `$7` + `9 TB × $0.15/GB`) |
+| **C. Vercel Hobby (non-comm) + Oracle Always Free VM (10 TB egress, co-located)** | **`$0`** | **`$0`** | **`$0`** *(2 TB < 10 TB)* | **`$0`** at 50% direct (10 TB); overage/upgrade at 100% tunneled (20 TB) |
+| **C. Vercel Pro (comm) + Oracle Always Free VM (10 TB egress, co-located)** | **`$20`** | **`$20`** | **`$20`** *(2 TB < 10 TB)* | **`$20+`** *(100% tunneled exceeds 10 TB free)* |
+| **D. Vercel Pro (comm) + Hetzner EU CAX11 (`~$7/mo`, 20 TB egress, co-located)** | **`$27`** | **`$27`** | **`$27`** *(2 TB < 20 TB)* | **`$27`–`$35`** *(20 TB fits at 50–100% direct; zero Vercel video egress!)* |
+| **D (non-comm preview). Vercel Hobby + Hetzner EU CX22 (`~$4.50/mo`, 20 TB egress)** | **`$4.50`** | **`$4.50`** | **`$4.50`** | **`$4.50`–`$12`** |
+
+### Key Takeaway
+- **Never stream tunneled videos through Vercel Functions at scale (Architecture B)** — `$0.15/GB` Fast Data Transfer overage turns 1M × 20 MB downloads into **`~$2,877/mo`** vs **`~$27/mo`** when Fastify + Cobalt are co-located on Hetzner EU (`20 TB` included) and browsers stream directly from `https://api.vidload.in/v1/stream/:id`.
+- **Direct redirect optimization (`COBALT_DIRECT_REDIRECT=true`)** cuts server bandwidth and egress by the exact percentage of upstream `redirect` responses.
+
+---
+
+## Prior Part 2A / V3.0 notes (preserved)
+
 # Operating costs — Part 2A / V3.0 update, 2026-12-19 UTC
 
 ## V3.0 Self-Hosted Cobalt Resource & Cost Distinction

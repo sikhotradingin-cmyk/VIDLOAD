@@ -1,4 +1,17 @@
-# Agent handoff — Project V6.0 (Premium UI/UX, 60-30-10 Palette & GitHub Release)
+# Agent handoff — Project V7.0 (Zero-VPS Feasibility & Vercel Services)
+
+Updated 2026-12-26 (IST). Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
+Preserved chain: `7a352ff` → `b7a9a84` → `68e46fc` → `38eb5dc` → `f3c3845` → `520ea3a` (V6.0) → V7.0 release commit.
+
+## V7.0 delta
+- **New/updated code:** root `vercel.json`, `apps/api/src/{production-app,vercel}.ts`, `apps/api/package.json`, dual-prefix routes + `trustProxy` in `apps/api/src/app.ts`, stateless AES-256-GCM grants + remote DNS SSRF check in `apps/api/src/delivery.ts`, `allowRemoteHttps` in `cobalt-client.ts`, `allowDirectRedirect` in `cobalt-provider.ts`, optional `fixture` in `packages/providers/src/index.ts`, Vercel-aware `apps/web/next.config.ts`, updated `.env.vercel.example`, and `tests/vercel-services.test.ts`.
+- **Docs added/updated:** `VERCEL-FEASIBILITY-REPORT.md`, `ZERO-VPS-ARCHITECTURE.md`, `COBALT-RUNTIME-AUDIT.md`, `HOSTING-COMPARISON.md`, `COST-MODEL.md`, `LIVE-INTEGRATION-EVIDENCE.md`, `VERCEL-DEPLOYMENT-GUIDE.md`, `PROJECT-STATUS.md`, `CHANGELOG.md`.
+- **Remaining owner actions / blockers:**
+  1. Choose Vercel import mode (`Root .` for Vercel Services preview vs `Root apps/web` + external backend for production) per `VERCEL-DEPLOYMENT-GUIDE.md`.
+  2. Supply 1 permitted public test URL each for Instagram Reel, Facebook Video, and Snapchat Spotlight once Docker Desktop / Cobalt host is active to clear `LIVE VERIFICATION PENDING`.
+  3. Upgrade to Vercel Pro (`$20/mo`) + provision Oracle Always Free or Hetzner EU VPS (`~$4.50–$7/mo`) before commercial ad monetization.
+
+## Prior V6.0 handoff (preserved)
 
 Updated 2026-12-24 UTC. Active branch: **`main`** (tracking `origin/main` at `https://github.com/sikhotradingin-cmyk/VIDLOAD`).
 Preserved commit chain: `7a352ff` (Part 1) → `b7a9a84` (Part 2A/V2.1) → `68e46fc` (V3.0 Cobalt MVP) → `38eb5dc` / `f3c3845` (V5.0 Global Release) → V6.0 release commit (pushed to `origin/main`).

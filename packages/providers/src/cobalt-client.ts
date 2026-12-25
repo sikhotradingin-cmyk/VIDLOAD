@@ -67,6 +67,7 @@ export type CobaltDiagnostics = {
 export type CobaltClientConfig = {
   baseUrl: string;
   apiKey?: string;
+  allowRemoteHttps?: boolean;
   timeoutMs?: number;
   maxRetries?: number;
   circuitFailureThreshold?: number;
@@ -87,22 +88,39 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
-function assertLoopbackBaseUrl(raw: string): URL {
+function assertAllowedBaseUrl(raw: string, allowRemoteHttps = false): URL {
   let u: URL;
   try {
     u = new URL(raw);
   } catch {
-    throw new Error('COBALT_URL must be a valid loopback HTTP URL.');
+    throw new Error('COBALT_URL must be a valid HTTP/HTTPS URL.');
   }
-  if (
-    u.protocol !== 'http:' ||
-    (u.hostname !== '127.0.0.1' && u.hostname !== 'localhost') ||
-    u.username ||
-    u.password
-  ) {
-    throw new Error('COBALT_URL must be restricted to loopback (http://127.0.0.1:<port> or http://localhost:<port>).');
+  if (u.username || u.password || u.hash) {
+    throw new Error('COBALT_URL must not contain embedded credentials or fragments.');
   }
-  return u;
+  const hostname = u.hostname.toLowerCase();
+  const isLoopback = hostname === '127.0.0.1' || hostname === 'localhost';
+  if (u.protocol === 'http:' && isLoopback) {
+    return u;
+  }
+  if (allowRemoteHttps && u.protocol === 'https:') {
+    if (u.port && u.port !== '443') {
+      throw new Error('Remote HTTPS COBALT_URL must use default port 443.');
+    }
+    if (isLoopback || hostname.endsWith('.localhost') || hostname.endsWith('.local')) {
+      throw new Error('Remote HTTPS COBALT_URL must not target loopback or local hosts.');
+    }
+    const bareIp = hostname.replace(/^\[|\]$/g, '');
+    if (isIP(bareIp) && !isPublicAddress(bareIp)) {
+      throw new Error('Remote HTTPS COBALT_URL must not target private or reserved IPs.');
+    }
+    return u;
+  }
+  throw new Error(
+    allowRemoteHttps
+      ? 'COBALT_URL must be loopback HTTP or a public HTTPS URL on port 443.'
+      : 'COBALT_URL must be restricted to loopback (http://127.0.0.1:<port> or http://localhost:<port>).',
+  );
 }
 
 export function mapCobaltErrorCode(code: string): MediaError {
@@ -209,7 +227,7 @@ export function validateCobaltResponse(payload: unknown): CobaltResponse {
 }
 
 export function createCobaltClient(config: CobaltClientConfig): CobaltClient {
-  const base = assertLoopbackBaseUrl(config.baseUrl);
+  const base = assertAllowedBaseUrl(config.baseUrl, config.allowRemoteHttps ?? false);
   const baseOrigin = base.origin;
   const timeoutMs = config.timeoutMs ?? 20_000;
   const maxRetries = Math.min(Math.max(config.maxRetries ?? 1, 0), 1);
