@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from '../../components/site-chrome';
 export const metadata: Metadata = {
   title: 'Contact — VIDLOAD',
   description: 'Contact details template for VIDLOAD.',
-  alternates: { canonical: '/contact/' },
+  alternates: { canonical: '/contact/', languages: {} },
   robots: { index: false, follow: false },
 };
 

@@ -16,13 +16,24 @@ export function organizationSchema(siteUrl: string) {
   };
 }
 
-export function webSiteSchema(siteUrl: string) {
+export function webSiteSchema(siteUrl: string, inLanguage = 'en') {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'VIDLOAD',
     url: `${siteUrl}/`,
-    inLanguage: 'en',
+    inLanguage,
+  };
+}
+
+export function webPageSchema(url: string, name: string, description: string, inLanguage = 'en') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    url,
+    description,
+    inLanguage,
   };
 }
 

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Locale, MediaResult, ResolveOptions } from '@vidload/shared';
 import {
   AlertIcon,
@@ -10,6 +10,7 @@ import {
   ShieldIcon,
   type PlatformKey,
 } from './components/platform-icons';
+import { classifyFetchException, safeParseApiResponse } from './lib/api-client';
 import { TRANSLATIONS } from './lib/i18n';
 import { trackEvent } from './lib/site-config';
 
@@ -48,7 +49,7 @@ function identify(value: string): { platform: PlatformKey; label: string; tone: 
       return { platform: 'snapchat', label: `Snapchat · ${type}`, tone: 'ready' };
     }
     if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) {
-      return { platform: 'youtube', label: 'YouTube · Use Creator Guide', tone: 'warn' };
+      return { platform: 'youtube', label: 'YouTube · Creator Guide', tone: 'warn' };
     }
     return { platform: 'unknown', label: 'Unsupported link', tone: 'warn' };
   } catch {
@@ -66,6 +67,13 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   const [result, setResult] = useState<MediaResult>();
   const [selectedItemIndex, setSelectedItemIndex] = useState(0);
   const [now, setNow] = useState(0);
+  const activeReqRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      activeReqRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     if (!result) return;
@@ -80,6 +88,15 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   const secondsLeft = result && expiresAt ? Math.max(0, Math.ceil((Date.parse(expiresAt) - now) / 1000)) : 0;
   const activeItem = result?.items?.[selectedItemIndex] ?? result?.items?.[0];
 
+  const clientErrorMessages = {
+    serviceUnavailable: t.errServiceUnavailable,
+    rateLimited: t.errRateLimited,
+    timeout: t.errTimeout,
+    network: t.errNetwork,
+    invalidUrl: t.errInvalidUrl,
+    generic: t.errServiceUnavailable,
+  };
+
   const resultPlatform: PlatformKey =
     result?.platform === 'instagram' ||
     result?.platform === 'facebook' ||
@@ -91,6 +108,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
         : detected.platform;
 
   function change(value: string) {
+    activeReqRef.current?.abort();
     setUrl(value);
     setResult(undefined);
     setSelectedItemIndex(0);
@@ -101,11 +119,18 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     event.preventDefault();
     const trimmed = url.trim();
     if (busy || !trimmed) return;
+    activeReqRef.current?.abort();
+    const controller = new AbortController();
+    activeReqRef.current = controller;
+    const timeoutId = setTimeout(() => controller.abort(), 25_000);
+
     setBusy(true);
     setError('');
     setResult(undefined);
     setSelectedItemIndex(0);
-    trackEvent('download_attempt', { platform: detected.platform, locale });
+    trackEvent('url_submitted', { platform: detected.platform, locale });
+    trackEvent('media_resolution_started', { platform: detected.platform, locale });
+
     try {
       // Backend permission enforcement remains mandatory; submission follows visible rights notice.
       const payload =
@@ -119,21 +144,36 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
             };
       const response = await fetch('/api/v1/resolve/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(25000),
+        signal: controller.signal,
       });
-      const data = await response.json();
-      if (!response.ok) {
-        trackEvent('download_failure', { platform: detected.platform, locale, errorCode: data.error?.code });
-        throw new Error(data.error?.message ?? 'This media could not be resolved.');
+
+      const parsed = await safeParseApiResponse<MediaResult>(response, clientErrorMessages);
+      if (!parsed.ok) {
+        trackEvent('media_resolution_failed', { platform: detected.platform, locale, errorCode: parsed.code });
+        setError(parsed.message);
+        return;
       }
-      trackEvent('download_success', { platform: data.platform, locale });
-      setResult(data);
+      trackEvent('media_resolution_success', {
+        platform: parsed.data.platform,
+        locale,
+        mediaType: parsed.data.mediaType,
+      });
+      setResult(parsed.data);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'The media service is temporarily unavailable.');
+      if (e instanceof Error && e.name === 'AbortError' && activeReqRef.current !== controller) {
+        return;
+      }
+      const classified = classifyFetchException(e, clientErrorMessages);
+      trackEvent('media_resolution_failed', { platform: detected.platform, locale, errorCode: classified.code });
+      setError(classified.message);
     } finally {
-      setBusy(false);
+      clearTimeout(timeoutId);
+      if (activeReqRef.current === controller) {
+        activeReqRef.current = null;
+        setBusy(false);
+      }
     }
   }
 
@@ -142,7 +182,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
       const text = await navigator.clipboard.readText();
       if (text) change(text);
     } catch {
-      setError('Clipboard access is unavailable. Paste into the field with Ctrl+V or your keyboard.');
+      setError(t.errClipboard);
     }
   }
 
@@ -196,22 +236,22 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
             <span className={`detected-pill tone-${detected.tone}`}>
               {url.trim() ? detected.label : t.waitingLabel}
             </span>
-            <fieldset className="options-row" aria-label="Preferred format options">
+            <fieldset className="options-row" aria-label={t.preferredLabel}>
               <span className="sr-only">{t.preferredLabel}</span>
               <select
-                aria-label="Preferred video quality"
+                aria-label={t.qualityBest}
                 value={quality}
                 onChange={e => setQuality(e.target.value as NonNullable<ResolveOptions['videoQuality']>)}
                 disabled={busy || downloadMode === 'audio'}
               >
                 <option value="max">{t.qualityBest}</option>
-                <option value="1080">Up to 1080p</option>
-                <option value="720">Up to 720p</option>
-                <option value="480">Up to 480p</option>
-                <option value="360">Up to 360p</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
               </select>
               <select
-                aria-label="Download mode"
+                aria-label={t.modeAuto}
                 value={downloadMode}
                 onChange={e => setDownloadMode(e.target.value as NonNullable<ResolveOptions['downloadMode']>)}
                 disabled={busy}
@@ -246,6 +286,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                       preload="metadata"
                       poster={result.previewUrl}
                       src={primaryFormat.previewUrl ?? primaryFormat.downloadUrl}
+                      onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
                     >
                       <track kind="captions" />
                     </video>
@@ -262,13 +303,14 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                       preload="metadata"
                       poster={activeItem.thumbUrl}
                       src={activeItem.previewUrl}
+                      onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
                     >
                       <track kind="captions" />
                     </video>
                   ) : (
                     <img
                       src={activeItem.previewUrl}
-                      alt={`Preview item ${activeItem.index + 1} from ${result.title}`}
+                      alt={`${result.title} #${activeItem.index + 1}`}
                       width="300"
                       height="225"
                     />
@@ -280,6 +322,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                     playsInline
                     preload="metadata"
                     src={primaryFormat.previewUrl ?? result.previewUrl}
+                    onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
                   >
                     <track kind="captions" />
                   </video>
@@ -293,11 +336,9 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                     <track kind="captions" />
                   </audio>
                 ) : result.previewType === 'image' && secondsLeft > 0 ? (
-                  <img src={result.previewUrl} alt={`Preview of ${result.title}`} width="300" height="225" />
+                  <img src={result.previewUrl} alt={result.title} width="300" height="225" />
                 ) : (
-                  <p className="preview-unavailable">
-                    Browser preview is unavailable for this format. Use the download button if eligible.
-                  </p>
+                  <p className="preview-unavailable">{t.optionsHint}</p>
                 )}
               </div>
 
@@ -318,7 +359,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                 </p>
 
                 {result.items && result.items.length > 1 && (
-                  <fieldset className="picker-strip" aria-label="Multiple media items">
+                  <fieldset className="picker-strip" aria-label={t.supportedPlatformsTitle}>
                     {result.items.map(item => (
                       <button
                         key={item.index}
@@ -335,7 +376,13 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                 {secondsLeft > 0 && (
                   <div className="download-actions">
                     {activeItem ? (
-                      <a className="download-btn" href={activeItem.downloadUrl} download rel="noreferrer">
+                      <a
+                        className="download-btn"
+                        href={activeItem.downloadUrl}
+                        download
+                        rel="noreferrer"
+                        onClick={() => trackEvent('download_clicked', { platform: result.platform, locale, mediaType: activeItem.mediaType })}
+                      >
                         <DownloadIcon size={16} />
                         <span>
                           {t.downloadBtn} #{activeItem.index + 1}
@@ -349,6 +396,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                           href={format.downloadUrl}
                           download
                           rel="noreferrer"
+                          onClick={() => trackEvent('download_clicked', { platform: result.platform, locale, mediaType: format.mediaType })}
                         >
                           <DownloadIcon size={16} />
                           <span>
@@ -357,7 +405,14 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                         </a>
                       ))
                     )}
-                    <button className="reset-link" type="button" onClick={() => change('')}>
+                    <button
+                      className="reset-link"
+                      type="button"
+                      onClick={() => {
+                        trackEvent('retry_clicked', { platform: result.platform, locale });
+                        change('');
+                      }}
+                    >
                       {t.checkAnotherBtn}
                     </button>
                   </div>

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
 import type { CobaltCacheMetrics, CobaltClient, createResolver } from '@vidload/providers';
 import { MediaError, type ProviderHealth, type ResolveOptions } from '@vidload/shared';
@@ -38,11 +39,14 @@ export function createApp(
   let lastResolveMs: number | null = null;
 
   app.addHook('onRequest', async (request, reply) => {
+    const reqId = randomUUID().slice(0, 12);
+    (request as { vidloadReqId?: string }).vidloadReqId = reqId;
     reply.headers({
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
+      'X-Request-Id': reqId,
     });
     if (request.method !== 'POST') return;
     const now = Date.now();
@@ -63,11 +67,12 @@ export function createApp(
     }
   });
 
-  app.setErrorHandler((error, _request, reply) => {
+  app.setErrorHandler((error, request, reply) => {
     if (reply.raw.headersSent) {
       reply.raw.destroy();
       return;
     }
+    const reqId = (request as { vidloadReqId?: string }).vidloadReqId ?? randomUUID().slice(0, 12);
     const known = error instanceof MediaError;
     const framework = error as { validation?: unknown; statusCode?: number };
     const status = known
@@ -83,6 +88,7 @@ export function createApp(
           : status < 500
             ? 'The request body is invalid or too large.'
             : 'The service could not complete this request.',
+        requestId: reqId,
       },
     });
   });

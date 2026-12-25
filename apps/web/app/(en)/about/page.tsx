@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { SiteFooter, SiteHeader } from '../../components/site-chrome';
+import { ALLOW_INDEXING } from '../../lib/site-config';
 
 export const metadata: Metadata = {
   title: 'About VIDLOAD — Authorized Media Utilities & Boundaries',
   description: 'How VIDLOAD approaches authorized media utilities with transparent capabilities.',
-  alternates: { canonical: '/about/' },
-  robots: { index: false, follow: false },
+  alternates: { canonical: '/about/', languages: {} },
+  robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
 };
 
 export default function AboutPage() {

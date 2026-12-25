@@ -13,7 +13,7 @@ export function LanguageSwitcher({ locale, tool }: { locale: Locale; tool: ToolK
     } catch {
       /* ignore storage restrictions */
     }
-    trackEvent('language_change', { locale: nextLocale, page: getToolHref(tool, nextLocale) });
+    trackEvent('language_changed', { locale: nextLocale, page: getToolHref(tool, nextLocale) });
     router.push(getToolHref(tool, nextLocale));
   }
 

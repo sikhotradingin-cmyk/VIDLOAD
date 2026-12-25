@@ -29,15 +29,31 @@ export async function generateMetadata({
   if (!loc || loc === 'en') return {};
   const tool = findToolBySlug(loc, toolSlug);
   if (!tool) return {};
-  const info = TRANSLATIONS[loc].toolTitles[tool];
+  const t = TRANSLATIONS[loc];
+  const info = t.toolTitles[tool];
+  const canonical = getToolHref(tool, loc);
   return {
     title: info.metaTitle,
     description: info.metaDesc,
     alternates: {
-      canonical: getToolHref(tool, loc),
+      canonical,
       languages: buildHreflangAlternates(tool, SITE_URL),
     },
     robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
+    openGraph: {
+      title: info.metaTitle,
+      description: info.metaDesc,
+      url: `${SITE_URL}${canonical}`,
+      siteName: 'VIDLOAD',
+      type: 'website',
+      locale: t.htmlLang,
+      images: [{ url: '/icon.svg', width: 32, height: 32, alt: 'VIDLOAD logo' }],
+    },
+    twitter: {
+      card: 'summary',
+      title: info.metaTitle,
+      description: info.metaDesc,
+    },
   };
 }
 

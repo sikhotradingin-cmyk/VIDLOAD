@@ -1,0 +1,21 @@
+# Example Caddyfile for automatic Let's Encrypt HTTPS TLS in front of VIDLOAD Fastify API (:4000).
+# Replace api.vidload.in with your real backend DNS A record after owner approval.
+# Cobalt (:9000) stays strictly on loopback 127.0.0.1:9000 — NEVER expose :9000 directly!
+
+api.vidload.in {
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer"
+    X-Robots-Tag "noindex, nofollow"
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    -Server
+  }
+
+  # Block external access to loopback diagnostics
+  @diagnostics path /health/diagnostics /api/health/diagnostics
+  respond @diagnostics 403
+
+  reverse_proxy 127.0.0.1:4000 {
+    header_up X-Real-IP {remote_host}
+  }
+}

@@ -3,7 +3,15 @@ import type { Locale } from '@vidload/shared';
 import { getToolHref, TRANSLATIONS, type ToolKey } from '../lib/i18n';
 import { SITE_URL } from '../lib/site-config';
 import MediaTool from '../tool';
-import { breadcrumbSchema, faqSchema, JsonLd, organizationSchema, webAppSchema, webSiteSchema } from './json-ld';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  JsonLd,
+  organizationSchema,
+  webAppSchema,
+  webPageSchema,
+  webSiteSchema,
+} from './json-ld';
 import {
   ExternalLinkIcon,
   FacebookIcon,
@@ -59,19 +67,15 @@ export function ToolLandingView({
           { name: toolInfo!.h1, url: canonicalUrl },
         ];
 
+  const pageTitle = toolInfo ? `${toolInfo.h1} — VIDLOAD` : 'VIDLOAD';
+  const pageDesc = toolInfo ? toolInfo.metaDesc : t.metaDesc;
+
   return (
     <>
       <JsonLd data={organizationSchema(SITE_URL)} />
-      {isHome && <JsonLd data={webSiteSchema(SITE_URL)} />}
-      <JsonLd
-        data={webAppSchema(
-          SITE_URL,
-          toolInfo ? `${toolInfo.h1} — VIDLOAD` : 'VIDLOAD',
-          canonicalUrl,
-          toolInfo ? toolInfo.metaDesc : t.metaDesc,
-          t.htmlLang,
-        )}
-      />
+      {isHome && <JsonLd data={webSiteSchema(SITE_URL, t.htmlLang)} />}
+      <JsonLd data={webPageSchema(canonicalUrl, pageTitle, pageDesc, t.htmlLang)} />
+      <JsonLd data={webAppSchema(SITE_URL, pageTitle, canonicalUrl, pageDesc, t.htmlLang)} />
       <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       <JsonLd data={faqSchema(faqs)} />
 
@@ -147,15 +151,11 @@ export function ToolLandingView({
               <div className="guide-card-head">
                 <h2 className="guide-card-title">
                   <YouTubeIcon size={24} />
-                  <span>Official Creator Export Tools</span>
+                  <span>{t.ytGuideCardTitle}</span>
                 </h2>
                 <span className="status-chip status-guide">{t.ytGuideBadge}</span>
               </div>
-              <p>
-                YouTube&apos;s Data API does not authorize unrestricted third-party video downloads. If you are the
-                video owner, download original uploads directly through YouTube Studio or request a full archive via
-                Google Takeout.
-              </p>
+              <p>{t.ytGuideCardBody}</p>
               <div className="guide-actions">
                 <a
                   className="guide-link"
@@ -163,7 +163,7 @@ export function ToolLandingView({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>Open YouTube Studio</span>
+                  <span>{t.ytStudioBtn}</span>
                   <ExternalLinkIcon size={14} />
                 </a>
                 <a
@@ -172,7 +172,7 @@ export function ToolLandingView({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>Open Google Takeout</span>
+                  <span>{t.ytTakeoutBtn}</span>
                   <ExternalLinkIcon size={14} />
                 </a>
               </div>
@@ -187,22 +187,22 @@ export function ToolLandingView({
         <section className="section-band" id="how-it-works">
           <div className="wrap">
             <p className="eyebrow">{t.stepsEyebrow}</p>
-            <h2>{t.stepsTitle}</h2>
+            <h2>{isYouTubeGuide ? t.ytGuideCardTitle : t.stepsTitle}</h2>
             <div className="steps">
               <article>
                 <span className="step-number">01</span>
-                <h3>{t.step1Title}</h3>
-                <p>{t.step1Body}</p>
+                <h3>{isYouTubeGuide ? t.ytStep1Title : t.step1Title}</h3>
+                <p>{isYouTubeGuide ? t.ytStep1Body : t.step1Body}</p>
               </article>
               <article>
                 <span className="step-number">02</span>
-                <h3>{t.step2Title}</h3>
-                <p>{t.step2Body}</p>
+                <h3>{isYouTubeGuide ? t.ytStep2Title : t.step2Title}</h3>
+                <p>{isYouTubeGuide ? t.ytStep2Body : t.step2Body}</p>
               </article>
               <article>
                 <span className="step-number">03</span>
-                <h3>{t.step3Title}</h3>
-                <p>{t.step3Body}</p>
+                <h3>{isYouTubeGuide ? t.ytStep3Title : t.step3Title}</h3>
+                <p>{isYouTubeGuide ? t.ytStep3Body : t.step3Body}</p>
               </article>
             </div>
           </div>
@@ -221,26 +221,26 @@ export function ToolLandingView({
                   <InstagramIcon size={20} />
                   <span>Instagram (Reels, Video, Photo &amp; Carousels)</span>
                 </Link>
-                <span className="status-chip status-pending">Live verification pending</span>
+                <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('facebook-video', locale)}>
                   <FacebookIcon size={20} />
                   <span>Facebook (Videos &amp; Reels)</span>
                 </Link>
-                <span className="status-chip status-pending">Live verification pending</span>
+                <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('snapchat-video', locale)}>
                   <SnapchatIcon size={20} />
                   <span>Snapchat (Spotlight &amp; Public Stories)</span>
                 </Link>
-                <span className="status-chip status-pending">Live verification pending</span>
+                <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('youtube-guide', locale)}>
                   <YouTubeIcon size={20} />
-                  <span>YouTube (Creator Downloads)</span>
+                  <span>YouTube</span>
                 </Link>
                 <span className="status-chip status-guide">{t.ytGuideBadge}</span>
               </li>

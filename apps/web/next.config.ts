@@ -3,11 +3,36 @@ import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const explicitApiOrigin = (process.env.VIDLOAD_API_ORIGIN ?? '').trim().replace(/\/$/, '');
 const isVercel = process.env.VERCEL === '1';
-// On Vercel Services, top-level vercel.json routes /api/* directly to the api service (zero localhost dependency).
-// Locally or on standalone frontend deployments, proxy /api/* to VIDLOAD_API_ORIGIN (or loopback 4000 locally).
-const apiOrigin = explicitApiOrigin || (isVercel ? '' : 'http://127.0.0.1:4000');
+
+function resolveSafeApiOrigin(raw: string | undefined, runningOnVercel: boolean): string {
+  const trimmed = (raw ?? '').trim().replace(/\/$/, '');
+  if (!trimmed) {
+    return runningOnVercel ? '' : 'http://127.0.0.1:4000';
+  }
+  if (!runningOnVercel) return trimmed;
+  // On Vercel, external /api/* proxying requires explicit opt-in (VIDLOAD_EXTERNAL_API_ENABLED=true)
+  // so an unprovisioned domain like https://api.vidload.in never breaks built-in Next.js /api/* handlers
+  // with 502 DNS_HOSTNAME_NOT_FOUND.
+  if (process.env.VIDLOAD_EXTERNAL_API_ENABLED !== 'true') return '';
+  try {
+    const u = new URL(trimmed);
+    const host = u.hostname.toLowerCase();
+    const isPlaceholder =
+      host.endsWith('.invalid') ||
+      host.endsWith('.example') ||
+      host === 'example.com' ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1';
+    if (u.protocol !== 'https:' || isPlaceholder) return '';
+    return u.origin;
+  } catch {
+    return '';
+  }
+}
+
+const apiOrigin = resolveSafeApiOrigin(process.env.VIDLOAD_API_ORIGIN, isVercel);
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true';
 const isDev = process.env.NODE_ENV !== 'production';
 const apiCspOrigin = apiOrigin ? ` ${apiOrigin}` : '';
@@ -27,7 +52,13 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     if (!apiOrigin) return [];
-    return [{ source: '/api/:path*', destination: `${apiOrigin}/:path*` }];
+    // Run beforeFiles when an active API origin is configured (local Fastify :4000, or explicit Vercel opt-in).
+    // When apiOrigin is empty on Vercel, built-in App Router /api/* route handlers execute natively.
+    return {
+      beforeFiles: [{ source: '/api/:path*', destination: `${apiOrigin}/:path*` }],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     const securityHeaders = [

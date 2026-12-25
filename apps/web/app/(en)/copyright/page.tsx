@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from '../../components/site-chrome';
 export const metadata: Metadata = {
   title: 'Copyright & Reporting — VIDLOAD',
   description: 'Draft copyright reporting template for VIDLOAD.',
-  alternates: { canonical: '/copyright/' },
+  alternates: { canonical: '/copyright/', languages: {} },
   robots: { index: false, follow: false },
 };
 

@@ -5,6 +5,7 @@ import { DevLabClient } from './dev-lab-client';
 export const metadata: Metadata = {
   title: 'Developer Diagnostics — VIDLOAD',
   description: 'Internal local diagnostics and fixture test interface.',
+  alternates: { canonical: '/dev-lab/', languages: {} },
   robots: { index: false, follow: false },
 };
 

@@ -18,14 +18,30 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const loc = localeFromSegment(seg);
   if (!loc || loc === 'en') return {};
   const t = TRANSLATIONS[loc];
+  const canonical = getToolHref('home', loc);
+  const fullUrl = `${SITE_URL}${canonical}`;
   return {
     title: t.metaTitle,
     description: t.metaDesc,
     alternates: {
-      canonical: getToolHref('home', loc),
+      canonical,
       languages: buildHreflangAlternates('home', SITE_URL),
     },
     robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
+    openGraph: {
+      title: t.metaTitle,
+      description: t.metaDesc,
+      url: fullUrl,
+      siteName: 'VIDLOAD',
+      type: 'website',
+      locale: t.htmlLang,
+      images: [{ url: '/icon.svg', width: 32, height: 32, alt: 'VIDLOAD logo' }],
+    },
+    twitter: {
+      card: 'summary',
+      title: t.metaTitle,
+      description: t.metaDesc,
+    },
   };
 }
 
