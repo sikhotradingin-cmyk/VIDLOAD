@@ -9,4 +9,5 @@
 | V6.0 | 2026-12-24 | `520ea3a` | 60-30-10 Precision Slate & Indigo UI, CC0 icons, zero-checkbox UX, root HTML `lang`/`dir` |
 | V7.0 | 2026-12-26 | `984f71a` | Vercel Services `vercel.json`, stateless AES-256-GCM grants, zero-VPS feasibility |
 | V7.2 | 2026-12-26 | `b5205ec` | Explicit workspace deps, synced lockfile, Turbopack root, 3 clean Linux builds |
-| **V8.0** | 2026-12-26 | *pending commit* | Live `502 DNS_HOSTNAME_NOT_FOUND` recovery, built-in Next.js `/api/*`, safe error parser, full 15-locale i18n, OG tags, `deploy/cobalt/`, 5-agent SEO OS |
+| **V8.0** | 2026-12-26 | `d1f6b2e` | Live `502 DNS_HOSTNAME_NOT_FOUND` recovery, built-in Next.js `/api/*`, safe error parser, full 15-locale i18n, OG tags, `deploy/cobalt/`, 5-agent SEO OS (21 files) |
+| **V8.0 Evidence** | 2026-12-26 | *this commit* | Live `https://vidload-amber.vercel.app` verification: `/api/health/` `200`, `/api/v1/resolve/` `422`, Playwright `8/8` viewports, Lighthouse Desktop `100/100/100/66` & Mobile `96/100/100/66`, final keyword cluster refinements |

@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-25T21:34:33.801Z",
+  "baseUrl": "https://vidload-amber.vercel.app",
+  "runs": {
+    "live-desktop": {
+      "lighthouseVersion": "13.9.1",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 286,
+      "cls": 0,
+      "tbtMs": 24
+    },
+    "live-mobile": {
+      "lighthouseVersion": "13.9.1",
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 1014,
+      "cls": 0,
+      "tbtMs": 224
+    }
+  }
+}
