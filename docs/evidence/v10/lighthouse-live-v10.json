@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-27T01:08:14.378Z",
+  "note": "Lab Lighthouse scores run against live https://vidload.in. Staging noindex keeps SEO score at ~66 until launch indexing is enabled.",
+  "runs": {
+    "home-desktop": {
+      "url": "https://vidload.in/",
+      "formFactor": "desktop",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T01:08:22.546Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "fcpMs": 275,
+        "lcpMs": 275,
+        "cls": 0,
+        "tbtMs": 0,
+        "siMs": 405,
+        "ttfbMs": 19
+      },
+      "failingSeoAudits": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        }
+      ]
+    },
+    "home-mobile": {
+      "url": "https://vidload.in/",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T01:08:35.707Z",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "fcpMs": 915,
+        "lcpMs": 915,
+        "cls": 0,
+        "tbtMs": 127,
+        "siMs": 933,
+        "ttfbMs": 4
+      },
+      "failingSeoAudits": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        }
+      ]
+    },
+    "instagram-reels-desktop": {
+      "url": "https://vidload.in/instagram-reels-downloader/",
+      "formFactor": "desktop",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T01:08:48.080Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "fcpMs": 271,
+        "lcpMs": 271,
+        "cls": 0,
+        "tbtMs": 0,
+        "siMs": 377,
+        "ttfbMs": 3
+      },
+      "failingSeoAudits": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        }
+      ]
+    },
+    "instagram-reels-mobile": {
+      "url": "https://vidload.in/instagram-reels-downloader/",
+      "formFactor": "mobile",
+      "lighthouseVersion": "13.9.1",
+      "fetchTime": "2026-12-27T01:08:59.999Z",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "fcpMs": 910,
+        "lcpMs": 910,
+        "cls": 0,
+        "tbtMs": 217,
+        "siMs": 910,
+        "ttfbMs": 5
+      },
+      "failingSeoAudits": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        }
+      ]
+    }
+  }
+}

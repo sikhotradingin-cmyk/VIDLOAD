@@ -1,0 +1,1177 @@
+{
+  "generatedAt": "2026-12-27T01:08:09.141Z",
+  "targetUrl": "https://vidload.in",
+  "deployedCommit": "5adc52aee61a07ccd40b066c928ca1e9460d38c5",
+  "httpProbes": [
+    {
+      "url": "http://vidload.in/",
+      "method": "GET",
+      "status": 308,
+      "elapsedMs": 52,
+      "bytes": 14,
+      "headers": {
+        "content-type": "text/plain",
+        "location": "https://vidload.in/",
+        "server": "Vercel"
+      },
+      "title": null,
+      "metaRobots": null,
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://www.vidload.in/",
+      "method": "GET",
+      "status": 308,
+      "elapsedMs": 264,
+      "bytes": 15,
+      "headers": {
+        "content-type": "text/plain",
+        "location": "https://vidload.in/",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::nh2dn-1798333659700-ae939443bf5b"
+      },
+      "title": null,
+      "metaRobots": null,
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 573,
+      "bytes": 61991,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::tv6b9-1798333660003-0cf46d9bd50e"
+      },
+      "title": "VIDLOAD — Online Video &amp; Media Downloader",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/api/health/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 317,
+      "bytes": 990,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "x-request-id": "47c0b6d4-32f",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::iad1::x4fmj-1798333660512-d442fcaf7272"
+      },
+      "json": {
+        "status": "ok",
+        "mode": "vercel-nextjs-fail-closed",
+        "productionReady": false,
+        "verifiedMedia": false,
+        "requestId": "47c0b6d4-32f",
+        "liveness": {
+          "ok": true,
+          "checkedAt": "2026-12-27T01:07:40.714Z"
+        },
+        "readiness": {
+          "ok": false,
+          "mode": "vercel-nextjs-fail-closed"
+        },
+        "providers": [
+          {
+            "platform": "instagram",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Media download engine is not active in this deployment yet.",
+            "checkedAt": "2026-12-27T01:07:40.714Z"
+          },
+          {
+            "platform": "facebook",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Media download engine is not active in this deployment yet.",
+            "checkedAt": "2026-12-27T01:07:40.714Z"
+          },
+          {
+            "platform": "snapchat",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Media download engine is not active in this deployment yet.",
+            "checkedAt": "2026-12-27T01:07:40.714Z"
+          },
+          {
+            "platform": "youtube",
+            "status": "unsupported",
+            "verified": false,
+            "reason": "Use YouTube Studio or Google Takeout for your own uploads.",
+            "checkedAt": "2026-12-27T01:07:40.714Z"
+          }
+        ],
+        "cobalt": {
+          "configured": false,
+          "reachable": false
+        }
+      },
+      "validJson": true
+    },
+    {
+      "url": "https://vidload.in/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 238,
+      "bytes": 27,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::nnsnj-1798333660829-446d04d75182"
+      },
+      "body": "User-Agent: *\nDisallow: /\n\n"
+    },
+    {
+      "url": "https://vidload.in/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 285,
+      "bytes": 110,
+      "headers": {
+        "content-type": "application/xml",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::cbs4c-1798333661093-21daede69ac4"
+      },
+      "sitemapUrlCount": 0,
+      "sitemapSample": [],
+      "hasWwwInSitemap": false,
+      "hasHttpInSitemap": false
+    },
+    {
+      "url": "https://vidload.in/favicon.ico",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 23,
+      "bytes": 2779,
+      "headers": {
+        "content-type": "image/vnd.microsoft.icon",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::x4fmj-1798333661352-e05fc1612741"
+      }
+    },
+    {
+      "url": "https://vidload.in/favicon-16x16.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 328,
+      "bytes": 498,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::5hth9-1798333661463-a8eb9497065c"
+      },
+      "pngDimensions": {
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "url": "https://vidload.in/favicon-32x32.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 348,
+      "bytes": 911,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::4x2nx-1798333661812-7af7182e5169"
+      },
+      "pngDimensions": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "url": "https://vidload.in/favicon-48x48.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 278,
+      "bytes": 1410,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::vb5s8-1798333662078-7981da7182c8"
+      },
+      "pngDimensions": {
+        "width": 48,
+        "height": 48
+      }
+    },
+    {
+      "url": "https://vidload.in/favicon-96x96.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 302,
+      "bytes": 2705,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::bx7d6-1798333662383-f8543996025c"
+      },
+      "pngDimensions": {
+        "width": 96,
+        "height": 96
+      }
+    },
+    {
+      "url": "https://vidload.in/apple-touch-icon.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 262,
+      "bytes": 3096,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::ltjw7-1798333662639-d07450ffa4d3"
+      },
+      "pngDimensions": {
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "url": "https://vidload.in/android-chrome-192x192.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 252,
+      "bytes": 5140,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::ltjw7-1798333662905-d2b23ec9587e"
+      },
+      "pngDimensions": {
+        "width": 192,
+        "height": 192
+      }
+    },
+    {
+      "url": "https://vidload.in/android-chrome-512x512.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 296,
+      "bytes": 15859,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::vb5s8-1798333663195-a5b912ebdf15"
+      },
+      "pngDimensions": {
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "url": "https://vidload.in/maskable-icon-512x512.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 442,
+      "bytes": 9016,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::wdkr2-1798333663529-a00bc6c47aef"
+      },
+      "pngDimensions": {
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "url": "https://vidload.in/og-image.png",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 313,
+      "bytes": 87372,
+      "headers": {
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::ltjw7-1798333663899-52498037cd41"
+      },
+      "pngDimensions": {
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "url": "https://vidload.in/manifest.webmanifest",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 74,
+      "bytes": 584,
+      "headers": {
+        "content-type": "application/manifest+json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::vb5s8-1798333664249-9b6f72e38bbb"
+      },
+      "json": {
+        "name": "VIDLOAD — Online Video & Media Utility",
+        "short_name": "VIDLOAD",
+        "description": "Preview and save authorized videos from supported platforms with no login required and short-lived download links.",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#F8FAFC",
+        "theme_color": "#4F46E5",
+        "icons": [
+          {
+            "src": "/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/maskable-icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "validJson": true
+    },
+    {
+      "url": "https://vidload.in/site.webmanifest",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 284,
+      "bytes": 747,
+      "headers": {
+        "content-type": "application/manifest+json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::xjb8r-1798333664316-e32c8c59a2d7"
+      },
+      "json": {
+        "name": "VIDLOAD — Online Video & Media Utility",
+        "short_name": "VIDLOAD",
+        "description": "Preview and save authorized videos from supported platforms with no login required and short-lived download links.",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#F8FAFC",
+        "theme_color": "#4F46E5",
+        "icons": [
+          {
+            "src": "/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/maskable-icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "validJson": true
+    },
+    {
+      "url": "https://vidload.in/llms.txt",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 621,
+      "bytes": 1343,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::nnsnj-1798333664731-e0d04eb5f07a"
+      },
+      "body": "# VIDLOAD.IN (Experimental llms.txt)\n> Note: llms.txt is an experimental discovery convention and does not guarantee AI search inclusion or ranking.\n\nVIDLOAD (https://vidload.in/) is an original online media utility built with Next.js, Fastify, and a self-hosted, unmodified imputnet/cobalt container (AGPL-3.0).\n\n## Key pages\n- Home: https://vidload.in/\n- Instagram Reels Downloader: https://vidload.in/instagram-reels-downloader/\n- Instagram Video & Photo Downloader: https://vidload.in/instagram-video-downloader/\n- Facebook Video & Reels Downloader: https://vidload.in/facebook-video-downloader/\n- Snapchat Spotlight Downloader: https://vidload.in/snapchat-video-downloader/\n- Official YouTube Creator Download Guide: https://vidload.in/youtube-creator-download-guide/\n- FAQ: https://vidload.in/faq/\n- About: https://vidload.in/about/\n- Privacy Policy: https://vidload.in/privacy-policy/\n- Terms & AGPL-3.0 License Notice: https://vidload.in/terms-of-service/\n\n## Truthful boundaries\n- VIDLOAD never asks for social media passwords.\n- VIDLOAD does not bypass private accounts, login walls, DRM, or disabled downloads.\n- Arbitrary YouTube downloading is unsupported; creators should use YouTube Studio or Google Takeout.\n- Live social platform availability is marked temporarily unavailable until authorized end-to-end tests are completed.\n"
+    },
+    {
+      "url": "https://vidload.in/api/v1/resolve/",
+      "method": "POST",
+      "status": 422,
+      "elapsedMs": 355,
+      "bytes": 163,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "x-request-id": "69ce96cc-f46",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::iad1::xtsq8-1798333665254-abe94827510e"
+      },
+      "json": {
+        "error": {
+          "code": "INTEGRATION_BLOCKED",
+          "message": "This download engine is not yet enabled on the live server. Please check back soon.",
+          "requestId": "69ce96cc-f46"
+        }
+      },
+      "validJson": true
+    }
+  ],
+  "trustChecks": [
+    {
+      "url": "https://vidload.in/about/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 486,
+      "bytes": 27292,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::9j6w5-1798333665563-1f239deddfa3"
+      },
+      "title": "About VIDLOAD — Authorized Media Utilities &amp; Boundaries",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/contact/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 472,
+      "bytes": 26714,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::wdkr2-1798333666027-030099c13919"
+      },
+      "title": "Contact — VIDLOAD",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/privacy-policy/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 445,
+      "bytes": 27451,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::xtsq8-1798333666497-ebebb343c57b"
+      },
+      "title": "Privacy Policy — VIDLOAD",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/terms-of-service/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 480,
+      "bytes": 27787,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::xtsq8-1798333666936-b954b9e34790"
+      },
+      "title": "Terms of Service &amp; Open-Source Notices — VIDLOAD",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/copyright/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 481,
+      "bytes": 27329,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::6ml6m-1798333667428-1cd64dfe7b2f"
+      },
+      "title": "Copyright &amp; Reporting — VIDLOAD",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/disclaimer/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 455,
+      "bytes": 26829,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::cbs4c-1798333667899-dc579b937bc0"
+      },
+      "title": "Disclaimer — VIDLOAD",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    },
+    {
+      "url": "https://vidload.in/faq/",
+      "method": "GET",
+      "status": 200,
+      "elapsedMs": 452,
+      "bytes": 33785,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "strict-transport-security": "max-age=63072000",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "Vercel",
+        "x-vercel-id": "bom1::szpqc-1798333668347-421143beea54"
+      },
+      "title": "FAQ — How VIDLOAD Works &amp; Supported Media",
+      "metaRobots": "noindex, nofollow",
+      "forbiddenMarkers": {
+        "ownerPending": false,
+        "bracketOwner": false,
+        "draft": false,
+        "liveVerificationPending": false,
+        "unexpectedToken": false
+      }
+    }
+  ],
+  "homepageSecurityHeaders": {
+    "content-type": "text/html; charset=utf-8",
+    "x-robots-tag": "noindex, nofollow",
+    "cache-control": "public, max-age=0, must-revalidate",
+    "strict-transport-security": "max-age=63072000",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "server": "Vercel",
+    "x-vercel-id": "bom1::tv6b9-1798333660003-0cf46d9bd50e"
+  },
+  "browser": {
+    "consoleErrors": [
+      {
+        "context": "desktop",
+        "text": "Failed to load resource: the server responded with a status of 422 ()"
+      },
+      {
+        "context": "mobile",
+        "text": "Failed to load resource: the server responded with a status of 422 ()"
+      }
+    ],
+    "unexpectedNetworkErrors": [],
+    "expectedApiResponses": [
+      {
+        "context": "desktop",
+        "url": "https://vidload.in/api/v1/resolve/",
+        "status": 422
+      },
+      {
+        "context": "mobile",
+        "url": "https://vidload.in/api/v1/resolve/",
+        "status": 422
+      }
+    ],
+    "desktop": {
+      "home": {
+        "title": "VIDLOAD — Online Video & Media Downloader",
+        "lang": "en",
+        "dir": "ltr",
+        "h1": "Download videos in one click.",
+        "canonical": "https://vidload.in/",
+        "metaRobots": "noindex, nofollow",
+        "ogTitle": "VIDLOAD — Online Video & Media Downloader",
+        "ogImage": "https://vidload.in/og-image.png",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://vidload.in/og-image.png",
+        "faviconLinks": [
+          {
+            "rel": "manifest",
+            "href": "/manifest.webmanifest",
+            "sizes": null,
+            "type": null
+          },
+          {
+            "rel": "shortcut icon",
+            "href": "/favicon.ico",
+            "sizes": null,
+            "type": null
+          },
+          {
+            "rel": "icon",
+            "href": "/favicon.ico",
+            "sizes": "48x48",
+            "type": null
+          },
+          {
+            "rel": "icon",
+            "href": "/favicon-16x16.png",
+            "sizes": "16x16",
+            "type": "image/png"
+          },
+          {
+            "rel": "icon",
+            "href": "/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+          },
+          {
+            "rel": "icon",
+            "href": "/favicon-48x48.png",
+            "sizes": "48x48",
+            "type": "image/png"
+          },
+          {
+            "rel": "icon",
+            "href": "/favicon-96x96.png",
+            "sizes": "96x96",
+            "type": "image/png"
+          },
+          {
+            "rel": "icon",
+            "href": "/icon.svg",
+            "sizes": null,
+            "type": "image/svg+xml"
+          },
+          {
+            "rel": "apple-touch-icon",
+            "href": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+          }
+        ],
+        "checkboxCount": 0,
+        "platformTabCount": 5,
+        "platformTabSvgCount": 5,
+        "platformTabs": [
+          {
+            "text": "IG Reels",
+            "hasSvg": true,
+            "tag": "a"
+          },
+          {
+            "text": "IG Video",
+            "hasSvg": true,
+            "tag": "a"
+          },
+          {
+            "text": "Facebook",
+            "hasSvg": true,
+            "tag": "a"
+          },
+          {
+            "text": "Snapchat",
+            "hasSvg": true,
+            "tag": "a"
+          },
+          {
+            "text": "YouTubeCreator Guide",
+            "hasSvg": true,
+            "tag": "a"
+          }
+        ],
+        "platformRows": [
+          {
+            "text": "Instagram (Reels, Video, Photo & Carousels)Temporarily unavailable"
+          },
+          {
+            "text": "Facebook (Videos & Reels)Temporarily unavailable"
+          },
+          {
+            "text": "Snapchat (Spotlight & Public Stories)Temporarily unavailable"
+          },
+          {
+            "text": "YouTubeCreator Guide"
+          }
+        ],
+        "hasLiveVerificationPending": false,
+        "hasV8Banner": false,
+        "footerLinks": [
+          {
+            "text": "VIDLOAD",
+            "href": "/"
+          },
+          {
+            "text": "About",
+            "href": "/about/"
+          },
+          {
+            "text": "Contact",
+            "href": "/contact/"
+          },
+          {
+            "text": "FAQ",
+            "href": "/faq/"
+          },
+          {
+            "text": "Privacy",
+            "href": "/privacy-policy/"
+          },
+          {
+            "text": "Terms",
+            "href": "/terms-of-service/"
+          },
+          {
+            "text": "Copyright",
+            "href": "/copyright/"
+          },
+          {
+            "text": "Disclaimer",
+            "href": "/disclaimer/"
+          },
+          {
+            "text": "YouTube Guide",
+            "href": "/youtube-creator-download-guide/"
+          }
+        ],
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "jsonLdCount": 6
+      },
+      "igError": {
+        "alertText": "Unable to fetch media: This download engine is not yet enabled on the live server. Please check back soon. (Ref: fb996db4-cf5)\nTry again",
+        "hasRefId": true,
+        "tryAgainVisible": true,
+        "hasUnexpectedToken": false,
+        "inputPreserved": true,
+        "inputValueAfter": "https://www.instagram.com/reel/test_v10/"
+      }
+    },
+    "mobile": {
+      "home": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "platformRows": [
+          {
+            "text": "Instagram (Reels, Video, Photo & Carousels)Temporarily unavailable",
+            "display": "flex",
+            "flexDirection": "column",
+            "gridTemplateColumns": "none",
+            "x": 16,
+            "width": 358,
+            "height": 84.5
+          },
+          {
+            "text": "Facebook (Videos & Reels)Temporarily unavailable",
+            "display": "flex",
+            "flexDirection": "column",
+            "gridTemplateColumns": "none",
+            "x": 16,
+            "width": 358,
+            "height": 84.5
+          },
+          {
+            "text": "Snapchat (Spotlight & Public Stories)Temporarily unavailable",
+            "display": "flex",
+            "flexDirection": "column",
+            "gridTemplateColumns": "none",
+            "x": 16,
+            "width": 358,
+            "height": 84.5
+          },
+          {
+            "text": "YouTubeCreator Guide",
+            "display": "flex",
+            "flexDirection": "column",
+            "gridTemplateColumns": "none",
+            "x": 16,
+            "width": 358,
+            "height": 84.5
+          }
+        ],
+        "sectionPlainWrap": [
+          {
+            "x": 0,
+            "width": 390,
+            "paddingLeft": "16px",
+            "paddingRight": "16px",
+            "firstChildX": 16
+          }
+        ]
+      },
+      "igError": {
+        "alertText": "Unable to fetch media: This download engine is not yet enabled on the live server. Please check back soon. (Ref: 92b329b6-58f)\nTry again",
+        "hasRefId": true,
+        "tryAgainVisible": true,
+        "hasUnexpectedToken": false,
+        "inputPreserved": true,
+        "inputValueAfter": "https://www.instagram.com/reel/test_v10/"
+      }
+    },
+    "viewports": {
+      "320": {
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "pass": true
+      },
+      "360": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "pass": true
+      },
+      "390": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "pass": true
+      },
+      "430": {
+        "scrollWidth": 430,
+        "innerWidth": 430,
+        "pass": true
+      },
+      "768": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "pass": true
+      },
+      "1024": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "pass": true
+      },
+      "1440": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "pass": true
+      },
+      "1920": {
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "pass": true
+      }
+    },
+    "ar": {
+      "lang": "ar",
+      "dir": "rtl",
+      "h1": "حمّل الفيديوهات بنقرة واحدة.",
+      "footerLinks": [
+        "VIDLOAD",
+        "عن VIDLOAD",
+        "اتصل بنا",
+        "الأسئلة الشائعة",
+        "الخصوصية",
+        "الشروط",
+        "حقوق النشر",
+        "إخلاء المسؤولية",
+        "دليل يوتيوب"
+      ],
+      "hasEnglishFooterAbout": false,
+      "hasEnglishFooterPrivacy": false,
+      "platformRows": [
+        "إنستقرام (ريلز، فيديو، صور وألبومات)غير متوفر مؤقتًا",
+        "فيسبوك (فيديو وريلز)غير متوفر مؤقتًا",
+        "سناب شات (سبوت لايت وقصص عامة)غير متوفر مؤقتًا",
+        "يوتيوبدليل منشئ المحتوى"
+      ],
+      "hasEnglishTempUnavailable": false,
+      "hasLiveVerificationPending": false,
+      "ogImage": "https://vidload.in/og-image.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "ur": {
+      "lang": "ur",
+      "dir": "rtl",
+      "h1": "ویڈیوز ڈاؤن لوڈ کریں ایک کلک میں۔",
+      "footerLinks": [
+        "VIDLOAD",
+        "ہمارے بارے میں",
+        "رابطہ",
+        "عام سوالات",
+        "رازداری",
+        "شرائط",
+        "کاپی رائٹ",
+        "دستبرداری",
+        "YouTube گائیڈ"
+      ],
+      "hasEnglishFooterAbout": false,
+      "hasEnglishFooterPrivacy": false,
+      "platformRows": [
+        "انسٹاگرام (ریلز، ویڈیو، تصاویر اور کیروسل)عارضی طور پر دستیاب نہیں",
+        "فیس بک (ویڈیوز اور ریلز)عارضی طور پر دستیاب نہیں",
+        "اسنیپ چیٹ (اسپاٹ لائٹ اور عوامی اسٹوریز)عارضی طور پر دستیاب نہیں",
+        "YouTubeتخلیق کار گائیڈ"
+      ],
+      "hasEnglishTempUnavailable": false,
+      "hasLiveVerificationPending": false,
+      "ogImage": "https://vidload.in/og-image.png",
+      "scrollWidth": 1440,
+      "innerWidth": 1440
+    },
+    "youtubeGuide": {
+      "h1": "Download Your Own YouTube Videos",
+      "inputCount": 0,
+      "hasYouTubeStudioLink": true,
+      "hasGoogleTakeoutLink": true,
+      "externalOfficialLinks": [
+        {
+          "text": "Open YouTube Studio",
+          "href": "https://studio.youtube.com/"
+        },
+        {
+          "text": "Open Google Takeout",
+          "href": "https://takeout.google.com/"
+        }
+      ],
+      "stepCount": 0,
+      "steps": [],
+      "hasLiveVerificationPending": false
+    }
+  }
+}
