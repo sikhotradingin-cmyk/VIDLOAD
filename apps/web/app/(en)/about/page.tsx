@@ -20,11 +20,11 @@ export default function AboutPage() {
           VIDLOAD.IN is an original media utility project designed around three principles: transparent permissions,
           real browser previews before saving, and zero deceptive download buttons.
         </p>
-        <h2>How the local MVP works</h2>
+        <h2>How VIDLOAD works</h2>
         <p>
-          The local MVP pairs a Next.js interface with a Fastify API and an isolated, loopback-only self-hosted{' '}
-          <strong>imputnet/cobalt</strong> engine. Requests require explicit user permission confirmation and pass
-          strict URL, SSRF, timeout, MIME, and size checks before media is streamed through short-lived signed grants.
+          VIDLOAD pairs a fast web interface with a dedicated media API and an isolated self-hosted{' '}
+          <strong>imputnet/cobalt</strong> engine. Submitted links pass strict URL, security, timeout, file-type, and
+          size checks before eligible media is streamed through short-lived signed links.
         </p>
         <h2>No social passwords or paid scraper APIs</h2>
         <p>

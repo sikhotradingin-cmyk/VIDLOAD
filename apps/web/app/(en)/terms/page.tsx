@@ -3,7 +3,7 @@ import { SiteFooter, SiteHeader } from '../../components/site-chrome';
 
 export const metadata: Metadata = {
   title: 'Terms & Open-Source Notices — VIDLOAD',
-  description: 'Draft terms of use and AGPL-3.0 open-source license notice.',
+  description: 'Terms of service and AGPL-3.0 open-source license notice for VIDLOAD.',
   alternates: { canonical: '/terms-of-service/' },
   robots: { index: false, follow: false },
 };
@@ -13,11 +13,11 @@ export default function TermsPage() {
     <>
       <SiteHeader />
       <main id="main" className="wrap doc-page">
-        <p className="eyebrow">TERMS &amp; LICENSES (DRAFT)</p>
+        <p className="eyebrow">TERMS &amp; LICENSES</p>
         <h1>Permitted use and license notices.</h1>
         <p>
-          This draft requires legal review before public launch. By using VIDLOAD locally, you confirm that you own or
-          have permission to access and save the media you submit.
+          Legal review will be finalized prior to full public launch. By using VIDLOAD, you agree to submit only media
+          you own or have permission to access and save.
         </p>
         <h2>Prohibited uses</h2>
         <ul>
@@ -27,7 +27,7 @@ export default function TermsPage() {
         </ul>
         <h2>Open-source engine notice (AGPL-3.0)</h2>
         <p>
-          The local MVP integrates an unmodified, self-hosted container of{' '}
+          VIDLOAD integrates an unmodified, separate container of{' '}
           <a href="https://github.com/imputnet/cobalt" rel="noreferrer">
             <strong>imputnet/cobalt</strong>
           </a>{' '}

@@ -3,7 +3,7 @@ import { SiteFooter, SiteHeader } from '../../components/site-chrome';
 
 export const metadata: Metadata = {
   title: 'Contact — VIDLOAD',
-  description: 'Contact details template for VIDLOAD.',
+  description: 'Contact information and support availability for VIDLOAD.',
   alternates: { canonical: '/contact/', languages: {} },
   robots: { index: false, follow: false },
 };
@@ -16,18 +16,19 @@ export default function ContactPage() {
         <p className="eyebrow">CONTACT</p>
         <h1>Get in touch</h1>
         <p>
-          This local MVP does not publish a live inbox yet. Before public launch, configure verified owner contact
-          addresses below:
+          Dedicated support, privacy, and copyright reporting email addresses are being finalized prior to public
+          launch. Direct contact details will be published here once active.
         </p>
         <ul>
           <li>
-            <strong>General support:</strong> [OWNER CONTACT PENDING]
+            <strong>General support:</strong> Dedicated support inbox being configured before public launch.
           </li>
           <li>
-            <strong>Privacy requests:</strong> [OWNER PRIVACY EMAIL PENDING]
+            <strong>Privacy requests:</strong> Dedicated privacy inbox being configured before public launch.
           </li>
           <li>
-            <strong>Copyright / abuse notices:</strong> [OWNER COPYRIGHT EMAIL PENDING]
+            <strong>Copyright and abuse notices:</strong> Dedicated rights-holder inbox being configured before public
+            launch.
           </li>
         </ul>
       </main>

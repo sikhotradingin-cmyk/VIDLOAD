@@ -8,6 +8,21 @@ export const metadata: Metadata = {
   description: TRANSLATIONS.en.toolTitles['youtube-guide'].metaDesc,
   alternates: { canonical: '/youtube-creator-download-guide/', languages: buildHreflangAlternates('youtube-guide', SITE_URL) },
   robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
+  openGraph: {
+    title: TRANSLATIONS.en.toolTitles['youtube-guide'].metaTitle,
+    description: TRANSLATIONS.en.toolTitles['youtube-guide'].metaDesc,
+    url: `${SITE_URL}/youtube-creator-download-guide/`,
+    siteName: 'VIDLOAD',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VIDLOAD — Online Video & Media Downloader' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TRANSLATIONS.en.toolTitles['youtube-guide'].metaTitle,
+    description: TRANSLATIONS.en.toolTitles['youtube-guide'].metaDesc,
+    images: ['/og-image.png'],
+  },
 };
 
 export default function YouTubeGuidePage() {

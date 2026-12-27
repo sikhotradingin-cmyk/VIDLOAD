@@ -1,0 +1,157 @@
+﻿=== CHECKING NODE & ARCH ===
+v24.24.0
+11.21.3
+=== BUILD 1: FULL WORKSPACE npm ci + VERCEL=1 build ===
+
+added 154 packages in 1m
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   ffmpeg-static@5.3.0 (install: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> vidload@0.1.0 build
+> npm run build --workspace @vidload/web
+
+
+> @vidload/web@0.1.0 build
+> node ../../scripts/next.mjs build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 40ms
+- Experiments (use with caution):
+  ✓ globalNotFound
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.6s
+  Running TypeScript ...
+  Finished TypeScript in 588ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/107) ...
+  Generating static pages using 3 workers (26/107) 
+  Generating static pages using 3 workers (53/107) 
+  Generating static pages using 3 workers (80/107) 
+✓ Generating static pages using 3 workers (107/107) in 2.1s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /hi
+│ ├ ● /es
+│ ├ ● /pt-br
+│ └ ● [+11 more paths]
+├   /[locale]/[toolSlug]
+│ ├ ● /hi/instagram-reels-downloader
+│ ├ ● /hi/instagram-video-downloader
+│ ├ ● /hi/facebook-video-downloader
+│ └ ● [+67 more paths]
+├ ○ /about
+├ ƒ /api/health
+├ ƒ /api/v1/resolve
+├ ƒ /api/v1/stream/[id]
+├ ○ /contact
+├ ○ /copyright
+├ ○ /dev-lab
+├ ○ /disclaimer
+├ ○ /facebook-video-downloader
+├ ○ /faq
+├ ○ /icon.svg
+├ ○ /instagram-reels-downloader
+├ ○ /instagram-video-downloader
+├ ○ /llms.txt
+├ ○ /manifest.webmanifest
+├ ○ /privacy
+├ ○ /privacy-policy
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /snapchat-video-downloader
+├ ○ /terms
+├ ○ /terms-of-service
+└ ○ /youtube-creator-download-guide
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+✓ Finished writing to filesystem cache in 12.0s
+=== BUILD 1 PASS ===
+=== BUILD 2: FILTERED @vidload/web npm ci + VERCEL=1 build ===
+
+added 151 packages in 38s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   ffmpeg-static@5.3.0 (install: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> @vidload/web@0.1.0 build
+> node ../../scripts/next.mjs build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 37ms
+- Experiments (use with caution):
+  ✓ globalNotFound
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 24.1s
+  Running TypeScript ...
+  Finished TypeScript in 482ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/107) ...
+  Generating static pages using 3 workers (26/107) 
+  Generating static pages using 3 workers (53/107) 
+  Generating static pages using 3 workers (80/107) 
+✓ Generating static pages using 3 workers (107/107) in 1490ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /hi
+│ ├ ● /es
+│ ├ ● /pt-br
+│ └ ● [+11 more paths]
+├   /[locale]/[toolSlug]
+│ ├ ● /hi/instagram-reels-downloader
+│ ├ ● /hi/instagram-video-downloader
+│ ├ ● /hi/facebook-video-downloader
+│ └ ● [+67 more paths]
+├ ○ /about
+├ ƒ /api/health
+├ ƒ /api/v1/resolve
+├ ƒ /api/v1/stream/[id]
+├ ○ /contact
+├ ○ /copyright
+├ ○ /dev-lab
+├ ○ /disclaimer
+├ ○ /facebook-video-downloader
+├ ○ /faq
+├ ○ /icon.svg
+├ ○ /instagram-reels-downloader
+├ ○ /instagram-video-downloader
+├ ○ /llms.txt
+├ ○ /manifest.webmanifest
+├ ○ /privacy
+├ ○ /privacy-policy
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /snapchat-video-downloader
+├ ○ /terms
+├ ○ /terms-of-service
+└ ○ /youtube-creator-download-guide
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+=== BUILD 2 PASS ===

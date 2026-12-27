@@ -3,7 +3,7 @@ import { locales } from '@vidload/shared';
 import { buildHreflangAlternates, getToolHref, TOOL_KEYS, type ToolKey } from './lib/i18n';
 import { ALLOW_INDEXING, SITE_URL } from './lib/site-config';
 
-const LAST_MOD = '2026-12-24';
+const LAST_MOD = '2026-12-27';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!ALLOW_INDEXING) return [];
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  for (const infoPath of ['/about/', '/contact/', '/faq/', '/privacy-policy/', '/terms-of-service/', '/copyright/', '/disclaimer/']) {
+  for (const infoPath of ['/about/', '/faq/', '/privacy-policy/', '/terms-of-service/', '/disclaimer/']) {
     entries.push({
       url: `${SITE_URL}${infoPath}`,
       lastModified: LAST_MOD,

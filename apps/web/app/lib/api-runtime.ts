@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
-import { MediaError, type MediaResult, type Platform, type ProviderHealth, type ResolveOptions } from '@vidload/shared';
+import { MediaError, type MediaFormat, type MediaPickerItem, type MediaResult, type Platform, type ProviderHealth, type ResolveOptions } from '@vidload/shared';
 
 type GrantPayload = {
   targetUrl: string;
@@ -84,6 +84,11 @@ function validateRemoteHttps(raw: string): URL {
   return u;
 }
 
+const MAX_PICKER_ITEMS = 20;
+const TRANSIENT_HTTP_STATUSES = new Set([502, 503, 504]);
+const TRANSIENT_RETRY_DELAY_MS = 400;
+const TRACKING_PARAMS = new Set(['igsh', 'igshid', 'fbclid', 'si', 'ref', 'mibextid']);
+
 function detectPlatformUrl(raw: string): { platform: Platform; url: string } {
   let u: URL;
   try {
@@ -99,6 +104,14 @@ function detectPlatformUrl(raw: string): { platform: Platform; url: string } {
   if (!platform) {
     throw new MediaError('UNSUPPORTED_PLATFORM', 'This source is not supported. Use an Instagram, Facebook, or Snapchat link.', 400);
   }
+  // Strip known tracking parameters while preserving media-identifying parameters (e.g. Facebook v=).
+  for (const key of [...u.searchParams.keys()]) {
+    const lower = key.toLowerCase();
+    if (lower.startsWith('utm_') || TRACKING_PARAMS.has(lower)) {
+      u.searchParams.delete(key);
+    }
+  }
+  u.hash = '';
   return { platform, url: u.toString() };
 }
 
@@ -202,34 +215,33 @@ function getConfig() {
   };
 }
 
-function buildProviderHealth(cobaltConfigured: boolean): ProviderHealth[] {
-  const checkedAt = new Date().toISOString();
+function buildProviderHealth(cobaltConfigured: boolean, cobaltReachable: boolean, checkedAt = new Date().toISOString()): ProviderHealth[] {
+  const ready = cobaltConfigured && cobaltReachable;
+  const reason = ready
+    ? 'Media engine connected; live authorized verification pending.'
+    : cobaltConfigured
+      ? 'Media engine is currently unreachable; service is paused safely.'
+      : 'Media download engine is not active in this deployment yet.';
   return [
     {
       platform: 'instagram',
-      status: cobaltConfigured ? 'available' : 'blocked',
+      status: ready ? 'available' : 'blocked',
       verified: false,
-      reason: cobaltConfigured
-        ? 'Cobalt engine configured; live authorized verification pending.'
-        : 'Media download engine is not active in this deployment yet.',
+      reason,
       checkedAt,
     },
     {
       platform: 'facebook',
-      status: cobaltConfigured ? 'available' : 'blocked',
+      status: ready ? 'available' : 'blocked',
       verified: false,
-      reason: cobaltConfigured
-        ? 'Cobalt engine configured; live authorized verification pending.'
-        : 'Media download engine is not active in this deployment yet.',
+      reason,
       checkedAt,
     },
     {
       platform: 'snapchat',
-      status: cobaltConfigured ? 'available' : 'blocked',
+      status: ready ? 'available' : 'blocked',
       verified: false,
-      reason: cobaltConfigured
-        ? 'Cobalt engine configured; live authorized verification pending.'
-        : 'Media download engine is not active in this deployment yet.',
+      reason,
       checkedAt,
     },
     {
@@ -244,6 +256,7 @@ function buildProviderHealth(cobaltConfigured: boolean): ProviderHealth[] {
 
 export async function handleHealthRequest(): Promise<Response> {
   const requestId = makeRequestId();
+  const checkedAt = new Date().toISOString();
   const cfg = getConfig();
   let cobalt: { configured: boolean; reachable: boolean; version?: string; servicesCount?: number } = {
     configured: false,
@@ -276,8 +289,11 @@ export async function handleHealthRequest(): Promise<Response> {
       status: 'ok',
       mode: cfg.mode,
       productionReady: false,
+      verifiedMedia: false,
       requestId,
-      providers: buildProviderHealth(Boolean(cfg.cobaltOrigin)),
+      liveness: { ok: true, checkedAt },
+      readiness: { ok: cobalt.reachable, mode: cfg.mode },
+      providers: buildProviderHealth(cobalt.configured, cobalt.reachable, checkedAt),
       cobalt,
     }),
     {
@@ -379,26 +395,50 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
   const quality = (body.videoQuality as ResolveOptions['videoQuality']) ?? '1080';
   const mode = (body.downloadMode as ResolveOptions['downloadMode']) ?? 'auto';
   const started = performance.now();
+  const deadline = Date.now() + cfg.timeoutMs;
+  const cobaltHeaders: Record<string, string> = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    'User-Agent': 'VIDLOAD-WEB/8.0',
+    ...(cfg.apiKey ? { Authorization: `Api-Key ${cfg.apiKey}` } : {}),
+  };
+  const cobaltPayload = JSON.stringify({
+    url: detected.url,
+    videoQuality: quality,
+    downloadMode: mode,
+    filenameStyle: 'basic',
+    alwaysProxy: false,
+    localProcessing: 'disabled',
+  });
 
   try {
-    const resp = await fetch(`${cfg.cobaltOrigin}/`, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        'User-Agent': 'VIDLOAD-WEB/8.0',
-        ...(cfg.apiKey ? { Authorization: `Api-Key ${cfg.apiKey}` } : {}),
-      },
-      body: JSON.stringify({
-        url: detected.url,
-        videoQuality: quality,
-        downloadMode: mode,
-        filenameStyle: 'basic',
-        alwaysProxy: false,
-        localProcessing: 'disabled',
-      }),
-      signal: AbortSignal.timeout(cfg.timeoutMs),
-    });
+    let resp: Response | undefined;
+    for (let attempt = 0; attempt <= 1; attempt++) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        const timeoutErr = new Error('timeout');
+        timeoutErr.name = 'TimeoutError';
+        throw timeoutErr;
+      }
+      resp = await fetch(`${cfg.cobaltOrigin}/`, {
+        method: 'POST',
+        headers: cobaltHeaders,
+        body: cobaltPayload,
+        signal: AbortSignal.timeout(remainingMs),
+      });
+      if (!TRANSIENT_HTTP_STATUSES.has(resp.status) || attempt === 1) {
+        break;
+      }
+      await resp.body?.cancel().catch(() => {});
+      const postRemainingMs = deadline - Date.now();
+      if (postRemainingMs <= TRANSIENT_RETRY_DELAY_MS + 50) {
+        break;
+      }
+      await new Promise(resolve => setTimeout(resolve, TRANSIENT_RETRY_DELAY_MS));
+    }
+    if (!resp) {
+      return jsonError('PROVIDER_FAILURE', 'The media service is temporarily unavailable.', 502, requestId);
+    }
 
     const txt = await resp.text();
     if (txt.length > 131_072) {
@@ -484,6 +524,114 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
           expiresAt: grant.expiresAt,
         }],
         previewUrl: grant.previewUrl,
+        cacheHit: false,
+        measurements: { resolveMs, sourceBytes: 0 },
+      };
+      return new Response(JSON.stringify({ ...result, requestId }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', ...baseApiHeaders(requestId) },
+      });
+    }
+    if (data.status === 'picker' && Array.isArray(data.picker)) {
+      const capped = data.picker.slice(0, MAX_PICKER_ITEMS);
+      const items: MediaPickerItem[] = [];
+      for (const rawItem of capped) {
+        if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) continue;
+        const entry = rawItem as Record<string, unknown>;
+        if ((entry.type !== 'photo' && entry.type !== 'video' && entry.type !== 'gif') || typeof entry.url !== 'string' || !entry.url) {
+          continue;
+        }
+        const dest = validateRemoteHttps(entry.url);
+        const isTunnel = dest.origin === cfg.cobaltOrigin && dest.pathname.startsWith('/tunnel');
+        const ext = entry.type === 'video' ? 'mp4' : entry.type === 'gif' ? 'gif' : 'jpg';
+        const mime = entry.type === 'video' ? 'video/mp4' : entry.type === 'gif' ? 'image/gif' : 'image/jpeg';
+        const idx = items.length;
+        const filename = safeFilename(`${detected.platform}-item-${idx + 1}.${ext}`, ext);
+        const grant = registerStatelessGrant(cfg, {
+          targetUrl: dest.toString(),
+          filename,
+          mime,
+          isCobaltTunnel: isTunnel,
+        });
+        let thumbUrl: string | undefined;
+        if (typeof entry.thumb === 'string' && entry.thumb) {
+          const thumbDest = validateRemoteHttps(entry.thumb);
+          const thumbIsTunnel = thumbDest.origin === cfg.cobaltOrigin && thumbDest.pathname.startsWith('/tunnel');
+          const thumbGrant = registerStatelessGrant(cfg, {
+            targetUrl: thumbDest.toString(),
+            filename: safeFilename(`${detected.platform}-thumb-${idx + 1}.jpg`, 'jpg'),
+            mime: 'image/jpeg',
+            isCobaltTunnel: thumbIsTunnel,
+          });
+          thumbUrl = thumbGrant.previewUrl;
+        }
+        items.push({
+          index: idx,
+          mediaType: entry.type === 'photo' ? 'image' : entry.type,
+          previewUrl: grant.previewUrl,
+          downloadUrl: grant.downloadUrl,
+          ...(thumbUrl ? { thumbUrl } : {}),
+          filename,
+          mime,
+          expiresAt: grant.expiresAt,
+        });
+      }
+      if (items.length === 0) {
+        return jsonError('PROVIDER_FAILURE', 'The media engine returned an empty multi-media response.', 502, requestId);
+      }
+      const formats: MediaFormat[] = items.map(item => ({
+        id: `item-${item.index}`,
+        label: `Item ${item.index + 1} (${item.mediaType.toUpperCase()})`,
+        mediaType: item.mediaType === 'video' ? 'video' : 'image',
+        mime: item.mime,
+        extension: item.filename.split('.').at(-1) ?? 'bin',
+        bytes: null,
+        downloadUrl: item.downloadUrl,
+        previewUrl: item.previewUrl,
+        previewEligible: true,
+        downloadEligible: true,
+        method: 'cobalt-stream',
+        expiresAt: item.expiresAt,
+      }));
+      if (typeof data.audio === 'string' && data.audio) {
+        const audioDest = validateRemoteHttps(data.audio);
+        const audioIsTunnel = audioDest.origin === cfg.cobaltOrigin && audioDest.pathname.startsWith('/tunnel');
+        const audioName = safeFilename(typeof data.audioFilename === 'string' ? data.audioFilename : `${detected.platform}-audio.mp3`, 'mp3');
+        const audioGrant = registerStatelessGrant(cfg, {
+          targetUrl: audioDest.toString(),
+          filename: audioName,
+          mime: 'audio/mpeg',
+          isCobaltTunnel: audioIsTunnel,
+        });
+        formats.push({
+          id: 'background-audio',
+          label: 'Background audio (MP3)',
+          mediaType: 'audio',
+          mime: 'audio/mpeg',
+          extension: 'mp3',
+          bytes: null,
+          downloadUrl: audioGrant.downloadUrl,
+          previewUrl: audioGrant.previewUrl,
+          previewEligible: true,
+          downloadEligible: true,
+          method: 'cobalt-stream',
+          expiresAt: audioGrant.expiresAt,
+        });
+      }
+      const first = items[0];
+      const resolveMs = Math.round((performance.now() - started) * 100) / 100;
+      const label = `${detected.platform.charAt(0).toUpperCase() + detected.platform.slice(1)} media (${items.length} items)`;
+      const result: MediaResult = {
+        platform: detected.platform,
+        title: label,
+        permission: 'Authorized stream via Cobalt engine',
+        fixture: false,
+        engine: 'cobalt',
+        mediaType: 'carousel',
+        previewType: first.mediaType === 'video' ? 'video' : 'image',
+        items,
+        formats,
+        previewUrl: first.thumbUrl ?? first.previewUrl,
         cacheHit: false,
         measurements: { resolveMs, sourceBytes: 0 },
       };

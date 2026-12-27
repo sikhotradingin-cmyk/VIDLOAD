@@ -25,7 +25,7 @@ VIDLOAD (${SITE_URL}/) is an original online media utility built with Next.js, F
 - VIDLOAD never asks for social media passwords.
 - VIDLOAD does not bypass private accounts, login walls, DRM, or disabled downloads.
 - Arbitrary YouTube downloading is unsupported; creators should use YouTube Studio or Google Takeout.
-- Live social media verification is marked pending until authorized end-to-end media tests pass.
+- Live social platform availability is marked temporarily unavailable until authorized end-to-end tests are completed.
 `;
   return new NextResponse(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

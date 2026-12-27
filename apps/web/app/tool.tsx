@@ -11,10 +11,24 @@ import {
   type PlatformKey,
 } from './components/platform-icons';
 import { classifyFetchException, safeParseApiResponse } from './lib/api-client';
-import { TRANSLATIONS } from './lib/i18n';
+import { TRANSLATIONS, type LocaleStrings } from './lib/i18n';
 import { trackEvent } from './lib/site-config';
 
-function identify(value: string): { platform: PlatformKey; label: string; tone: 'neutral' | 'ready' | 'warn' } {
+const VALID_QUALITIES: ReadonlyArray<NonNullable<ResolveOptions['videoQuality']>> = [
+  'max',
+  '1080',
+  '720',
+  '480',
+  '360',
+];
+const VALID_MODES: ReadonlyArray<NonNullable<ResolveOptions['downloadMode']>> = ['auto', 'audio'];
+const QUALITY_STORAGE_KEY = 'vidload_quality';
+const MODE_STORAGE_KEY = 'vidload_mode';
+
+function identify(
+  value: string,
+  t: LocaleStrings,
+): { platform: PlatformKey; label: string; tone: 'neutral' | 'ready' | 'warn' } {
   const trimmed = value.trim();
   if (!trimmed) return { platform: 'unknown', label: '', tone: 'neutral' };
   try {
@@ -22,7 +36,7 @@ function identify(value: string): { platform: PlatformKey; label: string; tone: 
     const host = u.hostname.toLowerCase();
     const path = u.pathname;
     if (host === 'media.vidload.test') {
-      return { platform: 'original', label: 'VIDLOAD sample video', tone: 'ready' };
+      return { platform: 'original', label: t.detectSample, tone: 'ready' };
     }
     if (['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(host)) {
       const type = /\/reels?\//.test(path)
@@ -49,18 +63,18 @@ function identify(value: string): { platform: PlatformKey; label: string; tone: 
       return { platform: 'snapchat', label: `Snapchat · ${type}`, tone: 'ready' };
     }
     if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) {
-      return { platform: 'youtube', label: 'YouTube · Creator Guide', tone: 'warn' };
+      return { platform: 'youtube', label: `YouTube · ${t.ytGuideBadge}`, tone: 'warn' };
     }
-    return { platform: 'unknown', label: 'Unsupported link', tone: 'warn' };
+    return { platform: 'unknown', label: t.detectUnsupported, tone: 'warn' };
   } catch {
-    return { platform: 'unknown', label: 'Enter a valid HTTPS link', tone: 'warn' };
+    return { platform: 'unknown', label: t.detectInvalidUrl, tone: 'warn' };
   }
 }
 
 export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   const t = TRANSLATIONS[locale];
   const [url, setUrl] = useState('');
-  const [quality, setQuality] = useState<NonNullable<ResolveOptions['videoQuality']>>('1080');
+  const [quality, setQuality] = useState<NonNullable<ResolveOptions['videoQuality']>>('max');
   const [downloadMode, setDownloadMode] = useState<NonNullable<ResolveOptions['downloadMode']>>('auto');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -68,6 +82,21 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   const [selectedItemIndex, setSelectedItemIndex] = useState(0);
   const [now, setNow] = useState(0);
   const activeReqRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    try {
+      const savedQuality = window.localStorage.getItem(QUALITY_STORAGE_KEY);
+      if (savedQuality && (VALID_QUALITIES as readonly string[]).includes(savedQuality)) {
+        setQuality(savedQuality as NonNullable<ResolveOptions['videoQuality']>);
+      }
+      const savedMode = window.localStorage.getItem(MODE_STORAGE_KEY);
+      if (savedMode && (VALID_MODES as readonly string[]).includes(savedMode)) {
+        setDownloadMode(savedMode as NonNullable<ResolveOptions['downloadMode']>);
+      }
+    } catch {
+      // Storage may be unavailable in private browsing or restricted contexts.
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -82,7 +111,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     return () => clearInterval(timer);
   }, [result]);
 
-  const detected = identify(url);
+  const detected = identify(url, t);
   const primaryFormat = result?.formats[0];
   const expiresAt = primaryFormat?.expiresAt ?? '';
   const secondsLeft = result && expiresAt ? Math.max(0, Math.ceil((Date.parse(expiresAt) - now) / 1000)) : 0;
@@ -107,6 +136,24 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
         ? 'original'
         : detected.platform;
 
+  function updateQuality(next: NonNullable<ResolveOptions['videoQuality']>) {
+    setQuality(next);
+    try {
+      window.localStorage.setItem(QUALITY_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors.
+    }
+  }
+
+  function updateMode(next: NonNullable<ResolveOptions['downloadMode']>) {
+    setDownloadMode(next);
+    try {
+      window.localStorage.setItem(MODE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors.
+    }
+  }
+
   function change(value: string) {
     activeReqRef.current?.abort();
     setUrl(value);
@@ -115,8 +162,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     setError('');
   }
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
+  async function runResolve() {
     const trimmed = url.trim();
     if (busy || !trimmed) return;
     activeReqRef.current?.abort();
@@ -175,6 +221,17 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
         setBusy(false);
       }
     }
+  }
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    void runResolve();
+  }
+
+  function retrySubmit() {
+    if (busy || !url.trim()) return;
+    trackEvent('retry_clicked', { platform: detected.platform, locale });
+    void runResolve();
   }
 
   async function paste() {
@@ -241,19 +298,19 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
               <select
                 aria-label={t.qualityBest}
                 value={quality}
-                onChange={e => setQuality(e.target.value as NonNullable<ResolveOptions['videoQuality']>)}
+                onChange={e => updateQuality(e.target.value as NonNullable<ResolveOptions['videoQuality']>)}
                 disabled={busy || downloadMode === 'audio'}
               >
                 <option value="max">{t.qualityBest}</option>
-                <option value="1080">1080p</option>
-                <option value="720">720p</option>
-                <option value="480">480p</option>
-                <option value="360">360p</option>
+                <option value="1080">{t.upToPrefix} 1080p</option>
+                <option value="720">{t.upToPrefix} 720p</option>
+                <option value="480">{t.upToPrefix} 480p</option>
+                <option value="360">{t.upToPrefix} 360p</option>
               </select>
               <select
                 aria-label={t.modeAuto}
                 value={downloadMode}
-                onChange={e => setDownloadMode(e.target.value as NonNullable<ResolveOptions['downloadMode']>)}
+                onChange={e => updateMode(e.target.value as NonNullable<ResolveOptions['downloadMode']>)}
                 disabled={busy}
               >
                 <option value="auto">{t.modeAuto}</option>
@@ -267,10 +324,19 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
           {busy && <p className="message loading">{t.loadingMsg}</p>}
           {error && (
             <div className="message error" role="alert">
-              <AlertIcon size={17} />
-              <span>
-                <strong>{t.errorPrefix}</strong> {error}
-              </span>
+              <div className="error-content">
+                <AlertIcon size={17} />
+                <span>
+                  <strong>{t.errorPrefix}</strong> {error}
+                </span>
+              </div>
+              {url.trim() && !busy && (
+                <div className="error-actions">
+                  <button type="button" className="retry-btn" onClick={() => retrySubmit()}>
+                    {t.retryBtn}
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -354,9 +420,22 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                     ? ` · ${(primaryFormat.bytes / 1024).toFixed(1)} KB`
                     : ''}
                 </p>
-                <p className="result-expiry" aria-live="off">
-                  {secondsLeft > 0 ? `${t.expiresPrefix} ${secondsLeft}s` : t.expiredMsg}
-                </p>
+                {secondsLeft > 0 ? (
+                  <p className="result-expiry" aria-live="off">
+                    {`${t.expiresPrefix} ${secondsLeft}s`}
+                  </p>
+                ) : (
+                  <div className="result-expiry-row">
+                    <p className="result-expiry" aria-live="off">
+                      {t.expiredMsg}
+                    </p>
+                    {url.trim() && !busy && (
+                      <button type="button" className="retry-btn" onClick={() => retrySubmit()}>
+                        {t.refreshLinkBtn}
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 {result.items && result.items.length > 1 && (
                   <fieldset className="picker-strip" aria-label={t.supportedPlatformsTitle}>

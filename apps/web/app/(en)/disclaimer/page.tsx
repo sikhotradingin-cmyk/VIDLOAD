@@ -14,7 +14,7 @@ export default function DisclaimerPage() {
     <>
       <SiteHeader />
       <main id="main" className="wrap doc-page">
-        <p className="eyebrow">DISCLAIMER (DRAFT)</p>
+        <p className="eyebrow">DISCLAIMER</p>
         <h1>Clear independence &amp; responsibility.</h1>
         <p>
           VIDLOAD is an independent utility project and is not affiliated with, endorsed by, or sponsored by Meta

@@ -1,0 +1,52 @@
+# VIDLOAD.IN All-in-One Caddyfile (Automatic Let's Encrypt HTTPS)
+# Copy to ./Caddyfile on the VPS after pointing DNS A/AAAA records for vidload.in and www.vidload.in.
+#
+# Security rules:
+# - Cobalt (:9000) is NEVER exposed through Caddy.
+# - Internal diagnostics endpoints are blocked externally (403).
+# - www.vidload.in permanently redirects (308) to the canonical apex https://vidload.in.
+
+www.vidload.in {
+  redir https://vidload.in{uri} 308
+}
+
+vidload.in {
+  encode zstd gzip
+
+  header {
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "no-referrer"
+    X-Frame-Options "DENY"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    -Server
+  }
+
+  # Never expose internal Cobalt routes or loopback diagnostics
+  @blocked path /cobalt /cobalt/* /health/diagnostics /api/health/diagnostics
+  respond @blocked 403
+
+  # Route /api/* directly to Fastify API container on internal network
+  handle_path /api/* {
+    header X-Robots-Tag "noindex, nofollow"
+    reverse_proxy api:4000 {
+      header_up X-Real-IP {remote_host}
+      header_up X-Forwarded-For {remote_host}
+      header_up X-Forwarded-Proto {scheme}
+    }
+  }
+
+  # Route all frontend pages and assets to Next.js Web container
+  handle {
+    reverse_proxy web:3000 {
+      header_up X-Real-IP {remote_host}
+      header_up X-Forwarded-For {remote_host}
+      header_up X-Forwarded-Proto {scheme}
+    }
+  }
+
+  log {
+    output stdout
+    format json
+  }
+}

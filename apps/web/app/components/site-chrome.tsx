@@ -13,7 +13,7 @@ export function SiteHeader({ locale = 'en', tool = 'home' }: { locale?: Locale; 
   return (
     <>
       <a className="skip" href="#main">
-        Skip to content
+        {t.skipToContent}
       </a>
       <div className="site-header-wrap">
         <header className="header wrap">
@@ -79,14 +79,14 @@ export function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
           <p>{t.footerTagline}</p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
-          <Link href="/about/">About</Link>
-          <Link href="/contact/">Contact</Link>
-          <Link href="/faq/">FAQ</Link>
-          <Link href="/privacy-policy/">Privacy</Link>
-          <Link href="/terms-of-service/">Terms</Link>
-          <Link href="/copyright/">Copyright</Link>
-          <Link href="/disclaimer/">Disclaimer</Link>
-          <Link href="/youtube-creator-download-guide/">YouTube Guide</Link>
+          <Link href="/about/">{t.footerAbout}</Link>
+          <Link href="/contact/">{t.footerContact}</Link>
+          <Link href="/faq/">{t.footerFaq}</Link>
+          <Link href="/privacy-policy/">{t.footerPrivacy}</Link>
+          <Link href="/terms-of-service/">{t.footerTerms}</Link>
+          <Link href="/copyright/">{t.footerCopyright}</Link>
+          <Link href="/disclaimer/">{t.footerDisclaimer}</Link>
+          <Link href={getToolHref('youtube-guide', locale)}>{t.footerYtGuide}</Link>
         </nav>
         <span className="footer-note">{t.footerNote}</span>
       </footer>

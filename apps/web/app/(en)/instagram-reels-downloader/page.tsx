@@ -8,6 +8,21 @@ export const metadata: Metadata = {
   description: TRANSLATIONS.en.toolTitles['instagram-reels'].metaDesc,
   alternates: { canonical: '/instagram-reels-downloader/', languages: buildHreflangAlternates('instagram-reels', SITE_URL) },
   robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
+  openGraph: {
+    title: TRANSLATIONS.en.toolTitles['instagram-reels'].metaTitle,
+    description: TRANSLATIONS.en.toolTitles['instagram-reels'].metaDesc,
+    url: `${SITE_URL}/instagram-reels-downloader/`,
+    siteName: 'VIDLOAD',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VIDLOAD — Online Video & Media Downloader' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TRANSLATIONS.en.toolTitles['instagram-reels'].metaTitle,
+    description: TRANSLATIONS.en.toolTitles['instagram-reels'].metaDesc,
+    images: ['/og-image.png'],
+  },
 };
 
 export default function Page() {

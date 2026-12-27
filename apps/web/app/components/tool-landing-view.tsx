@@ -219,28 +219,28 @@ export function ToolLandingView({
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('instagram-reels', locale)}>
                   <InstagramIcon size={20} />
-                  <span>Instagram (Reels, Video, Photo &amp; Carousels)</span>
+                  <span>{t.platformIgDesc}</span>
                 </Link>
                 <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('facebook-video', locale)}>
                   <FacebookIcon size={20} />
-                  <span>Facebook (Videos &amp; Reels)</span>
+                  <span>{t.platformFbDesc}</span>
                 </Link>
                 <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('snapchat-video', locale)}>
                   <SnapchatIcon size={20} />
-                  <span>Snapchat (Spotlight &amp; Public Stories)</span>
+                  <span>{t.platformSnapDesc}</span>
                 </Link>
                 <span className="status-chip status-pending">{t.statusPending}</span>
               </li>
               <li className="platform-row">
                 <Link className="platform-row-link" href={getToolHref('youtube-guide', locale)}>
                   <YouTubeIcon size={20} />
-                  <span>YouTube</span>
+                  <span>{t.platformYtDesc}</span>
                 </Link>
                 <span className="status-chip status-guide">{t.ytGuideBadge}</span>
               </li>

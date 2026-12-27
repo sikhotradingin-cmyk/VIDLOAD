@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: 'How can I download my own Instagram Reel?',
-    a: 'Copy your Reel link from Instagram, paste it into VIDLOAD’s Instagram Reels Downloader, confirm permission, preview the resolved video, and save the available MP4 format.',
+    a: 'Copy your Reel link from Instagram, paste it into VIDLOAD’s Instagram Reels Downloader, preview the resolved video, and save an available MP4 format.',
   },
   {
     q: 'Does VIDLOAD require login or my social password?',
@@ -21,11 +21,11 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Does VIDLOAD support mobile devices?',
-    a: 'Yes. The interface is mobile-first with touch-friendly paste, preview, and download controls tested on Pixel 7 Chromium.',
+    a: 'Yes. The interface is mobile-first with touch-friendly paste, preview, and download controls designed for modern phone and desktop browsers.',
   },
   {
     q: 'Why is a video unavailable or rejected?',
-    a: 'Private posts, expired stories, region locks, licensed audio restrictions, or upstream anti-bot limits can legitimately block resolution.',
+    a: 'Private posts, expired stories, region locks, licensed audio restrictions, or platform limits can legitimately block resolution.',
   },
   {
     q: 'What video formats are supported?',
@@ -33,7 +33,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Are downloaded files stored permanently by VIDLOAD?',
-    a: 'No. Download grants expire after 90 seconds (60 seconds for the local sample) and streams are not archived.',
+    a: 'No. Signed download grants expire automatically after 90 seconds and streams are not archived.',
   },
   {
     q: 'How do I download my own YouTube videos?',

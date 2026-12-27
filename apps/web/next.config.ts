@@ -50,6 +50,16 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.vidload.in' }],
+        destination: 'https://vidload.in/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     if (!apiOrigin) return [];
     // Run beforeFiles when an active API origin is configured (local Fastify :4000, or explicit Vercel opt-in).

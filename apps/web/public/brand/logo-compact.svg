@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 48" width="206" height="48" role="img" aria-label="VIDLOAD">
+  <title>VIDLOAD</title>
+  <rect x="0" y="0" width="48" height="48" rx="13.5" fill="#4F46E5"/>
+  <path d="M14.25 15.75L24 34.5L33.75 15.75M24 12.75V25.5" fill="none" stroke="#FFFFFF" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="33.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.8" fill="#0F172A">VIDLOAD</text>
+</svg>

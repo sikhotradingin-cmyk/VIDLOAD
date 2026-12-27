@@ -29,7 +29,7 @@
   --success-soft: #ECFDF5;
   --warning: #B45309;
   --warning-soft: #FFFBEB;
-  --error: #DC2626;
+  --error: #B91C1C;
   --error-soft: #FEF2F2;
   --error-border: #FECACA;
 
@@ -49,6 +49,39 @@
   color: var(--ink-primary);
   background: var(--bg-canvas);
   font-synthesis: none;
+}
+
+/* Optional dark theme foundation — default remains light :root above */
+[data-theme="dark"] {
+  /* 60% Dominant: deep calm slate canvas & elevated surface */
+  --bg-canvas: #0B1120;
+  --bg-surface: #0F172A;
+
+  /* 30% Secondary: crisp hierarchy, muted borders & subtle surfaces */
+  --bg-subtle: #1E293B;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+  --border-subtle: #1E293B;
+  --border-strong: #334155;
+
+  /* 10% Accent: accessible light indigo for both fills (with dark ink) and text */
+  --accent: #818CF8;
+  --accent-hover: #A5B4FC;
+  --accent-soft: rgba(99, 102, 241, 0.18);
+  --accent-ink: #0B1120;
+  --focus-ring: rgba(129, 140, 248, 0.42);
+
+  /* Semantic feedback */
+  --success: #34D399;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --error: #F87171;
+  --error-soft: rgba(239, 68, 68, 0.14);
+  --error-border: rgba(248, 113, 113, 0.35);
+
+  --shadow-tool: 0 1px 2px rgba(2, 6, 23, 0.5), 0 12px 28px -12px rgba(2, 6, 23, 0.65);
 }
 
 * { box-sizing: border-box; }
@@ -493,6 +526,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--error);
   border-top-color: var(--error-border);
 }
+.error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.retry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-border);
+  background: var(--bg-surface);
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.retry-btn:hover:not(:disabled) {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
 .result {
   display: grid;
   grid-template-columns: minmax(200px, 300px) 1fr;
@@ -517,7 +583,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .preview-video {
   width: 100%;
-  max-height: 320px;
+  max-height: min(62vh, 420px);
+  object-fit: contain;
   border-radius: var(--radius-md);
   background: #0F172A;
 }
@@ -552,10 +619,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--ink-secondary);
   margin: 0;
 }
+.result-expiry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
 .result-expiry {
   font-size: 12px;
   color: var(--ink-muted);
   margin: 0;
+}
+.result-expiry-row .retry-btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12px;
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+.result-expiry-row .retry-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 .picker-strip {
   display: flex;
@@ -679,7 +764,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   padding: 48px 0;
 }
 .section-plain {
-  padding: 48px 0;
+  padding-block: 48px;
+}
+.section-plain.wrap {
+  padding-inline: 24px;
 }
 .eyebrow {
   font-size: 11px;
@@ -919,14 +1007,19 @@ h3 {
   .steps article { padding-inline-start: 44px; position: relative; }
   .step-number { position: absolute; inset-inline-start: 0; top: 0; }
   .steps h3 { margin-top: 4px; }
-  .platform-row { flex-wrap: wrap; gap: 8px; }
+  .platform-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
   .footer-note { margin-inline-start: 0; flex-basis: 100%; }
-  .section-band, .section-plain { padding: 36px 0; }
+  .section-band, .section-plain { padding-block: 36px; }
+  .section-plain.wrap { padding-inline: 16px; }
   .guide-card { padding: 18px; }
 }
 
 @media (max-width: 360px) {
-  .wrap { padding-inline: 12px; }
+  .wrap, .section-plain.wrap { padding-inline: 12px; }
   .brand-dot { display: none; }
   .paste-text { display: none; }
 }

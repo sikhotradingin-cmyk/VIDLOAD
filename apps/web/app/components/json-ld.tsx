@@ -12,7 +12,7 @@ export function organizationSchema(siteUrl: string) {
     '@type': 'Organization',
     name: 'VIDLOAD',
     url: `${siteUrl}/`,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/android-chrome-512x512.png`,
   };
 }
 

@@ -35,12 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'VIDLOAD',
       type: 'website',
       locale: t.htmlLang,
-      images: [{ url: '/icon.svg', width: 32, height: 32, alt: 'VIDLOAD logo' }],
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VIDLOAD — Online Video & Media Downloader' }],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: t.metaTitle,
       description: t.metaDesc,
+      images: ['/og-image.png'],
     },
   };
 }

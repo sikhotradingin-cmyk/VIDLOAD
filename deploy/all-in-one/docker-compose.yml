@@ -1,0 +1,195 @@
+# VIDLOAD.IN All-in-One Production Stack (Single VPS)
+# Services: Caddy (TLS reverse proxy) -> Next.js Web (:3000) + Fastify API (:4000) -> Private Cobalt 11.7.1 (:9000)
+#
+# Security guarantees:
+# - Only Caddy publishes ports 80 and 443 to the host.
+# - Cobalt has NO published host ports and sits solely on the internal `vidload_internal` Docker network.
+# - API and Web are reachable only through Caddy on the `vidload_internal` network.
+# - All containers enforce memory/CPU limits, restart policies, and bounded JSON log rotation.
+#
+# DO NOT start with placeholder values in .env.all-in-one or keys.json.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: vidload-caddy
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - vidload_edge
+      - vidload_internal
+    mem_limit: 256m
+    cpus: "0.5"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2019/config/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  web:
+    # Override WEB_IMAGE with a signed, pre-built registry image when using CI builds.
+    image: ${WEB_IMAGE:-node:24-slim}
+    container_name: vidload-web
+    restart: unless-stopped
+    working_dir: /app
+    command: ["npm", "run", "start", "--workspace", "@vidload/web", "--", "--hostname", "0.0.0.0", "--port", "3000"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ${VIDLOAD_APP_DIR:-../..}:/app:ro
+      - web_next_cache:/app/apps/web/.next/cache
+    env_file:
+      - .env.all-in-one
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      VIDLOAD_API_ORIGIN: "http://api:4000"
+      VIDLOAD_EXTERNAL_API_ENABLED: "false"
+      NEXT_PUBLIC_SITE_URL: "${SITE_URL:-https://vidload.in}"
+      NEXT_PUBLIC_ALLOW_INDEXING: "${NEXT_PUBLIC_ALLOW_INDEXING:-false}"
+    networks:
+      - vidload_internal
+    mem_limit: 768m
+    cpus: "1.0"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+  api:
+    # Override API_IMAGE with a signed, pre-built registry image when using CI builds.
+    image: ${API_IMAGE:-node:24-slim}
+    container_name: vidload-api
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "./node_modules/tsx/dist/cli.mjs", "apps/api/src/vercel.ts"]
+    depends_on:
+      cobalt:
+        condition: service_healthy
+    volumes:
+      - ${VIDLOAD_APP_DIR:-../..}:/app:ro
+    env_file:
+      - .env.all-in-one
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      COBALT_ENABLED: "${COBALT_ENABLED:-false}"
+      COBALT_URL: "http://cobalt:9000"
+      COBALT_API_KEY: "${COBALT_API_KEY:-}"
+      COBALT_DIRECT_REDIRECT: "${COBALT_DIRECT_REDIRECT:-false}"
+      COBALT_ALLOWED_PLATFORMS: "${COBALT_ALLOWED_PLATFORMS:-instagram,facebook,snapchat}"
+      COBALT_TIMEOUT_MS: "${COBALT_TIMEOUT_MS:-20000}"
+      MAX_STREAM_BYTES: "${MAX_STREAM_BYTES:-104857600}"
+      VIDLOAD_DELIVERY_SECRET: "${VIDLOAD_DELIVERY_SECRET:-}"
+      ALLOWED_ORIGIN: "${SITE_URL:-https://vidload.in}"
+    networks:
+      - vidload_internal
+      - vidload_edge
+    mem_limit: 512m
+    cpus: "0.75"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  cobalt:
+    # Immutable pinned official release digest (imputnet/cobalt:11 / API 11.7.1).
+    # NEVER publish port 9000 to the host or internet.
+    image: ghcr.io/imputnet/cobalt@sha256:28540f81d2cffbd9d089c08438e39a7689a7cee7e9a5b0f60de93a22d19f5dbe
+    container_name: vidload-cobalt
+    init: true
+    read_only: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    mem_limit: 1g
+    cpus: "1.5"
+    volumes:
+      - ./keys.json:/keys.json:ro
+    environment:
+      API_URL: "http://cobalt:9000/"
+      API_PORT: "9000"
+      API_AUTH_REQUIRED: "1"
+      API_KEY_URL: "file:///keys.json"
+      CORS_WILDCARD: "0"
+      CORS_URL: "${SITE_URL:-https://vidload.in}"
+      RATELIMIT_WINDOW: "60"
+      RATELIMIT_MAX: "30"
+      TUNNEL_LIFESPAN: "90"
+      DURATION_LIMIT: "1800"
+    networks:
+      - vidload_internal
+      - vidload_edge
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:9000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  vidload_edge:
+    driver: bridge
+  vidload_internal:
+    driver: bridge
+    internal: true
+
+volumes:
+  caddy_data:
+  caddy_config:
+  web_next_cache:

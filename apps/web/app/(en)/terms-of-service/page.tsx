@@ -4,7 +4,7 @@ import { ALLOW_INDEXING } from '../../lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Open-Source Notices — VIDLOAD',
-  description: 'Terms of service template and AGPL-3.0 open-source license notice for VIDLOAD.',
+  description: 'Terms of service and AGPL-3.0 open-source license notice for VIDLOAD.',
   alternates: { canonical: '/terms-of-service/' },
   robots: { index: ALLOW_INDEXING, follow: ALLOW_INDEXING },
 };
@@ -14,11 +14,11 @@ export default function TermsOfServicePage() {
     <>
       <SiteHeader />
       <main id="main" className="wrap doc-page">
-        <p className="eyebrow">TERMS OF SERVICE &amp; LICENSES (DRAFT)</p>
+        <p className="eyebrow">TERMS OF SERVICE &amp; LICENSES</p>
         <h1>Permitted use and license notices.</h1>
         <p>
-          This draft requires legal review before public launch. By using VIDLOAD, you confirm you own or have explicit
-          permission to access and save the media you submit.
+          By using VIDLOAD, you confirm you own or have explicit permission to access and save the media you submit.
+          Final legal review for applicable jurisdictions will be completed prior to public launch.
         </p>
         <h2>Prohibited uses</h2>
         <ul>
