@@ -1,11 +1,11 @@
 # VIDLOAD.IN — Authoritative Current Status (Project Titan V10.0)
 
-- **Last Updated:** `2026-12-27` (IST)
+- **Last Updated:** `2027-01-02` (IST)
 - **Live Production URL:** `https://vidload.in`
-- **Deployed Code Commit:** `5adc52aee61a07ccd40b066c928ca1e9460d38c5` (`5adc52a`)
-- **Rollback Checkpoint Tag:** `checkpoint-v10-start` → `b09adcad1c7e7ab073a2fb6e210e786f461cfe82`
+- **Deployed Code Commit:** `cd0ce4f2aa86bd78fb30d6ddf391037caf8fdd87` (`cd0ce4f` — V11 Client-Side Media Processing merged from `feature/vidload-v11-client-processing` `98aad4e`)
+- **Rollback Checkpoint Tag:** `checkpoint-v11-start` → `70d0b08cb0485ecf14b85f1170024cff976e8eaa` (previous V10.0 live state; V8 rollback tag `checkpoint-v10-start` at `b09adca` preserved)
 - **Repository:** `https://github.com/sikhotradingin-cmyk/VIDLOAD` (branch `main`)
-- **Release Verdict:** **CONDITIONAL — NOT FULLY OPERATIONAL** (`DEF-V10-001` P0: live social media downloads remain `BLOCKED` pending an approved persistent Cobalt VPS and permitted public test URLs.)
+- **Release Verdict:** **CONDITIONAL — CLIENT-FIRST V11 LIVE, SOCIAL BACKEND BLOCKED** (Mode 1 Direct Source & Mode 2 On-Device Studio live with `\$0` new infrastructure and `0 B` Vercel video proxying; Instagram/Facebook/Snapchat link resolution remains `BLOCKED` pending an approved Cobalt VPS and permitted public test URLs.)
 
 ## Current Live Architecture & Health (`https://vidload.in/api/health/`)
 - **Hosting:** Vercel (`apps/web` Next.js `16.5.3` App Router + built-in Node.js `/api/*` handlers)

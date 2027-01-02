@@ -23,6 +23,14 @@
 | `MEDIA_PROXY_ENABLED` | `false` | Block `/api/v1/stream/[id]` proxy route |
 | `NEXT_PUBLIC_FFMPEG_CORE_URL` | `cdn.jsdelivr.net/.../@ffmpeg/core@0.12.10/dist/esm` | Optional self-hosted WASM core override |
 
+## Live Production Verification (`https://vidload.in`, commit `cd0ce4f2aa86bd78fb30d6ddf391037caf8fdd87`)
+- **Preview branch pushed:** `origin/feature/vidload-v11-client-processing` (`98aad4e`)
+- **Merged & deployed to `main`:** `cd0ce4f2aa86bd78fb30d6ddf391037caf8fdd87` (live in ~22s)
+- **Live `/api/health/` flags:** `{"directDownloadEnabled":true,"clientProcessingEnabled":true,"serverProcessingEnabled":false,"paidApiEnabled":false,"mediaProxyEnabled":false}`
+- **Live HTTP checks:** `http://vidload.in/` `308`, `https://www.vidload.in/` `308`, `/` `200`, `/api/health/` `200`, `/api/v1/stream/s/?...` **`403 MEDIA_PROXY_DISABLED`**, `POST /api/v1/resolve/` IG Reel `422 INTEGRATION_BLOCKED`, `/vendor/ffmpeg/ffmpeg.js` `200`, `/vendor/ffmpeg/814.ffmpeg.js` `200`, `/favicon.ico` `200`, `/manifest.webmanifest` `200`, `/og-image.png` `200`.
+- **Live CSP:** `'wasm-unsafe-eval'`, `worker-src 'self' blob:`, **no global COOP/COEP header**.
+- **Live Lighthouse `13.9.1`:** Desktop `100/100/100/66` (`LCP 274ms`, `CLS 0`, `TBT 1ms`); Mobile `98/100/100/66` (`LCP 959ms`, `CLS 0`, `TBT 164ms`). Only failing SEO audit is `is-crawlable` (intentional staging `noindex`).
+
 ## Rollback Procedure
 If any regression appears on `https://vidload.in`:
 1. Revert merge commit on `main` (`git revert -m 1 <merge-sha>`) and push `origin main`, OR

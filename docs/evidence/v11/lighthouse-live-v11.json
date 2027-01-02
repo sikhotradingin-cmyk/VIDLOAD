@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2027-01-02T08:20:52.288Z",
+  "baseUrl": "https://vidload.in",
+  "runs": {
+    "desktop": {
+      "lighthouseVersion": "13.9.1",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 274,
+      "cls": 0,
+      "tbtMs": 1
+    },
+    "mobile": {
+      "lighthouseVersion": "13.9.1",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 959,
+      "cls": 0,
+      "tbtMs": 164
+    }
+  }
+}

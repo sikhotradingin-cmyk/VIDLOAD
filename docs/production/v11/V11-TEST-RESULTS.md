@@ -41,5 +41,10 @@
 - **Firefox / Desktop Edge / WebKit:** **NOT TESTED**
 - **Live CDN FFmpeg.wasm transcode execution:** **NOT TESTED** in automated CI/sandbox (requires real user click downloading `@ffmpeg/core@0.12.10` WASM from CDN).
 
-## 7. Security Audit & Clean-Room Linux Build
-- See `docs/evidence/v11/npm-audit-v11.json` and `docs/evidence/v11/linux-build-v11.txt` (updated after active Docker build finishes).
+## 7. Security Audit, Clean-Room Linux Build & Live Production Verification
+- **Security Audit (`docs/evidence/v11/npm-audit-v11.json`):** **`0` vulnerabilities** across `302` dependencies (`critical: 0`, `high: 0`, `moderate: 0`, `low: 0`, `info: 0`).
+- **Clean-Room Linux Build (`docs/evidence/v11/linux-build-v11.txt`):** Docker `node:24-slim` — **Build 1** (full `npm ci` + `VERCEL=1 npm run build`) AND **Build 2** (filtered `@vidload/web` `npm ci` + `VERCEL=1 npm run build --workspace=@vidload/web`) both exited `0`.
+- **Live Production Verification (`docs/evidence/v11/live-audit-v11.json`, `lighthouse-live-v11.json`):**
+  - `https://vidload.in/` verified live on `cd0ce4f` (`0` initial FFmpeg requests desktop & mobile, `liveDirectSourceZeroApi: true`, `preload: "none"`, `/ar/` RTL `0px` overflow, `/youtube-creator-download-guide/` studio ready, `403` on `/api/v1/stream/`, `308` on `http://` & `www`).
+  - Live Lighthouse `13.9.1`: Desktop **`100/100/100/66`** (`LCP 274ms`, `CLS 0`, `TBT 1ms`); Mobile **`98/100/100/66`** (`LCP 959ms`, `CLS 0`, `TBT 164ms`).
+  - Live screenshots inspected: `live-v11-desktop.png`, `live-v11-mobile.png`, `live-v11-studio.png`.

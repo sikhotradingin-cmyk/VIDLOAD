@@ -1,0 +1,170 @@
+{
+  "checkedAt": "2027-01-02T08:20:38.803Z",
+  "base": "https://vidload.in",
+  "healthFlags": {
+    "directDownloadEnabled": true,
+    "clientProcessingEnabled": true,
+    "serverProcessingEnabled": false,
+    "paidApiEnabled": false,
+    "mediaProxyEnabled": false
+  },
+  "http": {
+    "httpRedirect": {
+      "status": 308,
+      "contentType": "text/plain",
+      "location": "https://vidload.in/",
+      "bytes": 14
+    },
+    "wwwRedirect": {
+      "status": 308,
+      "contentType": "text/plain",
+      "location": "https://vidload.in/",
+      "bytes": 15
+    },
+    "home": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "location": null,
+      "bytes": 62300,
+      "hasWasmCsp": true,
+      "hasBlobWorkerCsp": true,
+      "hasCoep": false
+    },
+    "health": {
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "location": null,
+      "bytes": 1249,
+      "requestId": "56aa781b-028",
+      "body": {
+        "status": "ok",
+        "mode": "vercel-nextjs-fail-closed",
+        "productionReady": false,
+        "verifiedMedia": false,
+        "requestId": "56aa781b-028",
+        "liveness": {
+          "ok": true,
+          "checkedAt": "2027-01-02T08:20:26.361Z"
+        },
+        "readiness": {
+          "ok": false,
+          "mode": "vercel-nextjs-fail-closed"
+        },
+        "providers": [
+          {
+            "platform": "instagram",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Social link resolution requires an active backend server, which is disabled on this deployment.",
+            "checkedAt": "2027-01-02T08:20:26.361Z"
+          },
+          {
+            "platform": "facebook",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Social link resolution requires an active backend server, which is disabled on this deployment.",
+            "checkedAt": "2027-01-02T08:20:26.361Z"
+          },
+          {
+            "platform": "snapchat",
+            "status": "blocked",
+            "verified": false,
+            "reason": "Social link resolution requires an active backend server, which is disabled on this deployment.",
+            "checkedAt": "2027-01-02T08:20:26.361Z"
+          },
+          {
+            "platform": "youtube",
+            "status": "unsupported",
+            "verified": false,
+            "reason": "Use YouTube Studio or Google Takeout for your own uploads.",
+            "checkedAt": "2027-01-02T08:20:26.361Z"
+          }
+        ],
+        "flags": {
+          "directDownloadEnabled": true,
+          "clientProcessingEnabled": true,
+          "serverProcessingEnabled": false,
+          "paidApiEnabled": false,
+          "mediaProxyEnabled": false
+        },
+        "cobalt": {
+          "configured": false,
+          "reachable": false
+        }
+      }
+    },
+    "streamBlocked": {
+      "status": 403,
+      "contentType": "application/json; charset=utf-8",
+      "location": null,
+      "bytes": 134,
+      "requestId": "57a5d480-193",
+      "body": {
+        "error": {
+          "code": "MEDIA_PROXY_DISABLED",
+          "message": "Server media proxying is disabled on this deployment.",
+          "requestId": "57a5d480-193"
+        }
+      }
+    },
+    "resolveIg": {
+      "status": 422,
+      "contentType": "application/json; charset=utf-8",
+      "location": null,
+      "bytes": 149,
+      "requestId": "a84eb388-3d4",
+      "body": {
+        "error": {
+          "code": "INTEGRATION_BLOCKED",
+          "message": "Server-side social link resolution is not enabled on this deployment.",
+          "requestId": "a84eb388-3d4"
+        }
+      }
+    },
+    "ffmpegJs": {
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "location": null,
+      "bytes": 4385
+    },
+    "ffmpegWorkerChunk": {
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "location": null,
+      "bytes": 3138
+    },
+    "faviconIco": {
+      "status": 200,
+      "contentType": "image/vnd.microsoft.icon",
+      "location": null,
+      "bytes": 2626
+    },
+    "manifest": {
+      "status": 200,
+      "contentType": "application/manifest+json; charset=utf-8",
+      "location": null,
+      "bytes": 582
+    },
+    "ogImage": {
+      "status": 200,
+      "contentType": "image/png",
+      "location": null,
+      "bytes": 82263
+    }
+  },
+  "browser": {
+    "desktopInitialFfmpegRequests": 0,
+    "desktopHasStudioToggle": true,
+    "desktopStudioOverflow": 0,
+    "liveDirectSourceZeroApi": true,
+    "liveDirectVideoPreload": "none",
+    "arRtl": {
+      "lang": "ar",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    "ytGuideHasFileInput": true,
+    "mobileInitialFfmpegRequests": 0,
+    "mobileOverflow": 0
+  }
+}
