@@ -1,0 +1,225 @@
+{
+  "executedAt": "2027-01-02T08:39:28.514Z",
+  "services": {
+    "cobalt": {
+      "status": 200,
+      "version": "11.7.1",
+      "commit": "a636575b09de1fc55d9b8cd98cac88f5f2f16b42",
+      "servicesCount": 21,
+      "services": [
+        "bilibili",
+        "bluesky",
+        "dailymotion",
+        "facebook",
+        "instagram",
+        "loom",
+        "ok",
+        "pinterest",
+        "newgrounds",
+        "reddit",
+        "rutube",
+        "snapchat",
+        "soundcloud",
+        "streamable",
+        "tiktok",
+        "tumblr",
+        "twitch clips",
+        "twitter",
+        "vimeo",
+        "vk",
+        "youtube"
+      ]
+    },
+    "cobaltDockerStats": "vidload-cobalt|0.00%|68.99MiB / 1GiB",
+    "healthCheckOutput": "[OK] Next.js Web (http://127.0.0.1:3000/) HTTP 200 (49.91 ms)\n[OK] Fastify API Health (http://127.0.0.1:4000/health) HTTP 200 (14.15 ms) mode=local-mvp-cobalt cobaltReachable=true\n[OK] Fastify Diagnostics (http://127.0.0.1:4000/health/diagnostics) HTTP 200 (3.92 ms) requests=0 cacheHits=0 streamBytes=0\n[OK] Cobalt Engine (http://127.0.0.1:9000/) HTTP 200 (30.89 ms) version=11.7.1 services=21 commit=a636575",
+    "healthCheckExit": 0
+  },
+  "cobaltProbes": {
+    "unauthenticated": {
+      "status": 400,
+      "body": {
+        "status": "error",
+        "error": {
+          "code": "error.api.auth.key.missing"
+        }
+      }
+    },
+    "authenticatedInvalidUrl": {
+      "status": 400,
+      "body": {
+        "status": "error",
+        "error": {
+          "code": "error.api.auth.key.ua_not_allowed"
+        }
+      }
+    },
+    "instagramSynthetic": {
+      "status": 400,
+      "latencyMs": 10,
+      "body": {
+        "status": "error",
+        "error": {
+          "code": "error.api.auth.key.ua_not_allowed"
+        }
+      }
+    },
+    "facebookSynthetic": {
+      "status": 400,
+      "latencyMs": 15,
+      "body": {
+        "status": "error",
+        "error": {
+          "code": "error.api.auth.key.ua_not_allowed"
+        }
+      }
+    },
+    "snapchatSynthetic": {
+      "status": 400,
+      "latencyMs": 4,
+      "body": {
+        "status": "error",
+        "error": {
+          "code": "error.api.auth.key.ua_not_allowed"
+        }
+      }
+    }
+  },
+  "fastifyProbes": {
+    "originalFixture": {
+      "status": 200,
+      "method": "direct-signed",
+      "downloadUrl": "http://127.0.0.1:4001/delivery/original.mp4?expires=1798879317943&sig=ff70e8a4e7f94da2b27fbe079f26cd0cda71d0f9e2c898f9313671772de87925",
+      "bytes": 22357
+    }
+  },
+  "nextjsProbes": {
+    "originalFixture": {
+      "status": 200,
+      "downloadUrl": "http://127.0.0.1:4001/delivery/original.mp4?expires=1798879317970&sig=454fc47de08c5bd99f892467638c5dc35847e168a1f17d086fdc1b5d81a8b079",
+      "isSameOriginRelative": false
+    },
+    "originalDownload": {
+      "status": 200,
+      "contentType": "video/mp4",
+      "bytes": 22357,
+      "isHtml": false
+    },
+    "instagramSynthetic": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "UNAVAILABLE_MEDIA",
+          "message": "No downloadable media was found for this link. It may be removed, restricted, or temporarily unavailable.",
+          "requestId": "510d2531-673"
+        }
+      }
+    },
+    "facebookSynthetic": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "UNAVAILABLE_MEDIA",
+          "message": "No downloadable media was found for this link. It may be removed, restricted, or temporarily unavailable.",
+          "requestId": "a0d6ff84-24a"
+        }
+      }
+    },
+    "snapchatSynthetic": {
+      "status": 502,
+      "body": {
+        "error": {
+          "code": "PROVIDER_FAILURE",
+          "message": "The upstream platform did not return media for this link right now.",
+          "requestId": "d978d1f7-245"
+        }
+      }
+    }
+  },
+  "browserCorsProof": {
+    "blocked": true,
+    "errorName": "TypeError",
+    "errorMessage": "Failed to fetch"
+  },
+  "ffmpegRealOps": {
+    "remuxMp4": {
+      "suggestedFilename": "original.mp4",
+      "bytes": 22357,
+      "isHtml": false,
+      "durationMs": 2956,
+      "previewReadyState": {
+        "readyState": 1,
+        "duration": 2,
+        "videoWidth": 640,
+        "videoHeight": 360
+      },
+      "probe": {
+        "duration": "00:00:02.00",
+        "videoStream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 7 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+        "audioStream": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 69 kb/s (default)",
+        "hasVideo": true,
+        "hasAudio": true
+      }
+    },
+    "extractAudioM4a": {
+      "suggestedFilename": "original.m4a",
+      "bytes": 18765,
+      "isHtml": false,
+      "durationMs": 120,
+      "previewReadyState": null,
+      "probe": {
+        "duration": "00:00:02.00",
+        "videoStream": null,
+        "audioStream": "Stream #0:0[0x1](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 69 kb/s (default)",
+        "hasVideo": false,
+        "hasAudio": true
+      }
+    },
+    "extractAudioMp3": {
+      "suggestedFilename": "original.mp3",
+      "bytes": 11204,
+      "isHtml": false,
+      "durationMs": 2285,
+      "previewReadyState": null,
+      "probe": {
+        "duration": "00:00:02.06",
+        "videoStream": null,
+        "audioStream": "Stream #0:0: Audio: mp3, 44100 Hz, mono, fltp, 42 kb/s",
+        "hasVideo": false,
+        "hasAudio": true
+      }
+    },
+    "mergeAv": {
+      "suggestedFilename": "v12-video-only.mp4",
+      "bytes": 22357,
+      "isHtml": false,
+      "durationMs": 956,
+      "previewReadyState": {
+        "readyState": 4,
+        "duration": 2,
+        "videoWidth": 640,
+        "videoHeight": 360
+      },
+      "probe": {
+        "duration": "00:00:02.00",
+        "videoStream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 7 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+        "audioStream": "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 69 kb/s (default)",
+        "hasVideo": true,
+        "hasAudio": true
+      }
+    }
+  },
+  "cancelAndMobile": {
+    "consoleErrors": [
+      "Access to fetch at 'https://www.instagram.com/reel/VIDLOAD_SYNTH_TEST_0/' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "mobileOverflowPx": 0
+  },
+  "bandwidthSummary": {
+    "apiResponsesDuringAllFfmpegOps": 0,
+    "apiMetadataBytesReported": 0,
+    "serverMediaBytesDuringAllFfmpegOps": 0,
+    "cdnWasmContentLengthBytes": 7306749,
+    "deliveryClass": "client-side-wasm-zero-server-media-bytes"
+  }
+}

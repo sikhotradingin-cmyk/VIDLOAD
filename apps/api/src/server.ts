@@ -13,12 +13,13 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const apiPort = Number(process.env.API_PORT ?? 4000);
-const publicApiBase = `http://127.0.0.1:${apiPort}`;
+const publicApiBase = (process.env.VIDLOAD_API_PUBLIC_BASE ?? '/api').trim().replace(/\/$/, '') || '/api';
 const fixture = await startFixtureSource(4001);
 
 const cobaltEnabled = process.env.COBALT_ENABLED === 'true';
 const cobaltUrl = process.env.COBALT_URL ?? 'http://127.0.0.1:9000';
 const cobaltApiKey = process.env.COBALT_API_KEY?.trim() || undefined;
+const allowDirectRedirect = process.env.COBALT_DIRECT_REDIRECT !== 'false';
 const allowedPlatforms = (process.env.COBALT_ALLOWED_PLATFORMS ?? 'instagram,facebook,snapchat')
   .split(',')
   .map(p => p.trim())
@@ -54,6 +55,7 @@ const registry = createProviderRegistry(
         registerGrant: deliveryStore.registerGrant,
         enabledPlatforms: allowedPlatforms,
         cacheMetrics,
+        allowDirectRedirect,
       }
     : undefined,
 );

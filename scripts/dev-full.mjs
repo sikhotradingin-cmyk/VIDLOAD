@@ -112,6 +112,8 @@ const apiEnv = {
   ...process.env,
   ...envLocal,
   API_PORT: String(API_PORT),
+  VIDLOAD_API_PUBLIC_BASE: envLocal.VIDLOAD_API_PUBLIC_BASE ?? '/api',
+  COBALT_DIRECT_REDIRECT: envLocal.COBALT_DIRECT_REDIRECT ?? 'true',
   COBALT_ENABLED: envLocal.COBALT_ENABLED ?? 'true',
   COBALT_URL: envLocal.COBALT_URL ?? COBALT_URL,
 };

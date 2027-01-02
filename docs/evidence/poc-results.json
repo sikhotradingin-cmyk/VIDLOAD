@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T08:14:17.895Z",
+  "timestamp": "2027-01-02T08:46:19.066Z",
   "mode": "LOCAL ORIGINAL MEDIA; failures simulated; no live social credentials or integration",
   "node": "v24.19.0",
   "scenarios": [
@@ -14,36 +14,36 @@
       "sourceBytes": 22357,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 15.95,
-      "downloadMs": 18.29
+      "resolveMs": 20.87,
+      "downloadMs": 21.4
     },
     {
       "name": "invalid URL",
       "expected": "INVALID_URL",
       "actual": "INVALID_URL",
       "passed": true,
-      "elapsedMs": 0.14
+      "elapsedMs": 0.18
     },
     {
       "name": "unsupported platform",
       "expected": "UNSUPPORTED_PLATFORM",
       "actual": "UNSUPPORTED_PLATFORM",
       "passed": true,
-      "elapsedMs": 0.06
+      "elapsedMs": 0.1
     },
     {
       "name": "expired resource (simulated)",
       "expected": "EXPIRED_MEDIA",
       "actual": "EXPIRED_MEDIA",
       "passed": true,
-      "elapsedMs": 2.08
+      "elapsedMs": 3.72
     },
     {
       "name": "restricted resource (simulated)",
       "expected": "RESTRICTED_MEDIA",
       "actual": "RESTRICTED_MEDIA",
       "passed": true,
-      "elapsedMs": 1.72
+      "elapsedMs": 2.85
     },
     {
       "name": "permitted redirect (simulated)",
@@ -56,36 +56,36 @@
       "sourceBytes": 22357,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 4.38,
-      "downloadMs": 3.88
+      "resolveMs": 31.31,
+      "downloadMs": 18.43
     },
     {
       "name": "unavailable resource (simulated)",
       "expected": "UNAVAILABLE_MEDIA",
       "actual": "UNAVAILABLE_MEDIA",
       "passed": true,
-      "elapsedMs": 1.77
+      "elapsedMs": 22.65
     },
     {
       "name": "oversized resource (simulated)",
       "expected": "RESOURCE_TOO_LARGE",
       "actual": "RESOURCE_TOO_LARGE",
       "passed": true,
-      "elapsedMs": 1.72
+      "elapsedMs": 3.7
     },
     {
       "name": "malicious destination",
       "expected": "UNSAFE_DESTINATION",
       "actual": "UNSAFE_DESTINATION",
       "passed": true,
-      "elapsedMs": 0.06
+      "elapsedMs": 0.1
     },
     {
       "name": "provider timeout (simulated)",
       "expected": "PROVIDER_TIMEOUT",
       "actual": "PROVIDER_TIMEOUT",
       "passed": true,
-      "elapsedMs": 621.18
+      "elapsedMs": 625.17
     },
     {
       "name": "duplicate normalized request",
@@ -98,55 +98,55 @@
       "sourceBytes": 0,
       "downloadedBytes": 22357,
       "sha256": "316be5b12a77d329315a4996217b7830a81b30c76916b2e6fa088ea8f086324a",
-      "resolveMs": 0.17,
-      "downloadMs": 4.69
+      "resolveMs": 0.61,
+      "downloadMs": 11.07
     },
     {
       "name": "missing permission",
       "expected": "PERMISSION_REQUIRED",
       "actual": "PERMISSION_REQUIRED",
       "passed": true,
-      "elapsedMs": 0.1
+      "elapsedMs": 0.22
     },
     {
       "name": "unconfigured Instagram",
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.25
+      "elapsedMs": 0.43
     },
     {
       "name": "unconfigured Facebook",
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.12
+      "elapsedMs": 0.19
     },
     {
       "name": "unconfigured Snapchat",
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.1
+      "elapsedMs": 0.24
     },
     {
       "name": "YouTube download unavailable",
       "expected": "INTEGRATION_BLOCKED",
       "actual": "INTEGRATION_BLOCKED",
       "passed": true,
-      "elapsedMs": 0.08
+      "elapsedMs": 0.11
     }
   ],
   "failures": 0,
   "resourceMeasurements": {
-    "wallMs": 678.77,
+    "wallMs": 766.43,
     "cpuMicroseconds": {
-      "user": 78000,
-      "system": 15000
+      "user": 109000,
+      "system": 31000
     },
-    "rssStartBytes": 59506688,
-    "rssEndBytes": 65966080,
-    "heapUsedEndBytes": 13508032,
+    "rssStartBytes": 70197248,
+    "rssEndBytes": 73875456,
+    "heapUsedEndBytes": 15536432,
     "note": "Single local process sample; RSS is not peak and includes the fixture server. Not a capacity benchmark."
   }
 }

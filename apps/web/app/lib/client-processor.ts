@@ -69,11 +69,13 @@ interface FFmpegLike {
 }
 
 const PRIMARY_CORE_BASE_URL =
-  process.env.NEXT_PUBLIC_FFMPEG_CORE_URL || 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
-const FALLBACK_CORE_BASE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm';
+  process.env.NEXT_PUBLIC_FFMPEG_CORE_URL || 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+const FALLBACK_CORE_BASE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd';
 
 let ffmpegInstance: FFmpegLike | null = null;
 let ffmpegLoaded = false;
+let activeCoreBlobUrl = '';
+let activeWasmBlobUrl = '';
 let jobActive = false;
 
 function throwIfAborted(signal?: AbortSignal): void {
@@ -142,6 +144,14 @@ export function terminateClientProcessor(): void {
   const instance = ffmpegInstance;
   ffmpegInstance = null;
   ffmpegLoaded = false;
+  if (activeCoreBlobUrl) {
+    URL.revokeObjectURL(activeCoreBlobUrl);
+    activeCoreBlobUrl = '';
+  }
+  if (activeWasmBlobUrl) {
+    URL.revokeObjectURL(activeWasmBlobUrl);
+    activeWasmBlobUrl = '';
+  }
   if (instance) {
     try {
       instance.terminate();
@@ -230,6 +240,8 @@ async function ensureFFmpegLoaded(
       ]);
       throwIfAborted(signal);
       await instance.load({ coreURL, wasmURL });
+      activeCoreBlobUrl = coreURL;
+      activeWasmBlobUrl = wasmURL;
       ffmpegInstance = instance;
       ffmpegLoaded = true;
       return instance;
