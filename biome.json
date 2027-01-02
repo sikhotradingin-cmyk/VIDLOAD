@@ -10,7 +10,8 @@
 			"*.mjs",
 			"!**/.next",
 			"!**/next-env.d.ts",
-			"!**/fixtures/media"
+			"!**/fixtures/media",
+			"!**/public/vendor"
 		]
 	},
 	"formatter": { "enabled": false },

@@ -1,5 +1,25 @@
 export type Platform = 'instagram' | 'facebook' | 'snapchat' | 'youtube' | 'owned-test';
-export type ErrorCode = 'INVALID_URL' | 'UNSUPPORTED_PLATFORM' | 'UNSUPPORTED_URL' | 'PERMISSION_REQUIRED' | 'INTEGRATION_BLOCKED' | 'RESTRICTED_MEDIA' | 'EXPIRED_MEDIA' | 'UNAVAILABLE_MEDIA' | 'RESOURCE_TOO_LARGE' | 'UNSAFE_DESTINATION' | 'PROVIDER_TIMEOUT' | 'INVALID_MEDIA' | 'PROVIDER_FAILURE' | 'RATE_LIMITED';
+export type ErrorCode = 'INVALID_URL' | 'UNSUPPORTED_PLATFORM' | 'UNSUPPORTED_URL' | 'PERMISSION_REQUIRED' | 'INTEGRATION_BLOCKED' | 'RESTRICTED_MEDIA' | 'EXPIRED_MEDIA' | 'UNAVAILABLE_MEDIA' | 'RESOURCE_TOO_LARGE' | 'UNSAFE_DESTINATION' | 'PROVIDER_TIMEOUT' | 'INVALID_MEDIA' | 'PROVIDER_FAILURE' | 'RATE_LIMITED' | 'MEDIA_PROXY_DISABLED' | 'BROWSER_COMPATIBILITY';
+export type DeliveryMode = 'direct-source' | 'client-processing' | 'server-processing';
+export type FeatureFlags = {
+  directDownloadEnabled: boolean;
+  clientProcessingEnabled: boolean;
+  serverProcessingEnabled: boolean;
+  paidApiEnabled: boolean;
+  mediaProxyEnabled: boolean;
+};
+export type LocalProcessingStream = {
+  url: string;
+  isTunnel: boolean;
+};
+export type LocalProcessingDescriptor = {
+  type: string;
+  outputFilename: string;
+  outputMime: string;
+  streams: LocalProcessingStream[];
+  requiresTunnel: boolean;
+  isHLS?: boolean;
+};
 export class MediaError extends Error {
   constructor(public code: ErrorCode, message: string, public status = 400) { super(message); }
 }
@@ -47,7 +67,7 @@ export type MediaFormat = {
   previewUrl?: string;
   previewEligible?: boolean;
   downloadEligible?: boolean;
-  method: 'direct-signed' | 'cobalt-stream' | 'direct-authorized';
+  method: 'direct-signed' | 'cobalt-stream' | 'direct-authorized' | 'direct-source';
   expiresAt: string;
 };
 export type MediaPickerItem = {
@@ -89,7 +109,9 @@ export type MediaResult = {
   title: string;
   permission: string;
   fixture: boolean;
-  engine?: 'original-fixture' | 'cobalt';
+  engine?: 'original-fixture' | 'cobalt' | 'direct-browser';
+  deliveryMode?: DeliveryMode;
+  localProcessing?: LocalProcessingDescriptor;
   mediaType?: 'video' | 'image' | 'audio' | 'carousel';
   mediaId?: string;
   previewType?: 'video' | 'image' | 'audio' | 'unsupported';

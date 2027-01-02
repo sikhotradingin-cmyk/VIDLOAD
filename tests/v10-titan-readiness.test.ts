@@ -396,6 +396,8 @@ describe('V10.0 API runtime contracts', () => {
   });
 
   it('strips tracking params while preserving v= before forwarding to Cobalt', async () => {
+    process.env.SERVER_PROCESSING_ENABLED = 'true';
+    process.env.MEDIA_PROXY_ENABLED = 'true';
     process.env.COBALT_ENABLED = 'true';
     process.env.COBALT_URL = 'https://cobalt.example.com';
     process.env.VIDLOAD_DELIVERY_SECRET = 'test-secret-32-bytes-minimum-123456';
@@ -434,6 +436,8 @@ describe('V10.0 API runtime contracts', () => {
   });
 
   it('maps Cobalt picker response (photo + video + audio) to carousel with signed URLs and zero leaked upstream URLs', async () => {
+    process.env.SERVER_PROCESSING_ENABLED = 'true';
+    process.env.MEDIA_PROXY_ENABLED = 'true';
     process.env.COBALT_ENABLED = 'true';
     process.env.COBALT_URL = 'https://cobalt.example.com';
     process.env.VIDLOAD_DELIVERY_SECRET = 'test-secret-32-bytes-minimum-123456';
@@ -493,6 +497,8 @@ describe('V10.0 API runtime contracts', () => {
   });
 
   it('retries once on Cobalt HTTP 503 and succeeds on the subsequent 200 response', async () => {
+    process.env.SERVER_PROCESSING_ENABLED = 'true';
+    process.env.MEDIA_PROXY_ENABLED = 'true';
     process.env.COBALT_ENABLED = 'true';
     process.env.COBALT_URL = 'https://cobalt.example.com';
     process.env.VIDLOAD_DELIVERY_SECRET = 'test-secret-32-bytes-minimum-123456';

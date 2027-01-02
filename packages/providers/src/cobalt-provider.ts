@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { parseSource, sanitizeFilename } from '@vidload/media-core';
 import {
+  type LocalProcessingDescriptor,
+  type LocalProcessingStream,
   MediaError,
   type MediaFormat,
   type MediaPickerItem,
@@ -79,6 +81,7 @@ export function createCobaltBackedProvider(
     maxCacheEntries?: number;
     metrics?: CobaltCacheMetrics;
     allowDirectRedirect?: boolean;
+    allowLocalProcessing?: boolean;
   } = {},
 ): MediaProvider {
   const cacheMs = options.cacheMs ?? 45_000;
@@ -351,7 +354,53 @@ export function createCobaltBackedProvider(
       };
     }
 
-    // local-processing requires client-side FFmpeg remuxing which is intentionally disabled until maintained binaries are provisioned.
+    if (response.status === 'local-processing' && options.allowLocalProcessing) {
+      if (!Array.isArray(response.tunnel) || response.tunnel.length === 0 || response.tunnel.length > 10) {
+        throw new MediaError('PROVIDER_FAILURE', 'Received an invalid local-processing stream list.', 502);
+      }
+      const streams: LocalProcessingStream[] = response.tunnel.map((rawStreamUrl, idx) => {
+        const dest = cobalt.validateDestinationUrl(rawStreamUrl, true);
+        if (dest.isCobaltTunnel) {
+          const partName = sanitizeFilename(`${platform}-part-${idx + 1}.bin`, 'bin');
+          const grant = registerGrant({
+            targetUrl: dest.url.toString(),
+            filename: partName,
+            mime: 'application/octet-stream',
+            isCobaltTunnel: true,
+          });
+          return { url: grant.downloadUrl, isTunnel: true };
+        }
+        return { url: dest.url.toString(), isTunnel: false };
+      });
+      const info = guessMimeFromFilename(response.output.filename, response.output.type);
+      const outputFilename = sanitizeFilename(response.output.filename, info.extension);
+      const localProcessing: LocalProcessingDescriptor = {
+        type: response.type,
+        outputFilename,
+        outputMime: response.output.type || info.mime,
+        streams,
+        requiresTunnel: streams.some(stream => stream.isTunnel),
+        ...(typeof response.isHLS === 'boolean' ? { isHLS: response.isHLS } : {}),
+      };
+      return {
+        platform,
+        title: baseTitle,
+        permission: 'User-confirmed client-side processing descriptor via Cobalt engine',
+        fixture: false,
+        engine: 'cobalt',
+        deliveryMode: 'client-processing',
+        localProcessing,
+        mediaType: info.mediaType,
+        mediaId: source.resource,
+        previewType: 'unsupported',
+        formats: [],
+        previewUrl: '',
+        cacheHit,
+        measurements: { resolveMs, sourceBytes: 0 },
+      };
+    }
+
+    // local-processing requires client-side FFmpeg remuxing which is intentionally disabled unless explicitly opted in.
     throw new MediaError(
       'UNSUPPORTED_URL',
       'This media requires separate stream remuxing (local-processing), which is not yet enabled in the local MVP.',

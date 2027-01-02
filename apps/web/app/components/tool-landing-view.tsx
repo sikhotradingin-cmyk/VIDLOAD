@@ -19,6 +19,7 @@ import {
   SnapchatIcon,
   YouTubeIcon,
 } from './platform-icons';
+import { LocalMediaStudio } from './local-media-studio';
 import { SiteFooter, SiteHeader } from './site-chrome';
 
 function ToolHeadingIcon({ tool }: { tool: ToolKey }) {
@@ -147,36 +148,39 @@ export function ToolLandingView({
           </nav>
 
           {isYouTubeGuide ? (
-            <div className="guide-card">
-              <div className="guide-card-head">
-                <h2 className="guide-card-title">
-                  <YouTubeIcon size={24} />
-                  <span>{t.ytGuideCardTitle}</span>
-                </h2>
-                <span className="status-chip status-guide">{t.ytGuideBadge}</span>
+            <>
+              <div className="guide-card">
+                <div className="guide-card-head">
+                  <h2 className="guide-card-title">
+                    <YouTubeIcon size={24} />
+                    <span>{t.ytGuideCardTitle}</span>
+                  </h2>
+                  <span className="status-chip status-guide">{t.ytGuideBadge}</span>
+                </div>
+                <p>{t.ytGuideCardBody}</p>
+                <div className="guide-actions">
+                  <a
+                    className="guide-link"
+                    href="https://studio.youtube.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{t.ytStudioBtn}</span>
+                    <ExternalLinkIcon size={14} />
+                  </a>
+                  <a
+                    className="guide-link secondary"
+                    href="https://takeout.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{t.ytTakeoutBtn}</span>
+                    <ExternalLinkIcon size={14} />
+                  </a>
+                </div>
               </div>
-              <p>{t.ytGuideCardBody}</p>
-              <div className="guide-actions">
-                <a
-                  className="guide-link"
-                  href="https://studio.youtube.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>{t.ytStudioBtn}</span>
-                  <ExternalLinkIcon size={14} />
-                </a>
-                <a
-                  className="guide-link secondary"
-                  href="https://takeout.google.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>{t.ytTakeoutBtn}</span>
-                  <ExternalLinkIcon size={14} />
-                </a>
-              </div>
-            </div>
+              <LocalMediaStudio defaultOpen={true} />
+            </>
           ) : (
             <MediaTool locale={locale} />
           )}

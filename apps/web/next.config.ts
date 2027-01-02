@@ -79,10 +79,11 @@ const nextConfig: NextConfig = {
       {
         key: 'Content-Security-Policy',
         value:
-          `default-src 'self'; script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}; ` +
-          `style-src 'self' 'unsafe-inline'; img-src 'self' data: https:${apiCspOrigin}${fixtureOrigin}; ` +
-          `media-src 'self' https:${apiCspOrigin}${fixtureOrigin}; connect-src 'self'${apiCspOrigin}${wsOrigin}; ` +
-          `frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
+          `default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:${isDev ? " 'unsafe-eval'" : ''}; ` +
+          `worker-src 'self' blob:; ` +
+          `style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:${apiCspOrigin}${fixtureOrigin}; ` +
+          `media-src 'self' blob: https:${apiCspOrigin}${fixtureOrigin}; connect-src 'self' blob: https:${apiCspOrigin}${fixtureOrigin}${wsOrigin}; ` +
+          `object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
       },
     ];
     if (!allowIndexing) {
