@@ -3,15 +3,19 @@ import {
   createCobaltClient,
   createProviderRegistry,
 } from '@vidload/providers';
-import type { Platform } from '@vidload/shared';
+import { MediaError, type Platform } from '@vidload/shared';
 import { createApp } from './app.js';
 import { createDeliveryStore } from './delivery.js';
 
 export function createProductionApp(env: NodeJS.ProcessEnv = process.env) {
-  const cobaltEnabled = env.COBALT_ENABLED === 'true';
+  const serverProcessingEnabled = env.SERVER_PROCESSING_ENABLED === 'true';
+  const directDownloadEnabled = env.DIRECT_DOWNLOAD_ENABLED !== 'false';
+  const mediaProxyEnabled = env.MEDIA_PROXY_ENABLED === 'true';
+  const cobaltEnabled = serverProcessingEnabled && env.COBALT_ENABLED === 'true';
   const cobaltUrl = (env.COBALT_URL ?? '').trim();
   const cobaltApiKey = env.COBALT_API_KEY?.trim() || undefined;
-  const allowDirectRedirect = env.COBALT_DIRECT_REDIRECT === 'true';
+  const allowDirectRedirect =
+    directDownloadEnabled && (!mediaProxyEnabled || env.COBALT_DIRECT_REDIRECT === 'true');
   const allowedPlatforms = (env.COBALT_ALLOWED_PLATFORMS ?? 'instagram,facebook,snapchat')
     .split(',')
     .map(p => p.trim())
@@ -48,14 +52,22 @@ export function createProductionApp(env: NodeJS.ProcessEnv = process.env) {
     }
   }
 
+  const disabledGrantRegistrar = () => {
+    throw new MediaError(
+      'MEDIA_PROXY_DISABLED',
+      'Server media proxying is disabled on this deployment.',
+      422,
+    );
+  };
+
   // Production / Vercel never mounts the local original-media fixture source.
   const registry = createProviderRegistry(
     undefined,
     undefined,
-    cobaltClient && deliveryStore
+    cobaltClient
       ? {
           client: cobaltClient,
-          registerGrant: deliveryStore.registerGrant,
+          registerGrant: mediaProxyEnabled && deliveryStore ? deliveryStore.registerGrant : disabledGrantRegistrar,
           enabledPlatforms: allowedPlatforms,
           cacheMetrics,
           allowDirectRedirect,
@@ -65,7 +77,7 @@ export function createProductionApp(env: NodeJS.ProcessEnv = process.env) {
 
   return createApp(registry.resolve, 30, {
     getHealth: registry.health,
-    delivery: deliveryStore,
+    delivery: mediaProxyEnabled ? deliveryStore : undefined,
     cobalt: cobaltClient,
     cacheMetrics,
     trustProxy: true,

@@ -1,7 +1,18 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
-import { MediaError, type MediaFormat, type MediaPickerItem, type MediaResult, type Platform, type ProviderHealth, type ResolveOptions } from '@vidload/shared';
+import {
+  type LocalProcessingDescriptor,
+  type LocalProcessingStream,
+  MediaError,
+  type MediaFormat,
+  type MediaPickerItem,
+  type MediaResult,
+  type Platform,
+  type ProviderHealth,
+  type ResolveOptions,
+} from '@vidload/shared';
+import { getServerFeatureFlags } from './feature-flags';
 
 type GrantPayload = {
   targetUrl: string;
@@ -179,7 +190,8 @@ export function checkRateLimit(request: Request, requestId: string): Response | 
 }
 
 function getConfig() {
-  const cobaltEnabled = process.env.COBALT_ENABLED === 'true';
+  const flags = getServerFeatureFlags();
+  const cobaltEnabled = flags.serverProcessingEnabled && process.env.COBALT_ENABLED === 'true';
   const rawUrl = (process.env.COBALT_URL ?? '').trim();
   const apiKey = process.env.COBALT_API_KEY?.trim() || undefined;
   const allowDirectRedirect = process.env.COBALT_DIRECT_REDIRECT === 'true';
@@ -204,6 +216,7 @@ function getConfig() {
   const deliveryKey = secretRaw ? createHash('sha256').update(secretRaw).digest() : randomBytes(32);
 
   return {
+    flags,
     cobaltOrigin,
     apiKey,
     allowDirectRedirect,
@@ -215,13 +228,20 @@ function getConfig() {
   };
 }
 
-function buildProviderHealth(cobaltConfigured: boolean, cobaltReachable: boolean, checkedAt = new Date().toISOString()): ProviderHealth[] {
-  const ready = cobaltConfigured && cobaltReachable;
-  const reason = ready
-    ? 'Media engine connected; live authorized verification pending.'
-    : cobaltConfigured
-      ? 'Media engine is currently unreachable; service is paused safely.'
-      : 'Media download engine is not active in this deployment yet.';
+function buildProviderHealth(
+  cobaltConfigured: boolean,
+  cobaltReachable: boolean,
+  serverProcessingEnabled: boolean,
+  checkedAt = new Date().toISOString(),
+): ProviderHealth[] {
+  const ready = serverProcessingEnabled && cobaltConfigured && cobaltReachable;
+  const reason = !serverProcessingEnabled
+    ? 'Social link resolution requires an active backend server, which is disabled on this deployment.'
+    : ready
+      ? 'Media engine connected; live authorized verification pending.'
+      : cobaltConfigured
+        ? 'Media engine is currently unreachable; service is paused safely.'
+        : 'Media download engine is not active in this deployment yet.';
   return [
     {
       platform: 'instagram',
@@ -293,7 +313,8 @@ export async function handleHealthRequest(): Promise<Response> {
       requestId,
       liveness: { ok: true, checkedAt },
       readiness: { ok: cobalt.reachable, mode: cfg.mode },
-      providers: buildProviderHealth(cobalt.configured, cobalt.reachable, checkedAt),
+      providers: buildProviderHealth(cobalt.configured, cobalt.reachable, cfg.flags.serverProcessingEnabled, checkedAt),
+      flags: cfg.flags,
       cobalt,
     }),
     {
@@ -383,10 +404,10 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
   }
 
   const cfg = getConfig();
-  if (!cfg.cobaltOrigin || !cfg.allowedPlatforms.has(detected.platform)) {
+  if (!cfg.flags.serverProcessingEnabled || !cfg.cobaltOrigin || !cfg.allowedPlatforms.has(detected.platform)) {
     return jsonError(
       'INTEGRATION_BLOCKED',
-      'This download engine is not yet enabled on the live server. Please check back soon.',
+      'Server-side social link resolution is not enabled on this deployment.',
       422,
       requestId,
     );
@@ -454,21 +475,22 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
     if (data.status === 'error') {
       return jsonError('PROVIDER_FAILURE', 'This media could not be resolved right now. It may be private, expired, or unavailable.', 422, requestId);
     }
-    if ((data.status === 'tunnel' || data.status === 'redirect') && typeof data.url === 'string' && typeof data.filename === 'string') {
+    if (data.status === 'redirect' && typeof data.url === 'string' && typeof data.filename === 'string') {
       const dest = validateRemoteHttps(data.url);
-      const isTunnel = data.status === 'tunnel' && dest.origin === cfg.cobaltOrigin && dest.pathname.startsWith('/tunnel');
+      const isTunnel = dest.origin === cfg.cobaltOrigin && dest.pathname.startsWith('/tunnel');
       const info = guessMime(data.filename, mode);
       const safeName = safeFilename(data.filename, info.ext);
       const resolveMs = Math.round((performance.now() - started) * 100) / 100;
 
-      if (cfg.allowDirectRedirect && data.status === 'redirect' && !isTunnel) {
+      if (!isTunnel && cfg.flags.directDownloadEnabled) {
         const directUrl = dest.toString();
         const result: MediaResult = {
           platform: detected.platform,
           title: `${detected.platform.charAt(0).toUpperCase() + detected.platform.slice(1)} media`,
-          permission: 'Authorized direct redirect',
+          permission: 'Authorized direct source',
           fixture: false,
           engine: 'cobalt',
+          deliveryMode: 'direct-source',
           mediaType: info.type,
           previewType: info.type,
           formats: [{
@@ -495,6 +517,15 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
         });
       }
 
+      if (!cfg.flags.mediaProxyEnabled) {
+        return jsonError(
+          'MEDIA_PROXY_DISABLED',
+          'This source requires server media proxying, which is disabled on this deployment.',
+          422,
+          requestId,
+        );
+      }
+
       const grant = registerStatelessGrant(cfg, {
         targetUrl: dest.toString(),
         filename: safeName,
@@ -507,6 +538,7 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
         permission: 'Authorized stream via Cobalt engine',
         fixture: false,
         engine: 'cobalt',
+        deliveryMode: 'server-processing',
         mediaType: info.type,
         previewType: info.type,
         formats: [{
@@ -532,9 +564,153 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
         headers: { 'Content-Type': 'application/json; charset=utf-8', ...baseApiHeaders(requestId) },
       });
     }
+    if (data.status === 'tunnel' && typeof data.url === 'string' && typeof data.filename === 'string') {
+      const dest = validateRemoteHttps(data.url);
+      if (!cfg.flags.mediaProxyEnabled) {
+        return jsonError(
+          'MEDIA_PROXY_DISABLED',
+          'This source requires server media proxying, which is disabled on this deployment.',
+          422,
+          requestId,
+        );
+      }
+      const isTunnel = dest.origin === cfg.cobaltOrigin && dest.pathname.startsWith('/tunnel');
+      const info = guessMime(data.filename, mode);
+      const safeName = safeFilename(data.filename, info.ext);
+      const resolveMs = Math.round((performance.now() - started) * 100) / 100;
+      const grant = registerStatelessGrant(cfg, {
+        targetUrl: dest.toString(),
+        filename: safeName,
+        mime: info.mime,
+        isCobaltTunnel: isTunnel,
+      });
+      const result: MediaResult = {
+        platform: detected.platform,
+        title: `${detected.platform.charAt(0).toUpperCase() + detected.platform.slice(1)} media`,
+        permission: 'Authorized stream via Cobalt engine',
+        fixture: false,
+        engine: 'cobalt',
+        deliveryMode: 'server-processing',
+        mediaType: info.type,
+        previewType: info.type,
+        formats: [{
+          id: 'primary',
+          label: `${info.ext.toUpperCase()} (${quality})`,
+          mediaType: info.type,
+          mime: info.mime,
+          extension: info.ext,
+          bytes: null,
+          downloadUrl: grant.downloadUrl,
+          previewUrl: grant.previewUrl,
+          previewEligible: true,
+          downloadEligible: true,
+          method: 'cobalt-stream',
+          expiresAt: grant.expiresAt,
+        }],
+        previewUrl: grant.previewUrl,
+        cacheHit: false,
+        measurements: { resolveMs, sourceBytes: 0 },
+      };
+      return new Response(JSON.stringify({ ...result, requestId }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', ...baseApiHeaders(requestId) },
+      });
+    }
+    if (data.status === 'local-processing') {
+      const output =
+        data.output && typeof data.output === 'object' && !Array.isArray(data.output)
+          ? (data.output as Record<string, unknown>)
+          : undefined;
+      if (
+        typeof data.type !== 'string' ||
+        !data.type ||
+        !Array.isArray(data.tunnel) ||
+        data.tunnel.length === 0 ||
+        data.tunnel.length > 10 ||
+        data.tunnel.some(entry => typeof entry !== 'string' || !entry) ||
+        !output ||
+        typeof output.filename !== 'string' ||
+        !output.filename ||
+        typeof output.type !== 'string' ||
+        !output.type
+      ) {
+        return jsonError('PROVIDER_FAILURE', 'The media engine returned an invalid local-processing descriptor.', 502, requestId);
+      }
+
+      const validatedStreams = (data.tunnel as string[]).map(rawStreamUrl => {
+        const dest = validateRemoteHttps(rawStreamUrl);
+        const isTunnel = dest.origin === cfg.cobaltOrigin && dest.pathname.startsWith('/tunnel');
+        return { dest, isTunnel };
+      });
+      const requiresTunnel = validatedStreams.some(s => s.isTunnel);
+      if (requiresTunnel && !cfg.flags.mediaProxyEnabled) {
+        return jsonError(
+          'MEDIA_PROXY_DISABLED',
+          'This media requires server media proxying for processing streams, which is disabled on this deployment.',
+          422,
+          requestId,
+        );
+      }
+      if (!cfg.flags.clientProcessingEnabled) {
+        return jsonError(
+          'BROWSER_COMPATIBILITY',
+          'Client-side media processing is disabled on this deployment.',
+          422,
+          requestId,
+        );
+      }
+
+      const streams: LocalProcessingStream[] = validatedStreams.map((stream, idx) => {
+        if (stream.isTunnel) {
+          const grant = registerStatelessGrant(cfg, {
+            targetUrl: stream.dest.toString(),
+            filename: safeFilename(`${detected.platform}-part-${idx + 1}.bin`, 'bin'),
+            mime: 'application/octet-stream',
+            isCobaltTunnel: true,
+          });
+          return { url: grant.downloadUrl, isTunnel: true };
+        }
+        return { url: stream.dest.toString(), isTunnel: false };
+      });
+
+      const info = guessMime(output.filename, mode);
+      const safeName = safeFilename(output.filename, info.ext);
+      const localProcessing: LocalProcessingDescriptor = {
+        type: data.type,
+        outputFilename: safeName,
+        outputMime: output.type,
+        streams,
+        requiresTunnel,
+        ...(typeof data.isHLS === 'boolean' ? { isHLS: data.isHLS } : {}),
+      };
+      const resolveMs = Math.round((performance.now() - started) * 100) / 100;
+      const result: MediaResult = {
+        platform: detected.platform,
+        title: `${detected.platform.charAt(0).toUpperCase() + detected.platform.slice(1)} media`,
+        permission: 'Client-side processing descriptor via Cobalt engine',
+        fixture: false,
+        engine: 'cobalt',
+        deliveryMode: 'client-processing',
+        localProcessing,
+        mediaType: info.type,
+        previewType: 'unsupported',
+        formats: [],
+        previewUrl: '',
+        cacheHit: false,
+        measurements: { resolveMs, sourceBytes: 0 },
+      };
+      return new Response(JSON.stringify({ ...result, requestId }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json; charset=utf-8', ...baseApiHeaders(requestId) },
+      });
+    }
     if (data.status === 'picker' && Array.isArray(data.picker)) {
       const capped = data.picker.slice(0, MAX_PICKER_ITEMS);
       const items: MediaPickerItem[] = [];
+      const itemMethods: Array<'direct-authorized' | 'cobalt-stream'> = [];
+      let sawBlockedTunnel = false;
+      let usedProxy = false;
+      const directExpiresAt = new Date(Date.now() + DEFAULT_TTL_MS).toISOString();
       for (const rawItem of capped) {
         if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) continue;
         const entry = rawItem as Record<string, unknown>;
@@ -547,6 +723,37 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
         const mime = entry.type === 'video' ? 'video/mp4' : entry.type === 'gif' ? 'image/gif' : 'image/jpeg';
         const idx = items.length;
         const filename = safeFilename(`${detected.platform}-item-${idx + 1}.${ext}`, ext);
+
+        if (!isTunnel && cfg.flags.directDownloadEnabled && !cfg.flags.mediaProxyEnabled) {
+          const directUrl = dest.toString();
+          let thumbUrl: string | undefined;
+          if (typeof entry.thumb === 'string' && entry.thumb) {
+            const thumbDest = validateRemoteHttps(entry.thumb);
+            const thumbIsTunnel = thumbDest.origin === cfg.cobaltOrigin && thumbDest.pathname.startsWith('/tunnel');
+            if (!thumbIsTunnel) {
+              thumbUrl = thumbDest.toString();
+            }
+          }
+          items.push({
+            index: idx,
+            mediaType: entry.type === 'photo' ? 'image' : entry.type,
+            previewUrl: directUrl,
+            downloadUrl: directUrl,
+            ...(thumbUrl ? { thumbUrl } : {}),
+            filename,
+            mime,
+            expiresAt: directExpiresAt,
+          });
+          itemMethods.push('direct-authorized');
+          continue;
+        }
+
+        if (!cfg.flags.mediaProxyEnabled) {
+          sawBlockedTunnel = true;
+          continue;
+        }
+
+        usedProxy = true;
         const grant = registerStatelessGrant(cfg, {
           targetUrl: dest.toString(),
           filename,
@@ -575,11 +782,20 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
           mime,
           expiresAt: grant.expiresAt,
         });
+        itemMethods.push('cobalt-stream');
       }
       if (items.length === 0) {
+        if (sawBlockedTunnel) {
+          return jsonError(
+            'MEDIA_PROXY_DISABLED',
+            'This media requires server media proxying, which is disabled on this deployment.',
+            422,
+            requestId,
+          );
+        }
         return jsonError('PROVIDER_FAILURE', 'The media engine returned an empty multi-media response.', 502, requestId);
       }
-      const formats: MediaFormat[] = items.map(item => ({
+      const formats: MediaFormat[] = items.map((item, idx) => ({
         id: `item-${item.index}`,
         label: `Item ${item.index + 1} (${item.mediaType.toUpperCase()})`,
         mediaType: item.mediaType === 'video' ? 'video' : 'image',
@@ -590,33 +806,52 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
         previewUrl: item.previewUrl,
         previewEligible: true,
         downloadEligible: true,
-        method: 'cobalt-stream',
+        method: itemMethods[idx],
         expiresAt: item.expiresAt,
       }));
       if (typeof data.audio === 'string' && data.audio) {
         const audioDest = validateRemoteHttps(data.audio);
         const audioIsTunnel = audioDest.origin === cfg.cobaltOrigin && audioDest.pathname.startsWith('/tunnel');
-        const audioName = safeFilename(typeof data.audioFilename === 'string' ? data.audioFilename : `${detected.platform}-audio.mp3`, 'mp3');
-        const audioGrant = registerStatelessGrant(cfg, {
-          targetUrl: audioDest.toString(),
-          filename: audioName,
-          mime: 'audio/mpeg',
-          isCobaltTunnel: audioIsTunnel,
-        });
-        formats.push({
-          id: 'background-audio',
-          label: 'Background audio (MP3)',
-          mediaType: 'audio',
-          mime: 'audio/mpeg',
-          extension: 'mp3',
-          bytes: null,
-          downloadUrl: audioGrant.downloadUrl,
-          previewUrl: audioGrant.previewUrl,
-          previewEligible: true,
-          downloadEligible: true,
-          method: 'cobalt-stream',
-          expiresAt: audioGrant.expiresAt,
-        });
+        if (!audioIsTunnel && cfg.flags.directDownloadEnabled && !cfg.flags.mediaProxyEnabled) {
+          const directAudioUrl = audioDest.toString();
+          formats.push({
+            id: 'background-audio',
+            label: 'Background audio (MP3)',
+            mediaType: 'audio',
+            mime: 'audio/mpeg',
+            extension: 'mp3',
+            bytes: null,
+            downloadUrl: directAudioUrl,
+            previewUrl: directAudioUrl,
+            previewEligible: true,
+            downloadEligible: true,
+            method: 'direct-authorized',
+            expiresAt: directExpiresAt,
+          });
+        } else if (cfg.flags.mediaProxyEnabled) {
+          usedProxy = true;
+          const audioName = safeFilename(typeof data.audioFilename === 'string' ? data.audioFilename : `${detected.platform}-audio.mp3`, 'mp3');
+          const audioGrant = registerStatelessGrant(cfg, {
+            targetUrl: audioDest.toString(),
+            filename: audioName,
+            mime: 'audio/mpeg',
+            isCobaltTunnel: audioIsTunnel,
+          });
+          formats.push({
+            id: 'background-audio',
+            label: 'Background audio (MP3)',
+            mediaType: 'audio',
+            mime: 'audio/mpeg',
+            extension: 'mp3',
+            bytes: null,
+            downloadUrl: audioGrant.downloadUrl,
+            previewUrl: audioGrant.previewUrl,
+            previewEligible: true,
+            downloadEligible: true,
+            method: 'cobalt-stream',
+            expiresAt: audioGrant.expiresAt,
+          });
+        }
       }
       const first = items[0];
       const resolveMs = Math.round((performance.now() - started) * 100) / 100;
@@ -624,9 +859,10 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
       const result: MediaResult = {
         platform: detected.platform,
         title: label,
-        permission: 'Authorized stream via Cobalt engine',
+        permission: usedProxy ? 'Authorized stream via Cobalt engine' : 'Authorized direct source',
         fixture: false,
         engine: 'cobalt',
+        deliveryMode: usedProxy ? 'server-processing' : 'direct-source',
         mediaType: 'carousel',
         previewType: first.mediaType === 'video' ? 'video' : 'image',
         items,
@@ -655,6 +891,9 @@ export async function handleResolveRequest(request: Request): Promise<Response> 
 export async function handleStreamRequest(request: Request): Promise<Response> {
   const requestId = makeRequestId();
   const cfg = getConfig();
+  if (!cfg.flags.mediaProxyEnabled) {
+    return jsonError('MEDIA_PROXY_DISABLED', 'Server media proxying is disabled on this deployment.', 403, requestId);
+  }
   const reqUrl = new URL(request.url);
   const token = reqUrl.searchParams.get('t') ?? '';
   const expiresRaw = reqUrl.searchParams.get('expires') ?? '';

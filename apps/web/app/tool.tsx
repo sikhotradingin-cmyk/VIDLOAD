@@ -1,6 +1,8 @@
 'use client';
+
 import { useEffect, useRef, useState } from 'react';
-import type { Locale, MediaResult, ResolveOptions } from '@vidload/shared';
+import type { Locale, ResolveOptions } from '@vidload/shared';
+import { LocalMediaStudio } from './components/local-media-studio';
 import {
   AlertIcon,
   ClearIcon,
@@ -10,9 +12,22 @@ import {
   ShieldIcon,
   type PlatformKey,
 } from './components/platform-icons';
-import { classifyFetchException, safeParseApiResponse } from './lib/api-client';
-import { TRANSLATIONS, type LocaleStrings } from './lib/i18n';
+import {
+  ClientProcessorError,
+  fetchAuthorizedMediaForProcessing,
+  runClientProcessingJob,
+  saveProcessedBlob,
+  terminateClientProcessor,
+} from './lib/client-processor';
+import {
+  detectPlatform,
+  getDownloadModeLabel,
+  orchestrateUrl,
+  type OrchestratedMediaResult,
+} from './lib/download-orchestrator';
+import { TRANSLATIONS } from './lib/i18n';
 import { trackEvent } from './lib/site-config';
+import { recordV11Metric } from './lib/v11-metrics';
 
 const VALID_QUALITIES: ReadonlyArray<NonNullable<ResolveOptions['videoQuality']>> = [
   'max',
@@ -25,50 +40,21 @@ const VALID_MODES: ReadonlyArray<NonNullable<ResolveOptions['downloadMode']>> = 
 const QUALITY_STORAGE_KEY = 'vidload_quality';
 const MODE_STORAGE_KEY = 'vidload_mode';
 
-function identify(
-  value: string,
-  t: LocaleStrings,
-): { platform: PlatformKey; label: string; tone: 'neutral' | 'ready' | 'warn' } {
-  const trimmed = value.trim();
-  if (!trimmed) return { platform: 'unknown', label: '', tone: 'neutral' };
-  try {
-    const u = new URL(trimmed);
-    const host = u.hostname.toLowerCase();
-    const path = u.pathname;
-    if (host === 'media.vidload.test') {
-      return { platform: 'original', label: t.detectSample, tone: 'ready' };
-    }
-    if (['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(host)) {
-      const type = /\/reels?\//.test(path)
-        ? 'Reel'
-        : /\/stories\/highlights\//.test(path)
-          ? 'Highlight'
-          : /\/stories\//.test(path)
-            ? 'Story'
-            : /\/tv\//.test(path)
-              ? 'Video'
-              : /\/share\//.test(path)
-                ? 'Share link'
-                : /\/p\//.test(path)
-                  ? 'Post'
-                  : 'Link';
-      return { platform: 'instagram', label: `Instagram · ${type}`, tone: 'ready' };
-    }
-    if (['facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com', 'fb.watch'].includes(host)) {
-      const type = host === 'fb.watch' || /\/share\//.test(path) ? 'Share link' : /\/reel\//.test(path) ? 'Reel' : 'Video';
-      return { platform: 'facebook', label: `Facebook · ${type}`, tone: 'ready' };
-    }
-    if (['snapchat.com', 'www.snapchat.com', 'story.snapchat.com', 't.snapchat.com'].includes(host)) {
-      const type = /\/spotlight\//.test(path) ? 'Spotlight' : host === 't.snapchat.com' ? 'Share link' : 'Story';
-      return { platform: 'snapchat', label: `Snapchat · ${type}`, tone: 'ready' };
-    }
-    if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host)) {
-      return { platform: 'youtube', label: `YouTube · ${t.ytGuideBadge}`, tone: 'warn' };
-    }
-    return { platform: 'unknown', label: t.detectUnsupported, tone: 'warn' };
-  } catch {
-    return { platform: 'unknown', label: t.detectInvalidUrl, tone: 'warn' };
+type ToolStatusLabel =
+  | ''
+  | 'Checking link'
+  | 'Media available'
+  | 'Download started'
+  | 'Unsupported link'
+  | 'Source unavailable'
+  | 'Processing on your device';
+
+function toPlatformIconKey(platform: ReturnType<typeof detectPlatform>['platform']): PlatformKey {
+  if (platform === 'instagram' || platform === 'facebook' || platform === 'snapchat' || platform === 'youtube') {
+    return platform;
   }
+  if (platform === 'owned-test') return 'original';
+  return 'unknown';
 }
 
 export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
@@ -78,10 +64,34 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   const [downloadMode, setDownloadMode] = useState<NonNullable<ResolveOptions['downloadMode']>>('auto');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [result, setResult] = useState<MediaResult>();
+  const [statusLabel, setStatusLabel] = useState<ToolStatusLabel>('');
+  const [result, setResult] = useState<OrchestratedMediaResult>();
   const [selectedItemIndex, setSelectedItemIndex] = useState(0);
   const [now, setNow] = useState(0);
+
+  // Direct-source optional on-device processing state
+  const [clientBusy, setClientBusy] = useState(false);
+  const [clientStatus, setClientStatus] = useState('');
+  const [clientPercent, setClientPercent] = useState<number | null>(null);
+  const [clientError, setClientError] = useState('');
+  const [clientOutput, setClientOutput] = useState<{
+    blob: Blob;
+    filename: string;
+    mime: string;
+    url: string;
+  } | null>(null);
+
   const activeReqRef = useRef<AbortController | null>(null);
+  const clientAbortRef = useRef<AbortController | null>(null);
+  const clientBlobUrlRef = useRef<string | null>(null);
+
+  function clearClientOutput() {
+    if (clientBlobUrlRef.current) {
+      URL.revokeObjectURL(clientBlobUrlRef.current);
+      clientBlobUrlRef.current = null;
+    }
+    setClientOutput(null);
+  }
 
   useEffect(() => {
     try {
@@ -101,6 +111,12 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
   useEffect(() => {
     return () => {
       activeReqRef.current?.abort();
+      clientAbortRef.current?.abort();
+      if (clientBlobUrlRef.current) {
+        URL.revokeObjectURL(clientBlobUrlRef.current);
+        clientBlobUrlRef.current = null;
+      }
+      terminateClientProcessor();
     };
   }, []);
 
@@ -111,8 +127,21 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     return () => clearInterval(timer);
   }, [result]);
 
-  const detected = identify(url, t);
+  const detectedInfo = detectPlatform(url);
+  const detectedIconKey = toPlatformIconKey(detectedInfo.platform);
+  const detectedLabel =
+    detectedInfo.platform === 'owned-test'
+      ? t.detectSample
+      : detectedInfo.platform === 'youtube'
+        ? `YouTube · ${t.ytGuideBadge}`
+        : detectedInfo.platform === 'unknown'
+          ? url.trim().startsWith('http')
+            ? t.detectUnsupported
+            : t.detectInvalidUrl
+          : detectedInfo.detail;
+
   const primaryFormat = result?.formats[0];
+  const isDirectSource = result?.deliveryMode === 'direct-source';
   const expiresAt = primaryFormat?.expiresAt ?? '';
   const secondsLeft = result && expiresAt ? Math.max(0, Math.ceil((Date.parse(expiresAt) - now) / 1000)) : 0;
   const activeItem = result?.items?.[selectedItemIndex] ?? result?.items?.[0];
@@ -134,7 +163,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
       ? result.platform
       : result?.fixture
         ? 'original'
-        : detected.platform;
+        : detectedIconKey;
 
   function updateQuality(next: NonNullable<ResolveOptions['videoQuality']>) {
     setQuality(next);
@@ -156,16 +185,46 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
 
   function change(value: string) {
     activeReqRef.current?.abort();
+    clientAbortRef.current?.abort();
+    clearClientOutput();
+    setClientBusy(false);
+    setClientStatus('');
+    setClientError('');
+    setClientPercent(null);
     setUrl(value);
     setResult(undefined);
     setSelectedItemIndex(0);
     setError('');
+    setStatusLabel('');
+  }
+
+  function cancelResolve() {
+    activeReqRef.current?.abort();
+    activeReqRef.current = null;
+    setBusy(false);
+    setStatusLabel('');
+  }
+
+  function cancelDirectProcessing() {
+    clientAbortRef.current?.abort();
+    clientAbortRef.current = null;
+    terminateClientProcessor();
+    setClientBusy(false);
+    setClientPercent(null);
+    setClientStatus('Cancelled.');
+    setStatusLabel('Media available');
   }
 
   async function runResolve() {
     const trimmed = url.trim();
     if (busy || !trimmed) return;
     activeReqRef.current?.abort();
+    clientAbortRef.current?.abort();
+    clearClientOutput();
+    setClientError('');
+    setClientStatus('');
+    setClientPercent(null);
+
     const controller = new AbortController();
     activeReqRef.current = controller;
     const timeoutId = setTimeout(() => controller.abort(), 25_000);
@@ -174,51 +233,112 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     setError('');
     setResult(undefined);
     setSelectedItemIndex(0);
-    trackEvent('url_submitted', { platform: detected.platform, locale });
-    trackEvent('media_resolution_started', { platform: detected.platform, locale });
+    setStatusLabel('Checking link');
+    trackEvent('url_submitted', { platform: detectedIconKey, locale });
+    trackEvent('media_resolution_started', { platform: detectedIconKey, locale });
 
     try {
-      // Backend permission enforcement remains mandatory; submission follows visible rights notice.
-      const payload =
-        detected.platform === 'original'
-          ? { url: trimmed, permissionConfirmed: true }
-          : {
-              url: trimmed,
-              permissionConfirmed: true,
-              videoQuality: quality,
-              downloadMode,
-            };
-      const response = await fetch('/api/v1/resolve/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+      const outcome = await orchestrateUrl({
+        rawUrl: trimmed,
+        videoQuality: quality,
+        downloadMode,
+        messages: clientErrorMessages,
         signal: controller.signal,
       });
 
-      const parsed = await safeParseApiResponse<MediaResult>(response, clientErrorMessages);
-      if (!parsed.ok) {
-        trackEvent('media_resolution_failed', { platform: detected.platform, locale, errorCode: parsed.code });
-        setError(parsed.message);
+      if (!outcome.ok) {
+        if (outcome.aborted) {
+          setStatusLabel('');
+          return;
+        }
+        trackEvent('media_resolution_failed', {
+          platform: outcome.platform,
+          locale,
+          errorCode: outcome.code,
+        });
+        setStatusLabel(
+          outcome.code === 'UNSUPPORTED_PLATFORM' || outcome.code === 'UNSUPPORTED_URL' || outcome.code === 'INVALID_URL'
+            ? 'Unsupported link'
+            : 'Source unavailable',
+        );
+        setError(outcome.message);
         return;
       }
+
       trackEvent('media_resolution_success', {
-        platform: parsed.data.platform,
+        platform: outcome.platform,
         locale,
-        mediaType: parsed.data.mediaType,
+        mediaType: outcome.result.mediaType,
       });
-      setResult(parsed.data);
-    } catch (e) {
-      if (e instanceof Error && e.name === 'AbortError' && activeReqRef.current !== controller) {
-        return;
-      }
-      const classified = classifyFetchException(e, clientErrorMessages);
-      trackEvent('media_resolution_failed', { platform: detected.platform, locale, errorCode: classified.code });
-      setError(classified.message);
+      setResult(outcome.result);
+      setStatusLabel('Media available');
     } finally {
       clearTimeout(timeoutId);
       if (activeReqRef.current === controller) {
         activeReqRef.current = null;
         setBusy(false);
+      }
+    }
+  }
+
+  async function runDirectClientProcess() {
+    if (!primaryFormat?.downloadUrl || clientBusy) return;
+    clientAbortRef.current?.abort();
+    clearClientOutput();
+    setClientError('');
+    setClientPercent(null);
+
+    const controller = new AbortController();
+    clientAbortRef.current = controller;
+    setClientBusy(true);
+    setStatusLabel('Processing on your device');
+    setClientStatus('Preparing download for on-device processing…');
+
+    try {
+      const fetched = await fetchAuthorizedMediaForProcessing(
+        primaryFormat.downloadUrl,
+        undefined,
+        controller.signal,
+      );
+      const operation = downloadMode === 'audio' ? 'extract-audio-m4a' : 'remux-mp4';
+      const processed = await runClientProcessingJob({
+        operation,
+        file: fetched.blob,
+        filename: fetched.filename,
+        signal: controller.signal,
+        onProgress: event => {
+          if (controller.signal.aborted) return;
+          setClientPercent(event.percent);
+          setClientStatus(event.message);
+        },
+      });
+      const blobUrl = URL.createObjectURL(processed.blob);
+      clientBlobUrlRef.current = blobUrl;
+      setClientOutput({
+        blob: processed.blob,
+        filename: processed.filename,
+        mime: processed.mime,
+        url: blobUrl,
+      });
+      setClientStatus('Processing completed on your device.');
+      setClientPercent(100);
+      setStatusLabel('Media available');
+    } catch (e) {
+      if (e instanceof ClientProcessorError && e.code === 'CANCELLED') {
+        setClientStatus('Cancelled.');
+        setStatusLabel('Media available');
+        return;
+      }
+      setClientError(
+        e instanceof ClientProcessorError
+          ? e.message
+          : 'Unable to process this file in the browser.',
+      );
+      setStatusLabel('Source unavailable');
+    } finally {
+      if (clientAbortRef.current === controller) {
+        clientAbortRef.current = null;
+        setClientBusy(false);
       }
     }
   }
@@ -230,7 +350,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
 
   function retrySubmit() {
     if (busy || !url.trim()) return;
-    trackEvent('retry_clicked', { platform: detected.platform, locale });
+    trackEvent('retry_clicked', { platform: detectedIconKey, locale });
     void runResolve();
   }
 
@@ -243,6 +363,16 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
     }
   }
 
+  function handleDownloadClick(mediaType?: string) {
+    recordV11Metric({ type: 'download_start' });
+    setStatusLabel('Download started');
+    trackEvent('download_clicked', {
+      platform: result?.platform ?? detectedIconKey,
+      locale,
+      mediaType,
+    });
+  }
+
   return (
     <>
       <div className="tool-card">
@@ -253,7 +383,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
           <div className="url-bar">
             <div className="url-input-wrap">
               <span className="url-prefix-icon">
-                <PlatformIcon platform={detected.platform} size={18} />
+                <PlatformIcon platform={detectedIconKey} size={18} />
               </span>
               <input
                 id="media-url"
@@ -290,8 +420,8 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
           </div>
 
           <div className="tool-meta-row">
-            <span className={`detected-pill tone-${detected.tone}`}>
-              {url.trim() ? detected.label : t.waitingLabel}
+            <span className={`detected-pill tone-${detectedInfo.tone}`}>
+              {url.trim() ? detectedLabel : t.waitingLabel}
             </span>
             <fieldset className="options-row" aria-label={t.preferredLabel}>
               <span className="sr-only">{t.preferredLabel}</span>
@@ -320,8 +450,16 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
           </div>
         </form>
 
-        <div aria-live="polite" aria-busy={busy}>
-          {busy && <p className="message loading">{t.loadingMsg}</p>}
+        <div aria-live="polite" aria-busy={busy || clientBusy}>
+          {busy && (
+            <div className="message loading">
+              <span>{t.loadingMsg}</span>
+              <button type="button" className="cancel-btn" onClick={cancelResolve}>
+                Cancel
+              </button>
+            </div>
+          )}
+
           {error && (
             <div className="message error" role="alert">
               <div className="error-content">
@@ -349,10 +487,13 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                       className="preview-video"
                       controls
                       playsInline
+                      autoPlay={false}
                       preload="metadata"
                       poster={result.previewUrl}
                       src={primaryFormat.previewUrl ?? primaryFormat.downloadUrl}
-                      onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
+                      onLoadedMetadata={() =>
+                        trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })
+                      }
                     >
                       <track kind="captions" />
                     </video>
@@ -366,10 +507,13 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                       className="preview-video"
                       controls
                       playsInline
-                      preload="metadata"
+                      autoPlay={false}
+                      preload="none"
                       poster={activeItem.thumbUrl}
                       src={activeItem.previewUrl}
-                      onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
+                      onLoadedMetadata={() =>
+                        trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })
+                      }
                     >
                       <track kind="captions" />
                     </video>
@@ -386,9 +530,12 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                     className="preview-video"
                     controls
                     playsInline
-                    preload="metadata"
+                    autoPlay={false}
+                    preload="none"
                     src={primaryFormat.previewUrl ?? result.previewUrl}
-                    onLoadedMetadata={() => trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })}
+                    onLoadedMetadata={() =>
+                      trackEvent('preview_loaded', { platform: result.platform, locale, mediaType: 'video' })
+                    }
                   >
                     <track kind="captions" />
                   </video>
@@ -396,7 +543,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                   <audio
                     className="preview-audio"
                     controls
-                    preload="metadata"
+                    preload="none"
                     src={primaryFormat.previewUrl ?? primaryFormat.downloadUrl}
                   >
                     <track kind="captions" />
@@ -409,6 +556,11 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
               </div>
 
               <div className="result-meta">
+                <div className="result-badges">
+                  <span className="mode-badge">{getDownloadModeLabel(result.deliveryMode)}</span>
+                  {statusLabel && <span className="status-pill tone-ready">{statusLabel}</span>}
+                </div>
+
                 <div className="result-head">
                   <PlatformIcon platform={resultPlatform} size={20} />
                   <h3 className="result-title">{result.title}</h3>
@@ -420,10 +572,19 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                     ? ` · ${(primaryFormat.bytes / 1024).toFixed(1)} KB`
                     : ''}
                 </p>
-                {secondsLeft > 0 ? (
-                  <p className="result-expiry" aria-live="off">
-                    {`${t.expiresPrefix} ${secondsLeft}s`}
+
+                {isDirectSource && (
+                  <p className="direct-note">
+                    Cross-origin browsers may open the video in a new tab — use the player three-dot menu or Save As to save.
                   </p>
+                )}
+
+                {secondsLeft > 0 ? (
+                  !isDirectSource && (
+                    <p className="result-expiry" aria-live="off">
+                      {`${t.expiresPrefix} ${secondsLeft}s`}
+                    </p>
+                  )
                 ) : (
                   <div className="result-expiry-row">
                     <p className="result-expiry" aria-live="off">
@@ -460,11 +621,25 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                         href={activeItem.downloadUrl}
                         download
                         rel="noreferrer"
-                        onClick={() => trackEvent('download_clicked', { platform: result.platform, locale, mediaType: activeItem.mediaType })}
+                        onClick={() => handleDownloadClick(activeItem.mediaType)}
                       >
                         <DownloadIcon size={16} />
                         <span>
                           {t.downloadBtn} #{activeItem.index + 1}
+                        </span>
+                      </a>
+                    ) : isDirectSource && primaryFormat ? (
+                      <a
+                        className="download-btn"
+                        href={primaryFormat.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download={result.title}
+                        onClick={() => handleDownloadClick(primaryFormat.mediaType)}
+                      >
+                        <DownloadIcon size={16} />
+                        <span>
+                          {t.downloadBtn} {primaryFormat.extension.toUpperCase()}
                         </span>
                       </a>
                     ) : (
@@ -475,7 +650,7 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                           href={format.downloadUrl}
                           download
                           rel="noreferrer"
-                          onClick={() => trackEvent('download_clicked', { platform: result.platform, locale, mediaType: format.mediaType })}
+                          onClick={() => handleDownloadClick(format.mediaType)}
                         >
                           <DownloadIcon size={16} />
                           <span>
@@ -484,6 +659,23 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                         </a>
                       ))
                     )}
+
+                    {isDirectSource && primaryFormat && !clientBusy && (
+                      <button
+                        type="button"
+                        className="reset-link"
+                        onClick={() => void runDirectClientProcess()}
+                      >
+                        Process on this device (remux / audio)
+                      </button>
+                    )}
+
+                    {clientBusy && (
+                      <button type="button" className="cancel-btn" onClick={cancelDirectProcessing}>
+                        Cancel
+                      </button>
+                    )}
+
                     <button
                       className="reset-link"
                       type="button"
@@ -493,6 +685,37 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
                       }}
                     >
                       {t.checkAnotherBtn}
+                    </button>
+                  </div>
+                )}
+
+                {(clientBusy || clientStatus) && (
+                  <div className="studio-progress">
+                    <p className="studio-status-text">
+                      {clientStatus}
+                      {clientBusy && clientPercent !== null ? ` (${clientPercent}%)` : ''}
+                    </p>
+                    {clientBusy && clientPercent !== null && (
+                      <progress max={100} value={clientPercent} aria-label="On-device processing progress" />
+                    )}
+                  </div>
+                )}
+
+                {clientError && (
+                  <p className="direct-note error-note" role="alert">
+                    {clientError}
+                  </p>
+                )}
+
+                {clientOutput && (
+                  <div className="direct-output">
+                    <button
+                      type="button"
+                      className="download-btn"
+                      onClick={() => void saveProcessedBlob(clientOutput.blob, clientOutput.filename)}
+                    >
+                      <DownloadIcon size={15} />
+                      <span>Save processed {clientOutput.filename}</span>
                     </button>
                   </div>
                 )}
@@ -506,6 +729,8 @@ export default function MediaTool({ locale = 'en' }: { locale?: Locale }) {
         <ShieldIcon size={14} />
         <span>{t.rightsNotice}</span>
       </p>
+
+      <LocalMediaStudio defaultOpen={false} />
     </>
   );
 }
